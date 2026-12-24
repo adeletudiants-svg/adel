@@ -1758,7 +1758,7 @@ window.ADEL.arrets.push(...[
   "c": "chambre sociale",
   "t": "Sans écrit sur la durée, le contrat de travail est à durée indéterminée",
   "q": "Comment qualifier le contrat quand l'employeur ne prouve pas avoir indiqué sa durée par écrit ?",
-  "r": "C'est un contrat à durée indéterminée. L'arrêt applique l'ancien Code du travail : comparez avec le Code de 2026.",
+  "r": "C'est un contrat à durée indéterminée. L'arrêt applique l'ancien Code du travail : compare avec le Code de 2026.",
   "x": "Ancien Code du travail",
   "b": "Bulletin des arrêts n° 6-7, 2013"
  },
@@ -2360,7 +2360,7 @@ window.ADEL.intro.quiz.push(...[
 4
 ],
 [
-"« Les témoignages et présomptions sont également recevables, lorsqu'il existe un commencement de preuve par écrit. On appelle commencement de preuve par écrit tout écrit qui rend vraisemblable le fait allégué et qui émane de celui auquel on l'oppose, de son auteur ou de son représentant. Sont assimilées au commencement de preuve par écrit les déclarations faites au cours d'une comparution personnelle ordonnée par le juge. »",
+"« Les témoignages et présomptions sont également recevables, lorsqu'il existe un commencement de preuve par écrit. On appelle commencement de preuve par écrit tout écrit qui rend vraisemblable le fait allégué et qui émane de celui auquel on l'oppose, de son auteur ou de son représentant. Sont assimilées au commencement de preuve par écrit les déclarations fais au cours d'une comparution personnelle ordonnée par le juge. »",
 [
 "Commencement de preuve écrit",
 "Conditions et effets de l'aveu",
@@ -2658,7 +2658,7 @@ window.ADEL.intro.cartes.push(...[
 [
 "Article du COCC",
 "Commencement de preuve écrit : que dit l'article 16 ?",
-"Les témoignages et présomptions sont également recevables, lorsqu'il existe un commencement de preuve par écrit.<br>On appelle commencement de preuve par écrit tout écrit qui rend vraisemblable le fait allégué et qui émane de celui auquel on l'oppose, de son auteur ou de son représentant.<br>Sont assimilées au commencement de preuve par écrit les déclarations faites au cours d'une comparution personnelle ordonnée par le juge.",
+"Les témoignages et présomptions sont également recevables, lorsqu'il existe un commencement de preuve par écrit.<br>On appelle commencement de preuve par écrit tout écrit qui rend vraisemblable le fait allégué et qui émane de celui auquel on l'oppose, de son auteur ou de son représentant.<br>Sont assimilées au commencement de preuve par écrit les déclarations fais au cours d'une comparution personnelle ordonnée par le juge.",
 "COCC, art. 16"
 ],
 [
@@ -3038,12 +3038,12 @@ window.ADEL.contrats.quiz.push(...[
 2
 ],
 [
-"Un ami signe un contrat en votre nom sans pouvoir. Êtes-vous engagé ?",
+"Un ami signe un contrat en ton nom sans pouvoir. Es-tu engagé ?",
 [
-"Seulement si vous ratifiez le contrat",
+"Seulement si tu ratifies le contrat",
 "Oui, automatiquement",
-"Non, même si vous ratifiez",
-"Oui, s'il est de votre famille"
+"Non, même si tu ratifies",
+"Oui, s'il est de ta famille"
 ],
 "Article 55 du COCC.",
 2
@@ -3610,7 +3610,7 @@ window.ADEL.contrats.quiz.push(...[
 4
 ],
 [
-"« En l'absence de volonté exprimée, le contrat oblige à toutes les suites que la loi, les usages, la bonne foi ou l'équité donnent à l'obligation d'après sa nature. Si toute autre interprétation se révèle impossible, les stipulations du contrat sont réputées faites en faveur de celui qui s'oblige. »",
+"« En l'absence de volonté exprimée, le contrat oblige à toutes les suites que la loi, les usages, la bonne foi ou l'équité donnent à l'obligation d'après sa nature. Si toute autre interprétation se révèle impossible, les stipulations du contrat sont réputées fais en faveur de celui qui s'oblige. »",
 [
 "Lacune dans le contrat",
 "Présomption relative au terme",
@@ -4042,7 +4042,7 @@ window.ADEL.contrats.cartes.push(...[
 [
 "Article du COCC",
 "Lacune dans le contrat : que dit l'article 103 ?",
-"En l'absence de volonté exprimée, le contrat oblige à toutes les suites que la loi, les usages, la bonne foi ou l'équité donnent à l'obligation d'après sa nature.<br>Si toute autre interprétation se révèle impossible, les stipulations du contrat sont réputées faites en faveur de celui qui s'oblige.",
+"En l'absence de volonté exprimée, le contrat oblige à toutes les suites que la loi, les usages, la bonne foi ou l'équité donnent à l'obligation d'après sa nature.<br>Si toute autre interprétation se révèle impossible, les stipulations du contrat sont réputées fais en faveur de celui qui s'oblige.",
 "COCC, art. 103"
 ],
 [
@@ -4100,10 +4100,10 @@ window.ADEL.contrats.cartes.push(...[
 "COCC, art. 122"
 ]
 ]);
-// Articles annotes, par matiere et numero de fiche
-window.ADEL.annote={
-"intro": {
-"1": {
+// Articles expliques. t : le texte, avec les passages surlignes entre crochets. x : [titre, explication] pour chaque passage, dans l'ordre
+window.ADEL.noms={"cocc": "COCC", "constitution": "Constitution", "traite": "Traité OHADA", "famille": "Code de la famille", "penal": "Code pénal", "audcg": "Acte uniforme sur le droit commercial général", "cpp": "Code de procédure pénale", "cpc": "Code de procédure civile", "donnees": "Loi sur les données personnelles", "auscgie": "Acte uniforme sur les sociétés commerciales"};
+window.ADEL.expliques=[
+{
 "c": "constitution",
 "n": "1",
 "r": "Constitution, article premier",
@@ -4123,47 +4123,103 @@ window.ADEL.annote={
 ]
 ]
 },
-"3": {
+{
 "c": "constitution",
-"n": "98",
-"r": "Constitution, article 98",
-"t": "Les traités ou accords [régulièrement ratifiés ou approuvés] ont, [dès leur publication], une autorité supérieure à celle des lois, sous réserve, pour chaque accord ou traité, de [son application par l'autre partie].",
+"n": "3",
+"r": "Constitution, article 3 (extrait)",
+"t": "La souveraineté nationale [appartient au peuple sénégalais] qui l’exerce [par ses représentants] ou par [la voie du référendum].",
 "x": [
 [
-"1re condition : la ratification",
-"Certains traités exigent même une loi pour être ratifiés (art. 96)."
+"Le titulaire",
+"Le pouvoir vient du peuple, et de personne d'autre."
 ],
 [
-"2e condition : la publication",
-"Un traité ratifié mais non publié n'a pas encore cette autorité. C'est l'oubli le plus fréquent."
+"La voie représentative",
+"Le peuple élit ceux qui décident en son nom."
 ],
 [
-"3e condition : la réciprocité",
-"L'autre partie doit elle aussi appliquer le traité."
+"La voie directe",
+"Le peuple décide lui-même."
 ]
 ]
 },
-"4": {
-"c": "traite",
-"n": "10",
-"r": "Traité OHADA, article 10",
-"t": "Les actes uniformes sont [directement applicables] et [obligatoires] dans les Etats-Parties, nonobstant toute disposition contraire de droit interne, [antérieure ou postérieure].",
+{
+"c": "constitution",
+"n": "27",
+"r": "Constitution, article 27",
+"t": "La durée du mandat du Président de la République est de [cinq ans].\nNul ne peut exercer plus de [deux mandats consécutifs]",
 "x": [
 [
-"Effet direct",
-"Aucun vote de l'Assemblée nationale n'est nécessaire."
+"La durée",
+"Le même temps que pour les députés (art. 59)."
 ],
 [
-"Force obligatoire",
-"Le juge sénégalais doit appliquer l'Acte uniforme, sans possibilité de l'écarter."
-],
-[
-"Primauté",
-"Même une loi sénégalaise plus récente s'efface devant l'Acte uniforme."
+"La limite",
+"Cette règle ne peut pas être révisée (art. 103)."
 ]
 ]
 },
-"5": {
+{
+"c": "constitution",
+"n": "59",
+"r": "Constitution, article 59 (extrait)",
+"t": "L'Assemblée représentative de la République du Sénégal porte le nom d'Assemblée nationale. Elle exerce le pouvoir législatif. Elle [vote, seule, la loi], [contrôle l'action du Gouvernement] et [évalue les politiques publiques].",
+"x": [
+[
+"1re mission",
+"Le Gouvernement propose, l'Assemblée décide."
+],
+[
+"2e mission",
+"Questions, commissions d'enquête, motion de censure."
+],
+[
+"3e mission",
+"Vérifier si l'action publique produit les effets attendus."
+]
+]
+},
+{
+"c": "constitution",
+"n": "72",
+"r": "Constitution, article 72",
+"t": "Le Président de la République [promulgue] les lois définitivement adoptées dans les [huit jours francs] qui suivent l’expiration des délais de recours visés à l’article 74.\nLe délai de promulgation est réduit de moitié [en cas d’urgence] déclarée par l’Assemblée nationale.",
+"x": [
+[
+"Promulguer",
+"Constater que la loi existe et ordonner son exécution. Ce n'est pas encore la publier."
+],
+[
+"Le délai franc",
+"On ne compte ni le premier ni le dernier jour."
+],
+[
+"L'urgence",
+"Le délai est coupé en deux."
+]
+]
+},
+{
+"c": "constitution",
+"n": "74",
+"r": "Constitution, article 74",
+"t": "Le Conseil constitutionnel peut être saisi d’un recours visant à faire déclarer une loi inconstitutionnelle :\n- [par le Président de la République] dans les six jours francs qui suivent la transmission à lui faite de la loi définitivement adoptée,\n- par un nombre de députés au moins égal [au dixième des membres] de l’Assemblée nationale, dans les [six jours francs] qui suivent son adoption définitive.",
+"x": [
+[
+"1er auteur possible",
+"Il agit seul, dans les six jours francs après avoir reçu la loi."
+],
+[
+"2e auteur possible",
+"Un seuil assez bas pour que l'opposition puisse agir."
+],
+[
+"Le délai",
+"Très court. Ensuite, il ne reste que l'exception d'inconstitutionnalité (art. 92)."
+]
+]
+},
+{
 "c": "constitution",
 "n": "76",
 "r": "Constitution, article 76",
@@ -4171,7 +4227,7 @@ window.ADEL.annote={
 "x": [
 [
 "Le raisonnement à suivre",
-"Cherchez d'abord la matière dans l'article 67. Si elle n'y figure pas, elle échappe à la loi."
+"Cherche d'abord la matière dans l'article 67. Si elle n'y figure pas, elle échappe à la loi."
 ],
 [
 "La conséquence",
@@ -4179,7 +4235,27 @@ window.ADEL.annote={
 ]
 ]
 },
-"7": {
+{
+"c": "constitution",
+"n": "78",
+"r": "Constitution, article 78 (extrait)",
+"t": "Les lois [qualifiées organiques par la Constitution] sont votées et modifiées à [la majorité absolue des membres composant] l’Assemblée nationale.\nElles ne peuvent être promulguées si le Conseil constitutionnel, [obligatoirement saisi] par le Président de la République, ne les a déclarées conformes à la Constitution.",
+"x": [
+[
+"Une liste fermée",
+"Seule la Constitution décide qu'une loi est organique."
+],
+[
+"Un vote plus exigeant",
+"On compte tous les députés, même absents."
+],
+[
+"Un contrôle obligatoire",
+"Pour une loi ordinaire, la saisine est facultative."
+]
+]
+},
+{
 "c": "constitution",
 "n": "88",
 "r": "Constitution, article 88",
@@ -4191,7 +4267,207 @@ window.ADEL.annote={
 ]
 ]
 },
-"12": {
+{
+"c": "constitution",
+"n": "90",
+"r": "Constitution, article 90 (extrait)",
+"t": "Les juges ne sont soumis [qu’à l’autorité de la loi] dans l’exercice de leurs fonctions.\nLes [magistrats du siège] sont [inamovibles].",
+"x": [
+[
+"L'indépendance",
+"Aucun ministre ne peut dicter un jugement."
+],
+[
+"Le siège",
+"Ceux qui jugent, par opposition au parquet, qui poursuit."
+],
+[
+"L'inamovibilité",
+"On ne peut pas déplacer un juge pour le punir de ses décisions."
+]
+]
+},
+{
+"c": "constitution",
+"n": "92",
+"r": "Constitution, article 92 (extrait)",
+"t": "Le Conseil constitutionnel connaît de [la constitutionnalité des lois et des engagements internationaux], des [conflits de compétence] entre le pouvoir exécutif et le pouvoir législatif, ainsi que des [exceptions d’inconstitutionnalité] soulevées devant la Cour d’Appel ou la Cour suprême.",
+"x": [
+[
+"Juge de la Constitution",
+"Sa mission la plus connue."
+],
+[
+"Arbitre des pouvoirs",
+"Il dit qui, de l'exécutif ou du législatif, pouvait agir."
+],
+[
+"L'exception",
+"Soulevée pendant un procès, devant la cour d'appel ou la Cour suprême seulement."
+]
+]
+},
+{
+"c": "constitution",
+"n": "97",
+"r": "Constitution, article 97",
+"t": "Si le Conseil constitutionnel a déclaré qu’un engagement international comporte [une clause contraire à la Constitution], l’autorisation de le ratifier ou de l’approuver ne peut intervenir qu’[après la révision de la Constitution].",
+"x": [
+[
+"Le conflit",
+"Le traité n'est pas annulé : c'est sa ratification qui est bloquée."
+],
+[
+"La solution",
+"Il faut choisir : réviser la Constitution ou renoncer au traité."
+]
+]
+},
+{
+"c": "constitution",
+"n": "98",
+"r": "Constitution, article 98",
+"t": "Les traités ou accords [régulièrement ratifiés ou approuvés] ont, [dès leur publication], une autorité supérieure à celle des lois, sous réserve, pour chaque accord ou traité, de [son application par l'autre partie].",
+"x": [
+[
+"1re condition, la ratification",
+"Certains traités exigent même une loi pour être ratifiés (art. 96)."
+],
+[
+"2e condition, la publication",
+"Un traité ratifié mais non publié n'a pas encore cette autorité. C'est l'oubli le plus fréquent."
+],
+[
+"3e condition, la réciprocité",
+"L'autre partie doit elle aussi appliquer le traité."
+]
+]
+},
+{
+"c": "cocc",
+"n": "1",
+"r": "COCC, article premier",
+"t": "L'obligation lie [un débiteur] à [son créancier] en donnant à celui-ci le droit d'exiger [une prestation ou une abstention].",
+"x": [
+[
+"Le débiteur",
+"Celui qui doit exécuter. Dans une vente, le vendeur doit livrer et l'acheteur doit payer : chacun est débiteur de l'autre."
+],
+[
+"Le créancier",
+"Celui à qui l'exécution est due et qui peut l'exiger, au besoin devant le juge."
+],
+[
+"L'objet",
+"Faire quelque chose, donner une chose, ou s'abstenir, comme ne pas ouvrir un commerce concurrent."
+]
+]
+},
+{
+"c": "cocc",
+"n": "3",
+"r": "COCC, article 3",
+"t": "L'obligation a pour objet de [donner], de [faire] ou de [ne pas faire] quelque chose.",
+"x": [
+[
+"Donner",
+"Transférer la propriété d'une chose, et non en faire cadeau."
+],
+[
+"Faire",
+"Fournir un service ou un travail."
+],
+[
+"Ne pas faire",
+"S'abstenir, par exemple garder un secret."
+]
+]
+},
+{
+"c": "cocc",
+"n": "7",
+"r": "COCC, article 7 (extrait)",
+"t": "Le débiteur peut garantir au créancier l'exécution d'[une obligation précise] ou s'engager simplement à apporter [tous les soins d'un bon père de famille] à l'exécution de son obligation.",
+"x": [
+[
+"Obligation de résultat",
+"Le débiteur promet le résultat. S'il ne l'atteint pas, il est en faute (art. 123)."
+],
+[
+"Obligation de moyens",
+"Le débiteur promet ses efforts, pas la réussite. Au créancier de prouver qu'ils ont manqué."
+]
+]
+},
+{
+"c": "cocc",
+"n": "9",
+"r": "COCC, article 9",
+"t": "Celui qui réclame l'exécution d'une obligation doit en [prouver l'existence].\nCelui qui se prétend libéré doit prouver que l'obligation est [inexistante ou éteinte].",
+"x": [
+[
+"La charge pèse sur le demandeur",
+"Je dis que tu me dois de l'argent : c'est à moi de le prouver."
+],
+[
+"La charge change de camp",
+"Tu réponds que tu as payé : c'est à toi de le prouver."
+]
+]
+},
+{
+"c": "cocc",
+"n": "10",
+"r": "COCC, article 10 (extrait)",
+"t": "En toute hypothèse, [la bonne foi est présumée] et c'est à [celui qui allègue la mauvaise foi] de la prouver.",
+"x": [
+[
+"La présomption",
+"On part de l'idée que chacun est honnête."
+],
+[
+"Le renversement",
+"Celui qui accuse doit apporter la preuve. Le doute profite à l'autre."
+]
+]
+},
+{
+"c": "cocc",
+"n": "12",
+"r": "COCC, article 12",
+"t": "[Les seuls moyens de preuve] retenus par la loi sont:\n- L'écrit ;\n- Le témoignage ;\n- La présomption du fait de l'homme ;\n- [L'aveu judiciaire] ;\n- [Le serment].",
+"x": [
+[
+"Une liste fermée",
+"Le juge ne peut pas retenir un autre mode de preuve."
+],
+[
+"L'aveu judiciaire",
+"Fait devant le juge, il fait pleine foi contre son auteur (art. 33). Fait ailleurs, il ne vaut que présomption (art. 32)."
+],
+[
+"Le serment",
+"Il porte sur un fait personnel à celui à qui on le demande (art. 34)."
+]
+]
+},
+{
+"c": "cocc",
+"n": "13",
+"r": "COCC, article 13",
+"t": "Tous ces moyens peuvent être utilisés pour la preuve des [faits juridiques].\nLa preuve est libre [en matière commerciale] pour les actes juridiques.",
+"x": [
+[
+"Le fait juridique",
+"Un événement dont la loi tire des conséquences : un accident, une naissance, un vol."
+],
+[
+"L'exception commerciale",
+"Même les actes juridiques se prouvent librement : le commerce demande de la rapidité."
+]
+]
+},
+{
 "c": "cocc",
 "n": "14",
 "r": "COCC, article 14",
@@ -4210,10 +4486,164 @@ window.ADEL.annote={
 "Il est très bas : presque tous les prêts entre amis sont concernés."
 ]
 ]
-}
 },
-"contrats": {
-"1": {
+{
+"c": "cocc",
+"n": "15",
+"r": "COCC, article 15",
+"t": "La règle ci-dessus reçoit exception toutes les fois qu'il [n'a pas été possible] au créancier [de se procurer ou de produire] une preuve écrite de la convention.",
+"x": [
+[
+"L'impossibilité",
+"Une urgence, par exemple, ou un écrit détruit dans un incendie."
+],
+[
+"Deux moments",
+"Soit l'écrit n'a pas pu être rédigé, soit il a existé mais ne peut plus être montré."
+]
+]
+},
+{
+"c": "cocc",
+"n": "16",
+"r": "COCC, article 16 (extrait)",
+"t": "On appelle commencement de preuve par écrit tout écrit qui [rend vraisemblable le fait allégué] et qui [émane de celui auquel on l'oppose], de son auteur ou de son représentant.",
+"x": [
+[
+"1re condition, la vraisemblance",
+"L'écrit n'est pas une preuve complète, mais il rend le fait crédible."
+],
+[
+"2e condition, l'origine",
+"L'écrit doit venir de l'adversaire. Ta propre facture ne suffit donc pas."
+]
+]
+},
+{
+"c": "cocc",
+"n": "17",
+"r": "COCC, article 17",
+"t": "L'acte authentique est celui qui a été reçu par [un officier public compétent] instrumentant dans [les formes requises par la loi].\nL'acte qui ne remplit pas ces conditions vaut comme acte sous seings privés s'il a été signé par les parties.",
+"x": [
+[
+"L'auteur",
+"Un notaire ou un officier de l'état civil, par exemple, dans les limites de sa compétence."
+],
+[
+"La forme",
+"Si une forme manque, l'acte signé par les parties vaut encore comme acte sous seings privés."
+]
+]
+},
+{
+"c": "cocc",
+"n": "18",
+"r": "COCC, article 18",
+"t": "L'acte authentique fait pleine foi à l'égard de tous et [jusqu'à inscription de faux] de ce que l'officier a [fait ou constaté personnellement] conformément à ses fonctions.\nPour le surplus l'acte fait foi seulement [jusqu'à preuve contraire].",
+"x": [
+[
+"La force maximale",
+"Il faut engager une procédure spéciale pour démontrer que l'officier a menti."
+],
+[
+"Sa limite",
+"Elle couvre ce que l'officier a vu ou fait, pas la sincérité de ce que les parties lui ont dit."
+],
+[
+"Le reste de l'acte",
+"Pour tout le surplus, une simple preuve contraire suffit."
+]
+]
+},
+{
+"c": "cocc",
+"n": "19",
+"r": "COCC, article 19",
+"t": "L'acte sous seings privés est valable lorsqu'il est [signé par les parties].",
+"x": [
+[
+"Une seule exigence",
+"Ni cachet, ni légalisation : la signature suffit à la validité de l'acte."
+]
+]
+},
+{
+"c": "cocc",
+"n": "21",
+"r": "COCC, article 21",
+"t": "L'acte sous seings privés relatif à [une convention synallagmatique] doit être rédigé en [autant d'originaux] qu'il y a de parties ayant [un intérêt distinct].\nChaque original doit contenir la mention du nombre des originaux établis.",
+"x": [
+[
+"Le domaine",
+"Les contrats où chacun s'oblige : vente, bail, échange."
+],
+[
+"La formalité du double",
+"Chacun repart avec son exemplaire, pour ne pas dépendre de celui de l'autre."
+],
+[
+"Qui compte ?",
+"Deux époux qui achètent ensemble ont en principe le même intérêt : un original peut leur suffire."
+]
+]
+},
+{
+"c": "cocc",
+"n": "24",
+"r": "COCC, article 24",
+"t": "L'acte sous seings privés fait foi de sa date [entre les parties] et leurs ayants cause à titre universel.\nA l'égard des tiers il acquiert [date certaine] du jour où il a été [enregistré], du jour du décès d'une des parties ou du jour ou l'acte a été mentionné dans un acte dressé par un officier public.",
+"x": [
+[
+"Entre les parties",
+"La date écrite sur l'acte s'impose à elles."
+],
+[
+"À l'égard des tiers",
+"Un tiers pourrait craindre une date inventée. Il faut un repère extérieur."
+],
+[
+"Le moyen le plus sûr",
+"Fais enregistrer l'acte : sa date ne pourra plus être discutée."
+]
+]
+},
+{
+"c": "cocc",
+"n": "31",
+"r": "COCC, article 31",
+"t": "Les modes de reproduction de la parole peuvent [seulement] être retenus comme [présomptions du fait de l'homme].",
+"x": [
+[
+"La portée",
+"L'enregistrement est admis, mais il ne suffit pas toujours."
+],
+[
+"La valeur",
+"Le juge en apprécie la gravité, la précision et la concordance (art. 30)."
+]
+]
+},
+{
+"c": "cocc",
+"n": "33",
+"r": "COCC, article 33",
+"t": "Recevable en toute matière, l'aveu judiciaire de la partie, ou de son fondé de pouvoir spécial, [fait pleine foi] contre celui dont il émane.\nL'aveu est [indivisible]. Il ne peut être révoqué sauf [erreur de fait].",
+"x": [
+[
+"La force de l'aveu",
+"Le juge doit en tenir compte : c'est la preuve la plus dangereuse pour son auteur."
+],
+[
+"L'indivisibilité",
+"On prend l'aveu en entier. « J'ai emprunté, mais j'ai remboursé » ne peut pas être coupé en deux."
+],
+[
+"La seule sortie",
+"On ne revient pas sur un aveu parce qu'on ignorait la loi."
+]
+]
+},
+{
 "c": "cocc",
 "n": "40",
 "r": "COCC, article 40",
@@ -4229,7 +4659,43 @@ window.ADEL.annote={
 ]
 ]
 },
-"2": {
+{
+"c": "cocc",
+"n": "41",
+"r": "COCC, article 41",
+"t": "[Aucune forme n'est requise] pour la formation du contrat, sous réserve des dispositions exigeant un écrit ou d'autres formalités [pour la validité] d'un contrat déterminé.",
+"x": [
+[
+"Le consensualisme",
+"Une parole, un geste ou un message suffisent."
+],
+[
+"L'exception",
+"Certains contrats exigent une forme à peine de nullité, comme la vente d'un immeuble immatriculé devant notaire (art. 383)."
+]
+]
+},
+{
+"c": "cocc",
+"n": "42",
+"r": "COCC, article 42",
+"t": "Libres [de contracter ou de ne pas contracter], d'adopter [toute espèce de clauses] de modalités, les parties ne peuvent cependant porter atteinte par conventions particulières à [l'ordre public ou aux bonnes mœurs].",
+"x": [
+[
+"Le choix",
+"Nul n'est en principe obligé de conclure."
+],
+[
+"Le contenu",
+"Les parties écrivent leur propre règle."
+],
+[
+"La limite",
+"Aucun accord ne permet d'écarter ces règles : le contrat serait nul."
+]
+]
+},
+{
 "c": "cocc",
 "n": "43",
 "r": "COCC, article 43",
@@ -4245,23 +4711,163 @@ window.ADEL.annote={
 ]
 ]
 },
-"4": {
+{
 "c": "cocc",
-"n": "78",
-"r": "COCC, article 78",
-"t": "Le contrat se forme par une [offre ou sollicitation] suivie d'une [acceptation].",
+"n": "44",
+"r": "COCC, article 44",
+"t": "Le contrat est [à titre onéreux] lorsque chacune des parties reçoit un avantage. Il est [à titre gratuit] lorsque l'une des parties procure à l'autre un avantage sans rien recevoir en échange.",
 "x": [
 [
-"L'offre",
-"Elle doit préciser les éléments principaux du contrat (art. 80)."
+"À titre onéreux",
+"Chacun reçoit quelque chose. Le mot ne veut pas dire cher."
 ],
 [
-"L'acceptation",
-"Pure et simple. Si elle ajoute une condition, c'est une nouvelle offre (art. 81)."
+"À titre gratuit",
+"Une partie donne sans rien attendre : la donation, le prêt d'un livre."
 ]
 ]
 },
-"5": {
+{
+"c": "cocc",
+"n": "45",
+"r": "COCC, article 45",
+"t": "Le contrat à titre onéreux est [commutatif] lorsque chacune des parties, dès la conclusion du contrat, peut apprécier le montant de sa prestation et l'avantage que le contrat lui procure.\nLe contrat est aléatoire lorsqu'il crée pour chacune des parties une chance de gain ou de perte résultant d'[un événement incertain].",
+"x": [
+[
+"Commutatif",
+"On connaît dès le départ ce que chacun donne et reçoit."
+],
+[
+"L'aléa",
+"Personne ne sait à l'avance qui gagnera : l'assurance, le pari."
+]
+]
+},
+{
+"c": "cocc",
+"n": "46",
+"r": "COCC, article 46",
+"t": "Le contrat est instantané lorsqu'il est exécuté par [une seule prestation] pour chacune des parties.\nLe contrat est successif lorsqu'il est exécuté par [des prestations répétées].",
+"x": [
+[
+"Instantané",
+"La vente au comptant : tout est fait en une fois."
+],
+[
+"Successif",
+"Le bail ou l'abonnement. La nullité et la rupture n'y effacent pas le passé (art. 91 et 107)."
+]
+]
+},
+{
+"c": "cocc",
+"n": "47",
+"r": "COCC, article 47",
+"t": "Sont requis pour la validité du contrat :\n1°) [Le consentement des parties] ;\n2°) [La capacité de contracter] ;\n3°) [Un objet déterminé et licite], formant la matière du contrat et des obligations ;\n4°) [Une cause licite] pour le contrat et les obligations qui en résultent.",
+"x": [
+[
+"Le consentement",
+"Il doit exister et ne pas être vicié (art. 58 à 64)."
+],
+[
+"La capacité",
+"Elle est la règle : seule la loi crée des incapables (art. 57)."
+],
+[
+"L'objet",
+"Ce sur quoi porte l'engagement (art. 73 et 74)."
+],
+[
+"La cause",
+"Le pourquoi de l'engagement (art. 76 et 77). Le droit français l'a retirée de son Code civil en 2016, pas le COCC."
+]
+]
+},
+{
+"c": "cocc",
+"n": "49",
+"r": "COCC, article 49",
+"t": "Le représentant peut être habilité à agir au nom du représenté, soit [par un contrat, soit par la loi, soit par une décision judiciaire].\nLorsque la loi exige, pour la conclusion d'un contrat, des formes particulières, le pouvoir de passer ce contrat doit être donné au représentant [dans la même forme].",
+"x": [
+[
+"Trois sources",
+"Le mandat, l'administration légale ou la désignation d'un tuteur, par exemple."
+],
+[
+"Le parallélisme des formes",
+"Pour vendre un immeuble immatriculé, la procuration doit elle aussi respecter la forme notariée."
+]
+]
+},
+{
+"c": "cocc",
+"n": "55",
+"r": "COCC, article 55",
+"t": "Lorsqu'une personne contracte [sans pouvoir] au nom d'un tiers, celui-ci n'est lié que par [la ratification] du contrat.\nCette ratification rend le contrat opposable au tiers [du jour de sa conclusion].",
+"x": [
+[
+"Le défaut de pouvoir",
+"Il a parlé en ton nom sans ton accord."
+],
+[
+"La ratification",
+"Tu approuves après coup : te voilà engagé."
+],
+[
+"L'effet dans le temps",
+"L'approbation remonte à la date du contrat."
+]
+]
+},
+{
+"c": "cocc",
+"n": "56",
+"r": "COCC, article 56",
+"t": "Si la ratification est refusée, celui qui s'est [porté fort pour autrui] est tenu de [réparer le préjudice] résultant de l'inopposabilité du contrat.",
+"x": [
+[
+"Le porte-fort",
+"Il promet qu'un autre acceptera."
+],
+[
+"Sa sanction",
+"Il ne remplace pas le tiers : il paie des dommages et intérêts."
+]
+]
+},
+{
+"c": "cocc",
+"n": "57",
+"r": "COCC, article 57",
+"t": "[Toute personne peut contracter], si elle n'en est déclarée incapable [par la loi].",
+"x": [
+[
+"La règle",
+"La capacité se présume."
+],
+[
+"L'exception",
+"Un contrat ou un juge ne peut pas inventer une incapacité que la loi ne prévoit pas."
+]
+]
+},
+{
+"c": "cocc",
+"n": "60",
+"r": "COCC, article 60",
+"t": "Le consentement peut s'exprimer [de quelque manière que ce soit].\nLa manifestation de volonté ne doit laisser [aucun doute] sur l'intention de son auteur.",
+"x": [
+[
+"La liberté",
+"Oral, écrit, geste : lever la main dans une vente aux enchères suffit."
+],
+[
+"L'exigence",
+"L'attitude doit être claire. Un simple sourire n'engage pas."
+]
+]
+},
+{
 "c": "cocc",
 "n": "61",
 "r": "COCC, article 61",
@@ -4281,7 +4887,163 @@ window.ADEL.annote={
 ]
 ]
 },
-"6": {
+{
+"c": "cocc",
+"n": "62",
+"r": "COCC, article 62",
+"t": "Il y a nullité lorsque la volonté de l'un des contractants a été [déterminée par une erreur].\nCe fait est établi lorsque l'autre contractant [a pu connaître le motif déterminant] pour lequel le contrat a été conclu.\n[L'erreur de droit] est vice du consentement dans les mêmes conditions que l'erreur de fait.",
+"x": [
+[
+"Le caractère déterminant",
+"Sans l'erreur, la personne n'aurait pas contracté."
+],
+[
+"La protection de l'autre partie",
+"On ne peut pas lui reprocher un motif secret qu'elle ne pouvait pas deviner."
+],
+[
+"L'erreur de droit",
+"Se tromper sur la règle de droit compte autant que se tromper sur un fait."
+]
+]
+},
+{
+"c": "cocc",
+"n": "63",
+"r": "COCC, article 63",
+"t": "Le dol est une tromperie provoquée par [des manœuvres] que [l'un des contractants] a pratiquées à l'encontre de l'autre pour l'amener à donner son consentement.\nIl y a dol également lorsque ces manœuvres exercées par un tiers contre l'une des parties [ont été connues de l'autre].",
+"x": [
+[
+"Les manœuvres",
+"Mise en scène, faux documents, mensonges organisés."
+],
+[
+"L'auteur",
+"En principe, le dol vient de l'autre partie."
+],
+[
+"Le tiers complice",
+"Le dol d'un tiers compte aussi, si le contractant savait et s'est tu."
+]
+]
+},
+{
+"c": "cocc",
+"n": "64",
+"r": "COCC, article 64",
+"t": "La violence est cause de nullité lorsqu'elle inspire à un contractant [une crainte] telle que cette personne donne [malgré elle] son consentement. N'est pas considérée comme violence la menace d'[user légitimement d'un droit].",
+"x": [
+[
+"La crainte",
+"Elle peut viser la personne, ses proches ou ses biens. Le juge regarde celui qui la subit."
+],
+[
+"Le consentement forcé",
+"La personne a dit oui, mais sans liberté."
+],
+[
+"La limite",
+"Menacer de saisir le tribunal pour une vraie dette n'est pas une violence."
+]
+]
+},
+{
+"c": "cocc",
+"n": "66",
+"r": "COCC, article 66 (extrait)",
+"t": "La condition est un évènement [futur et incertain] dont dépend la formation ou la disparition de l'obligation.\nL'obligation est nulle si elle est contractée sous une condition [purement potestative] de la part de celui qui s'oblige.",
+"x": [
+[
+"L'incertitude",
+"C'est elle qui sépare la condition du terme."
+],
+[
+"La condition interdite",
+"« Je paierai si je veux » : ce n'est pas un engagement, l'obligation est nulle."
+]
+]
+},
+{
+"c": "cocc",
+"n": "69",
+"r": "COCC, article 69",
+"t": "Le terme est un événement [futur et certain] qui a pour effet de [retarder l'exécution] de l'obligation ou d'[y mettre fin].",
+"x": [
+[
+"La certitude",
+"L'événement arrivera, même si on ignore parfois quand."
+],
+[
+"Le terme suspensif",
+"La dette existe, mais on ne peut pas encore la réclamer."
+],
+[
+"Le terme extinctif",
+"Le bail de deux ans s'arrête à son terme."
+]
+]
+},
+{
+"c": "cocc",
+"n": "72",
+"r": "COCC, article 72",
+"t": "Le débiteur [ne peut plus réclamer le bénéfice du terme] lorsqu'il a été mis en faillite, ou en règlement judiciaire, ou lorsque [par son fait il a diminué les sûretés] qu'il avait données à son créancier.",
+"x": [
+[
+"La déchéance",
+"Le créancier peut exiger le paiement tout de suite."
+],
+[
+"La faute du débiteur",
+"Il a réduit la garantie qui rassurait le créancier. La confiance est rompue."
+]
+]
+},
+{
+"c": "cocc",
+"n": "74",
+"r": "COCC, article 74",
+"t": "La prestation promise doit être [possible] et porter sur des choses qui sont [dans le commerce].\nElle doit être [déterminée ou déterminable] quant à son espèce et à sa quotité.\nElle peut porter sur des [choses futures].",
+"x": [
+[
+"Possible",
+"À l'impossible, nul n'est tenu."
+],
+[
+"Dans le commerce",
+"Le corps humain ou un bien du domaine public n'y sont pas."
+],
+[
+"Déterminable",
+"Le contrat doit donner le moyen de fixer la prestation, même plus tard."
+],
+[
+"Les choses futures",
+"On peut vendre une récolte qui n'a pas encore poussé."
+]
+]
+},
+{
+"c": "cocc",
+"n": "75",
+"r": "COCC, article 75",
+"t": "La lésion résultant du [déséquilibre des prestations] promises dans le contrat [au moment de sa formation] n'entraîne la nullité ou rescision du contrat qu'en vertu d'une [disposition expresse de la loi].",
+"x": [
+[
+"La lésion",
+"L'un donne beaucoup plus qu'il ne reçoit."
+],
+[
+"Le moment",
+"Un prix devenu mauvais plus tard n'est pas une lésion."
+],
+[
+"Le principe",
+"Un mauvais contrat reste un contrat, sauf texte spécial."
+]
+]
+},
+{
 "c": "cocc",
 "n": "76",
 "r": "COCC, article 76",
@@ -4297,7 +5059,159 @@ window.ADEL.annote={
 ]
 ]
 },
-"7": {
+{
+"c": "cocc",
+"n": "77",
+"r": "COCC, article 77",
+"t": "L'absence de cause pour l'une des obligations nées du contrat rend celui-ci [annulable].\nLe contrat est valable bien que la cause de l'obligation [ne soit pas exprimée]. [La charge de prouver] l'absence de cause pèse sur celui qui l'allègue.",
+"x": [
+[
+"La sanction",
+"La nullité est ici relative (art. 86)."
+],
+[
+"La cause tacite",
+"Un acte qui n'indique pas pourquoi l'on s'oblige reste valable."
+],
+[
+"La preuve",
+"Celui qui nie la cause doit le démontrer."
+]
+]
+},
+{
+"c": "cocc",
+"n": "78",
+"r": "COCC, article 78",
+"t": "Le contrat se forme par une [offre ou sollicitation] suivie d'une [acceptation].",
+"x": [
+[
+"L'offre",
+"Elle doit préciser les éléments principaux du contrat (art. 80)."
+],
+[
+"L'acceptation",
+"Pure et simple. Si elle ajoute une condition, c'est une nouvelle offre (art. 81)."
+]
+]
+},
+{
+"c": "cocc",
+"n": "79",
+"r": "COCC, article 79",
+"t": "Les parties doivent échanger leurs consentements sur [toutes les stipulations] du contrat.\nToutefois, le contrat est réputé conclu dès que les parties se sont mises d'accord sur [les points essentiels], notamment sur la nature et l'objet des prestations promises.",
+"x": [
+[
+"En principe",
+"Les parties devraient s'entendre sur tout."
+],
+[
+"En pratique",
+"L'accord sur la nature et l'objet des prestations suffit. Les détails peuvent venir après."
+]
+]
+},
+{
+"c": "cocc",
+"n": "80",
+"r": "COCC, article 80",
+"t": "Sauf volonté contraire, l'offre lie le pollicitant dès lors qu'elle précise [les éléments principaux] du contrat proposé.\nL'incapacité ultérieure ou le décès du pollicitant rendent l'offre caduque. Le pollicitant peut rétracter l'offre [tant qu'elle n'a pas été acceptée]. Cependant, lorsqu'[un délai a été fixé] pour l'acceptation ou que ce délai résulte des circonstances, la révocation de l'offre ne peut intervenir avant qu'il soit expiré.",
+"x": [
+[
+"Une offre précise",
+"Sans eux, ce n'est qu'une invitation à discuter."
+],
+[
+"La rétractation",
+"L'auteur peut changer d'avis jusqu'à l'acceptation."
+],
+[
+"L'exception",
+"Le délai annoncé doit être respecté."
+]
+]
+},
+{
+"c": "cocc",
+"n": "81",
+"r": "COCC, article 81",
+"t": "Sauf dans les contrats conclus en considération de la personne, l'acceptation [pure et simple] forme le contrat.\nL'acceptation peut être [tacite], sous réserve d'un mode déterminé d'acceptation imposé par le pollicitant.\n[Le silence] vaut acceptation lorsque les relations d'affaires existant entre les parties les dispensent de toute autre manifestation de volonté.",
+"x": [
+[
+"L'acceptation",
+"Un oui, sans rien changer. Un « oui, mais » est une nouvelle offre."
+],
+[
+"Tacite",
+"Commencer à exécuter vaut acceptation."
+],
+[
+"Le silence",
+"Il n'engage que si les relations d'affaires entre les parties rendent une réponse inutile."
+]
+]
+},
+{
+"c": "cocc",
+"n": "83",
+"r": "COCC, article 83",
+"t": "Celui qui s'engage à conclure un contrat [est lié par sa promesse]. Le bénéficiaire de la promesse doit [lever l'option] dans le délai prévu. Le contrat produit à ce moment tous ses effets.",
+"x": [
+[
+"Le promettant",
+"Il ne peut plus changer d'avis pendant le délai."
+],
+[
+"Le bénéficiaire",
+"Il reste libre : il accepte ou laisse passer le délai."
+]
+]
+},
+{
+"c": "cocc",
+"n": "85",
+"r": "COCC, article 85",
+"t": "La nullité est absolue lorsqu'elle sanctionne une condition de validité édictée dans [l'intérêt général].\nLa nullité absolue peut être invoquée partout [intéressé] et en outre par le ministère public, ou soulevée d'office par le juge.\nL'acte entaché de nullité absolue [ne peut être confirmé]. L'action en nullité absolue est soumise à [la prescription de droit commun].",
+"x": [
+[
+"Le critère",
+"La règle violée protège tout le monde."
+],
+[
+"Qui agit ?",
+"Beaucoup de monde : tout intéressé, le ministère public, et le juge de lui-même."
+],
+[
+"Pas de rattrapage",
+"Personne ne peut pardonner au nom de la société."
+],
+[
+"Le délai",
+"Dix ans (art. 222)."
+]
+]
+},
+{
+"c": "cocc",
+"n": "86",
+"r": "COCC, article 86",
+"t": "La nullité relative résulte de l'inobservation des règles destinées à assurer [la protection d'un intérêt privé], telles que les dispositions concernant les vices du consentement, [l'absence de cause], les incapacités de protection et la lésion.\n[Seule la personne que la loi protège] peut invoquer la nullité relative.",
+"x": [
+[
+"Le critère",
+"La règle protège une personne en particulier."
+],
+[
+"Une différence à retenir",
+"L'absence de cause donne une nullité relative, la cause illicite touche à l'ordre public."
+],
+[
+"Qui agit ?",
+"Le trompeur ne peut pas invoquer son propre dol."
+]
+]
+},
+{
 "c": "cocc",
 "n": "87",
 "r": "COCC, article 87",
@@ -4313,7 +5227,119 @@ window.ADEL.annote={
 ]
 ]
 },
-"8": {
+{
+"c": "cocc",
+"n": "88",
+"r": "COCC, article 88",
+"t": "L'acte entaché de nullité relative peut être confirmé [expressément ou tacitement] par la personne qui pouvait en demander l'annulation. La confirmation doit avoir lieu [en connaissance de cause] et [après la cessation de vice].\nLa confirmation fait disparaître rétroactivement le vice originaire, [sans préjudice du droit des tiers].",
+"x": [
+[
+"Deux façons",
+"Une lettre, ou un paiement fait en sachant."
+],
+[
+"1re condition",
+"On ne renonce pas à ce qu'on ignore."
+],
+[
+"2e condition",
+"Une victime encore menacée ne peut pas confirmer."
+],
+[
+"La limite",
+"La confirmation ne peut pas nuire à celui qui a acquis un droit entre-temps."
+]
+]
+},
+{
+"c": "cocc",
+"n": "90",
+"r": "COCC, article 90",
+"t": "[L'exception de nullité] absolue ou relative [ne se prescrit pas].",
+"x": [
+[
+"L'exception",
+"On ne réclame rien : on se défend quand l'autre demande l'exécution."
+],
+[
+"Sa durée",
+"L'action s'éteint, la défense reste. C'est un point souvent demandé en cas pratique."
+]
+]
+},
+{
+"c": "cocc",
+"n": "91",
+"r": "COCC, article 91",
+"t": "Sauf dans le [contrat à exécution successive], le contrat nul est réputé [n'avoir jamais existé] et les parties doivent [restituer ce qu'elles ont reçu].",
+"x": [
+[
+"L'exception",
+"On ne peut pas rendre deux ans de jouissance d'un logement."
+],
+[
+"L'effet rétroactif",
+"On fait comme si rien n'avait été signé."
+],
+[
+"Les restitutions",
+"Le bien revient au vendeur, le prix à l'acheteur."
+]
+]
+},
+{
+"c": "cocc",
+"n": "93",
+"r": "COCC, article 93",
+"t": "Celui qui [a exécuté] un contrat [contraire aux bonnes mœurs] [ne peut obtenir la répétition] de sa prestation.",
+"x": [
+[
+"La situation",
+"Il a déjà payé ou livré."
+],
+[
+"Le contrat visé",
+"Le texte ne parle que des bonnes mœurs."
+],
+[
+"La sanction",
+"Il ne récupère rien : nul ne tire profit de sa propre immoralité."
+]
+]
+},
+{
+"c": "cocc",
+"n": "94",
+"r": "COCC, article 94",
+"t": "Lorsque la nullité porte sur [une clause accessoire] du contrat, les autres clauses [demeurent valables].",
+"x": [
+[
+"La clause accessoire",
+"Une clause secondaire, dont les parties auraient pu se passer."
+],
+[
+"Le sauvetage",
+"On retire la clause, on garde le contrat."
+]
+]
+},
+{
+"c": "cocc",
+"n": "95",
+"r": "COCC, article 95",
+"t": "Lorsque la nullité résulte [de la faute de l'une des parties], celle-ci ne peut demander l'annulation du contrat.\nCependant [la simple déclaration de capacité] ne constitue pas la faute permettant le maintien du contrat.",
+"x": [
+[
+"La faute",
+"Celui qui a causé la nullité ne peut pas s'en servir."
+],
+[
+"Le mineur protégé",
+"Dire « je suis majeur » ne suffit pas à lui faire perdre sa protection."
+]
+]
+},
+{
 "c": "cocc",
 "n": "96",
 "r": "COCC, article 96",
@@ -4329,7 +5355,99 @@ window.ADEL.annote={
 ]
 ]
 },
-"10": {
+{
+"c": "cocc",
+"n": "97",
+"r": "COCC, article 97",
+"t": "Le contrat ne peut être révisé ou résilié que [du consentement mutuel] des parties ou pour [les causes prévues par la loi].",
+"x": [
+[
+"L'accord",
+"Ce que deux volontés ont fait, deux volontés peuvent le défaire."
+],
+[
+"La loi",
+"La résolution pour inexécution en est un exemple (art. 105). Un prix devenu injuste n'en fait pas partie."
+]
+]
+},
+{
+"c": "cocc",
+"n": "98",
+"r": "COCC, article 98",
+"t": "Les arrhes remise [à titre de dédit] lors de la conclusion d'une promesse de contrat ou d'un contrat permettent à chacun des contractants de se départir du contrat [en perdant les arrhes] s'il les a versées, en les restituant [au double] s'il les a reçues.\nLes versements qui sont faits lors de conclusion d'un contrat [à titre d'avance], relèvent des dispositions particulières aux contrats spéciaux.",
+"x": [
+[
+"Le dédit",
+"Les arrhes sont le prix de la liberté de renoncer."
+],
+[
+"Celui qui a versé",
+"Il abandonne la somme."
+],
+[
+"Celui qui a reçu",
+"Il rend la somme et en ajoute autant."
+],
+[
+"L'acompte",
+"C'est autre chose : un début de paiement, qui ne permet pas de se dédire."
+]
+]
+},
+{
+"c": "cocc",
+"n": "99",
+"r": "COCC, article 99",
+"t": "[Par delà la lettre] du contrat, le juge doit rechercher [la commune intention] des parties [pour qualifier] le contrat et en déterminer les effets.",
+"x": [
+[
+"Au-delà des mots",
+"Le juge ne s'arrête pas à un terme maladroit."
+],
+[
+"La méthode",
+"Que voulaient les deux parties, ensemble, le jour du contrat ?"
+],
+[
+"La qualification",
+"Un « prêt » payé chaque mois pour l'usage d'une voiture peut être une location."
+]
+]
+},
+{
+"c": "cocc",
+"n": "100",
+"r": "COCC, article 100",
+"t": "Si les termes du contrat sont [clairs et précis], le juge ne peut sans [dénaturation] leur donner un autre sens.",
+"x": [
+[
+"La condition",
+"S'il n'y a pas de doute, il n'y a rien à interpréter."
+],
+[
+"La dénaturation",
+"Le mot à connaître : changer le sens d'une clause claire expose la décision à la cassation."
+]
+]
+},
+{
+"c": "cocc",
+"n": "103",
+"r": "COCC, article 103",
+"t": "En l'absence de volonté exprimée, le contrat oblige à toutes les suites que [la loi, les usages, la bonne foi ou l'équité] donnent à l'obligation d'après sa nature.\nSi toute autre interprétation se révèle impossible, les stipulations du contrat sont réputées fais [en faveur de celui qui s'oblige].",
+"x": [
+[
+"Pour combler un vide",
+"Le contrat contient plus que ce qui est écrit."
+],
+[
+"Le dernier recours",
+"Quand tout a échoué, le doute profite au débiteur."
+]
+]
+},
+{
 "c": "cocc",
 "n": "104",
 "r": "COCC, article 104",
@@ -4344,7 +5462,383 @@ window.ADEL.annote={
 "Elle est provisoire : le contrat n'est pas rompu, il attend. Le manquement doit être assez grave."
 ]
 ]
+},
+{
+"c": "cocc",
+"n": "105",
+"r": "COCC, article 105",
+"t": "Dans les mêmes contrats, lorsque l'une des parties [manque gravement] à ses obligations en refusant de les exécuter, en tout ou en partie, l'autre peut, en dehors des dommages et intérêts qui lui sont dûs, [demander en justice] [soit l'exécution forcée], soit la réduction de ses propres obligations, soit la résolution du contrat, soit sa résiliation s'il s'agit d'un contrat à exécution successive. Cette option reste ouverte au demandeur jusqu'au jugement définitif. Le défendeur peut exécuter le contrat en cours d'instance.",
+"x": [
+[
+"La gravité",
+"Un petit retard ne justifie pas la résolution."
+],
+[
+"Le juge",
+"La résolution n'est pas automatique, sauf clause contraire (art. 106)."
+],
+[
+"Le choix",
+"Forcer, réduire, résoudre ou résilier : c'est le créancier qui choisit."
+]
+]
+},
+{
+"c": "cocc",
+"n": "106",
+"r": "COCC, article 106",
+"t": "Sauf disposition légale contraire, les parties peuvent convenir expressément qu'à défaut d'exécution le contrat sera résolu [de plein droit] et [sans sommation].\nElles peuvent convenir aussi que le contrat sera résilié de plein droit à dater de [la notification au défaillant] des manquements constatés à sa charge.",
+"x": [
+[
+"Sans juge",
+"La rupture joue toute seule, dès l'inexécution."
+],
+[
+"Sans rappel",
+"Aucun avertissement n'est nécessaire si la clause le dit."
+],
+[
+"La variante",
+"Pour la résiliation, le contrat cesse à partir de l'avertissement."
+]
+]
+},
+{
+"c": "cocc",
+"n": "107",
+"r": "COCC, article 107",
+"t": "La résolution entraîne [la restitution des prestations déjà effectuées] ; elle [ne nuit point aux tiers], sous réserve des dispositions concernant le régime foncier.\nLa résiliation ne produit d'effet [que pour l'avenir].",
+"x": [
+[
+"La résolution",
+"On revient au point de départ."
+],
+[
+"Les tiers",
+"Celui qui a acquis un droit sur la chose est protégé."
+],
+[
+"La résiliation",
+"Le passé reste acquis : les loyers payés ne se rendent pas."
+]
+]
+},
+{
+"c": "cocc",
+"n": "108",
+"r": "COCC, article 108",
+"t": "Dans les contrats synallagmatiques, lorsque l'une des parties est dans [l'impossibilité] d'exécuter sa propre prestation, l'autre est [déliée du contrat].",
+"x": [
+[
+"L'impossibilité",
+"Pas un simple surcoût : l'exécution ne peut plus avoir lieu."
+],
+[
+"La conséquence",
+"Si je ne peux plus livrer, tu n'as plus à payer."
+]
+]
+},
+{
+"c": "cocc",
+"n": "110",
+"r": "COCC, article 110",
+"t": "Le contrat ne produit [d'obligations pour les tiers] que dans les cas prévus par la loi.\nCependant le contrat leur est [opposable] dans la mesure où il crée une situation juridique que les tiers ne peuvent méconnaître.",
+"x": [
+[
+"L'effet relatif",
+"On ne peut pas rendre débiteur quelqu'un qui n'a rien signé."
+],
+[
+"L'opposabilité",
+"Le tiers n'est pas engagé, mais il doit respecter la situation. Aider à violer un contrat est une faute."
+]
+]
+},
+{
+"c": "cocc",
+"n": "111",
+"r": "COCC, article 111",
+"t": "[Sauf dispositions contraires de la loi], [la simulation n'est pas une cause de nullité], et les contractants doivent exécuter les obligations résultant de [toute contre-lettre] modifiant les stipulations de l'acte apparent.",
+"x": [
+[
+"L'exception",
+"Des textes particuliers, notamment fiscaux, peuvent en décider autrement."
+],
+[
+"Le principe",
+"Mentir ensemble sur le papier n'annule pas l'accord."
+],
+[
+"La contre-lettre",
+"L'acte secret dit ce que les parties veulent vraiment. C'est lui qui les oblige."
+]
+]
+},
+{
+"c": "cocc",
+"n": "114",
+"r": "COCC, article 114",
+"t": "Est valable la stipulation [au bénéfice d'un tiers], dès lors qu'elle est [acceptée par le promettant] et que [le stipulant y a intérêt]. Une telle stipulation peut être faite au profit de personnes simplement déterminables ou de personnes futures.",
+"x": [
+[
+"Le tiers",
+"Il ne signe rien, mais il reçoit."
+],
+[
+"Le promettant",
+"Celui qui exécutera, l'assureur par exemple."
+],
+[
+"Le stipulant",
+"Celui qui a prévu l'avantage. Un intérêt moral peut suffire à expliquer son geste."
+]
+]
+},
+{
+"c": "cocc",
+"n": "116",
+"r": "COCC, article 116",
+"t": "Le tiers bénéficiaire acquiert par la stipulation [un droit direct] contre le promettant. Cependant, le promettant peut [opposer au tiers les exceptions] que le contrat lui permettait de faire valoir contre le stipulant.",
+"x": [
+[
+"Le droit direct",
+"Le bénéficiaire s'adresse au promettant sans passer par le stipulant."
+],
+[
+"La limite",
+"Si le stipulant n'a pas payé, l'assureur peut le rappeler au bénéficiaire."
+]
+]
+},
+{
+"c": "cocc",
+"n": "118",
+"r": "COCC, article 118",
+"t": "Est responsable celui qui par [sa faute] [cause] [un dommage] à autrui.",
+"x": [
+[
+"1re condition, la faute",
+"Un manquement à une obligation préexistante, quelle qu'en soit la nature (art. 119)."
+],
+[
+"2e condition, le lien de causalité",
+"Le dommage doit découler de la faute. La force majeure ou la faute de la victime peuvent rompre ou atténuer ce lien (art. 128 et 129)."
+],
+[
+"3e condition, le dommage",
+"Matériel ou moral (art. 124), il doit toujours être certain et direct (art. 125)."
+]
+]
+},
+{
+"c": "cocc",
+"n": "119",
+"r": "COCC, article 119",
+"t": "La faute est [un manquement] à [une obligation préexistante] [de quelque nature qu'elle soit].",
+"x": [
+[
+"Le manquement",
+"Faire ce qu'il ne fallait pas, ou ne pas faire ce qu'il fallait."
+],
+[
+"L'obligation préexistante",
+"Il faut identifier la règle violée avant de parler de faute."
+],
+[
+"Toutes les sources",
+"Contrat, loi ou simple devoir de prudence."
+]
+]
+},
+{
+"c": "cocc",
+"n": "122",
+"r": "COCC, article 122",
+"t": "Commet une faute par abus de droit celui qui use de son droit dans [la seule intention de nuire] à autrui, ou qui en fait un usage [contraire à sa destination].",
+"x": [
+[
+"1er cas",
+"Construire un mur inutile pour priver son voisin de lumière."
+],
+[
+"2e cas",
+"Utiliser un droit pour un but qui n'est pas le sien."
+]
+]
+},
+{
+"c": "famille",
+"n": "1",
+"r": "Code de la famille, article premier (extrait)",
+"t": "La personnalité [commence à la naissance] et cesse au décès.\nCependant l’enfant peut acquérir des droits [du jour de sa conception] [s’il naît vivant].",
+"x": [
+[
+"Le début",
+"On devient sujet de droit en naissant."
+],
+[
+"L'enfant conçu",
+"Il peut hériter d'un père mort avant sa naissance."
+],
+[
+"La condition",
+"S'il ne naît pas vivant, il est réputé n'avoir acquis aucun droit."
+]
+]
+},
+{
+"c": "famille",
+"n": "12",
+"r": "Code de la famille, article 12",
+"t": "La personne est domiciliée au lieu de [son principal établissement] et, pour [son activité professionnelle], au lieu où elle exerce celle-ci.\nDe plus, la personne peut avoir [une ou plusieurs résidences] là où elle a d’autres centres d’intérêt.",
+"x": [
+[
+"Le domicile",
+"Le centre de la vie. On n'en a qu'un pour la vie privée."
+],
+[
+"Le domicile professionnel",
+"Utile pour savoir où assigner un commerçant."
+],
+[
+"La résidence",
+"Une simple situation de fait, à ne pas confondre avec le domicile."
+]
+]
+},
+{
+"c": "penal",
+"n": "1",
+"r": "Code pénal, article premier",
+"t": "L'infraction que les lois punissent de [peines de police] est une contravention.\nL'infraction que les lois punissent de [peines correctionnelles] est un délit.\nL'infraction que les lois punissent d'une [peine afflictive ou infamante] est un crime.",
+"x": [
+[
+"La contravention",
+"L'infraction la moins grave."
+],
+[
+"Le délit",
+"Vol, escroquerie, abus de confiance."
+],
+[
+"Le crime",
+"L'infraction la plus grave. C'est la peine prévue qui classe l'infraction, pas l'impression qu'elle laisse."
+]
+]
+},
+{
+"c": "penal",
+"n": "2",
+"r": "Code pénal, article 2",
+"t": "Toute tentative de crime qui aura été manifestée par [un commencement d'exécution], si elle n'a été suspendue ou si elle n'a manqué son effet que par des [circonstances indépendantes de la volonté] de son auteur, est considérée [comme le crime même].",
+"x": [
+[
+"1re condition",
+"Y penser ou s'y préparer ne suffit pas."
+],
+[
+"2e condition",
+"Celui qui renonce de lui-même n'est pas puni pour tentative."
+],
+[
+"La sanction",
+"La tentative de crime est punie comme le crime."
+]
+]
+},
+{
+"c": "penal",
+"n": "4",
+"r": "Code pénal, article 4",
+"t": "[Nul crime, nul délit, nulle contravention] ne peuvent être punis de peines qui n'étaient pas prévues par la loi ou le règlement [avant qu'ils fussent commis]",
+"x": [
+[
+"Toutes les infractions",
+"Le principe ne connaît pas d'exception."
+],
+[
+"Le temps",
+"La loi pénale ne punit pas le passé."
+]
+]
+},
+{
+"c": "traite",
+"n": "8",
+"r": "Traité OHADA, article 8",
+"t": "L’adoption des actes uniformes par le Conseil des Ministres requiert [l’unanimité] des représentants des Etats-Parties [présents et votants].\nL’adoption des actes uniformes n’est valable que si les deux tiers au moins des Etats-Parties sont représentés.\n[L’abstention] ne fait pas obstacle à l’adoption des actes uniformes.",
+"x": [
+[
+"L'unanimité",
+"Un seul vote contre suffit à bloquer le texte."
+],
+[
+"Qui compte ?",
+"Les absents ne bloquent rien."
+],
+[
+"L'abstention",
+"S'abstenir, ce n'est pas s'opposer."
+]
+]
+},
+{
+"c": "traite",
+"n": "10",
+"r": "Traité OHADA, article 10",
+"t": "Les actes uniformes sont [directement applicables] et [obligatoires] dans les Etats-Parties, nonobstant toute disposition contraire de droit interne, [antérieure ou postérieure].",
+"x": [
+[
+"Effet direct",
+"Aucun vote de l'Assemblée nationale n'est nécessaire."
+],
+[
+"Force obligatoire",
+"Le juge sénégalais doit appliquer l'Acte uniforme, sans possibilité de l'écarter."
+],
+[
+"Primauté",
+"Même une loi sénégalaise plus récente s'efface devant l'Acte uniforme."
+]
+]
+},
+{
+"c": "traite",
+"n": "13",
+"r": "Traité OHADA, article 13",
+"t": "Le contentieux relatif à l’application des actes uniformes est réglé [en première instance et en appel] par [les juridictions des Etats-Parties].",
+"x": [
+[
+"Le début du procès",
+"Le juge sénégalais applique lui-même les Actes uniformes."
+],
+[
+"Et ensuite ?",
+"Seule la cassation remonte à la CCJA (art. 14)."
+]
+]
+},
+{
+"c": "audcg",
+"n": "2",
+"r": "Acte uniforme sur le droit commercial général, article 2",
+"t": "Est commerçant celui qui fait de l’accomplissement d’[actes de commerce par nature] [sa profession].",
+"x": [
+[
+"L'activité",
+"Acheter pour revendre, par exemple (art. 3)."
+],
+[
+"L'habitude",
+"Vendre sa voiture une fois ne fait pas de toi un commerçant."
+]
+]
 }
-}
-};
+];
+// Article explique en tete de chaque fiche
+window.ADEL.annote={"intro": {"1": ["constitution", "1"], "3": ["constitution", "98"], "4": ["traite", "10"], "5": ["constitution", "76"], "7": ["constitution", "88"], "12": ["cocc", "14"]}, "contrats": {"1": ["cocc", "40"], "2": ["cocc", "43"], "4": ["cocc", "78"], "5": ["cocc", "61"], "6": ["cocc", "76"], "7": ["cocc", "87"], "8": ["cocc", "96"], "10": ["cocc", "104"]}};
 window.ADEL.ruban=[["constitution", "7", "La personne humaine est sacrée.", "Constitution, art. 7"], ["cocc", "118", "Est responsable celui qui par sa faute cause un dommage à autrui.", "COCC, art. 118"], ["cocc", "96", "Le contrat légalement formé crée entre les parties un lien irrévocable.", "COCC, art. 96"], ["cocc", "40", "Le contrat est un accord de volontés générateur d'obligations.", "COCC, art. 40"], ["famille", "1", "La personnalité commence à la naissance et cesse au décès.", "Code de la famille, art. 1er"], ["constitution", "91", "Le pouvoir judiciaire est gardien des droits et libertés définis par la Constitution et la loi.", "Constitution, art. 91"]];
+window.ADEL.biblio.push({k:"expliques",t:"Les articles expliqués",d:"Les passages importants sont surlignés. Touche-les pour lire l'explication.",i:"plume",b:"#d94f00",l:[]});
+// Matiere de chaque decision, dans l'ordre de la liste arrets
+["Introduction au droit", "Responsabilité civile", "Droit de la famille", "Droit de la famille", "Droit de la famille", "Procédure civile", "Droit administratif", "Droit des contrats", "Droit des contrats", "Droit des contrats", "Droit des biens", "Droit des contrats", "Droit de la famille", "Droit de la famille", "Droit de la famille", "Droit de la famille", "Droit de la famille", "Droit de la famille", "Droit pénal et procédure pénale", "Droit des contrats", "Introduction au droit", "Droit administratif", "Introduction au droit", "Droit administratif", "Droit de la famille", "Procédure civile", "Droit pénal et procédure pénale", "Droit pénal et procédure pénale", "Droit pénal et procédure pénale", "Droit des biens", "Droit de la famille", "Droit des contrats", "Droit des contrats", "Droit du travail", "Droit du travail"].forEach((m,i)=>window.ADEL.arrets[i].m=m);

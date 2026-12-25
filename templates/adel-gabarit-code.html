@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabarit PDF ADeL — Bibliothèque (Textes &amp; Codes)</title>
+  <!-- Polices officielles Charte ADeL v2.1 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================================
+       1. VARIABLES — CHARTE GRAPHIQUE ADeL v2.1
+       Dosage : ~55 % blanc/fonds doux | 20 % jaune | 15 % noir | 10 % accents
+       ===================================================================== */
+    :root {
+      --noir-encre: #14121F;
+      --jaune-surligneur: #FFE600;
+      --jaune-doux: #FFF3B0;
+      --rouge-epitoge: #DB1420;
+      --rouge-picto: #D3122A;
+      --accent-biblio: #0B6572;
+      --blanc: #FFFFFF;
+      --gris-bordure: #D6D3DC;
+      --gris-fond: #F6F5F8;
+      --gris-texte: #4A4658;
+
+      --font-titre: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+      --font-corps: 'Atkinson Hyperlegible', Georgia, sans-serif;
+      --font-note: 'Kalam', cursive, sans-serif;
+    }
+
+    /* Mode Noir & Blanc — Impression / Photocopie étudiante */
+    body.mode-nb {
+      --jaune-surligneur: #E8E8E8;
+      --jaune-doux: #F5F5F5;
+      --rouge-epitoge: #222222;
+      --rouge-picto: #14121F;
+      --accent-biblio: #14121F;
+      --gris-bordure: #999999;
+      --gris-fond: #F4F4F4;
+      --gris-texte: #333333;
+    }
+
+    /* =====================================================================
+       2. MISE EN PAGE & EN-TÊTES / PIEDS DE PAGE DYNAMIQUES (@page)
+       Compatible WeasyPrint / Prince / Paged.js
+       Corrige la désynchronisation des en-têtes du modèle COCC actuel
+       ===================================================================== */
+    @page {
+      size: A4;
+      margin: 22mm 18mm 22mm 18mm;
+
+      @top-left {
+        content: string(nom-code);
+        font-family: var(--font-titre);
+        font-weight: 800;
+        font-size: 7.5pt;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--accent-biblio);
+        border-bottom: 1.5pt solid var(--accent-biblio);
+        padding-bottom: 2mm;
+        margin-bottom: 4mm;
+      }
+
+      @top-right {
+        content: string(division-active);
+        font-family: var(--font-corps);
+        font-size: 7.5pt;
+        font-style: italic;
+        color: var(--gris-texte);
+        border-bottom: 1.5pt solid var(--gris-bordure);
+        padding-bottom: 2mm;
+        margin-bottom: 4mm;
+      }
+
+      @bottom-left {
+        content: "Document compilé, produit par ADEL, Académie de Droit En Ligne.";
+        font-family: var(--font-corps);
+        font-size: 7.5pt;
+        color: var(--gris-texte);
+        border-top: 0.75pt solid var(--gris-bordure);
+        padding-top: 2mm;
+      }
+
+      @bottom-right {
+        content: "Page " counter(page) " / " counter(pages);
+        font-family: var(--font-titre);
+        font-weight: 600;
+        font-size: 8pt;
+        color: var(--noir-encre);
+        border-top: 0.75pt solid var(--gris-bordure);
+        padding-top: 2mm;
+      }
+    }
+
+    @page :first {
+      margin: 0;
+      @top-left { content: none; border: none; }
+      @top-right { content: none; border: none; }
+      @bottom-left { content: none; border: none; }
+      @bottom-right { content: none; border: none; }
+    }
+
+    @page sommaire {
+      @top-right { content: "Sommaire"; }
+    }
+
+    /* =====================================================================
+       3. RESET & BASE TYPOGRAPHIQUE
+       ===================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-corps);
+      font-size: 10pt;
+      line-height: 1.52;
+      color: var(--noir-encre);
+      background-color: var(--blanc);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Barre d'outils visible uniquement à l'écran */
+    .toolbar-ecran {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: #14121F;
+      color: #FFFFFF;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-titre);
+      font-size: 13px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .toolbar-ecran .toolbar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-ecran button {
+      font-family: var(--font-titre);
+      font-weight: 600;
+      font-size: 12px;
+      padding: 7px 14px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .toolbar-ecran button:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-couleur { background: #FFE600; color: #14121F; }
+    .btn-nb { background: #FFFFFF; color: #14121F; }
+    .btn-print { background: #0B6572; color: #FFFFFF; }
+
+    @media print {
+      .toolbar-ecran { display: none !important; }
+      body { background: #FFFFFF; }
+    }
+
+    /* Conteneur de prévisualisation écran */
+    @media screen {
+      .page-couverture,
+      .page-sommaire,
+      .corps-code {
+        max-width: 210mm;
+        margin: 24px auto;
+        box-shadow: 0 4px 20px rgba(20, 18, 31, 0.12);
+        background: #FFFFFF;
+      }
+      .page-sommaire,
+      .corps-code {
+        padding: 20mm 18mm;
+      }
+    }
+
+    /* Variable CSS pour le nom du code dans l'en-tête */
+    .meta-nom-code {
+      string-set: nom-code attr(data-titre);
+      display: none;
+    }
+
+    /* =====================================================================
+       4. PAGE DE COUVERTURE
+       ===================================================================== */
+    .page-couverture {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 22mm 20mm 18mm 20mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      break-after: page;
+      position: relative;
+      background: var(--blanc);
+      border-left: 10mm solid var(--accent-biblio);
+    }
+
+    .couv-entete {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10mm;
+      border-bottom: 2pt solid var(--noir-encre);
+    }
+
+    /* Logo ADeL (zone de respiration respectée, largeur min >= 35mm) */
+    .logo-adel {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4mm; /* respiration */
+      margin: -4mm;
+    }
+
+    .logo-adel-texte {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .logo-adel-sigle {
+      font-family: var(--font-titre);
+      font-weight: 800;
+      font-size: 22pt;
+      color: var(--noir-encre);
+      letter-spacing: -0.02em;
+    }
+
+    .logo-adel-sigle .e-incline {
+      display: inline-block;
+      transform: rotate(-18deg) translateY(-1px);
+      color: var(--rouge-epitoge);
+    }
+
+    .logo-adel-nom {
+      font-family: var(--font-corps);
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gris-texte);
+      margin-top: 2px;
+    }
+
+    .badge-rubrique {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--jaune-doux);
+      border: 1.5pt solid var(--noir-encre);
+      border-left: 4pt solid var(--rouge-picto);
+      padding: 5px 12px;
+      font-family: var(--font-titre);
+      font-weight: 800;
+      font-size: 8.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--noir-encre);
+    }
+
+    .couv-centre {
+      margin: auto 0;
+      padding: 18mm 0;
+    }
+
+    .couv-collection {
+      font-family: var(--font-titre);
+      font-weight: 600;
+      font-size: 10pt;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-biblio);
+      margin-bottom: 6mm;
+    }
+
+    .couv-titre {
+      font-family: var(--font-titre);
+      font-weight: 800;
+      font-size: 28pt;
+      line-height: 1.12;
+      color: var(--noir-encre);
+      margin-bottom: 8mm;
+    }
+
+    .couv-titre .surligne {
+      background: var(--jaune-surligneur);
+      padding: 2px 6px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .couv-reference {
+      font-family: var(--font-corps);
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: var(--noir-encre);
+      border-left: 3pt solid var(--rouge-epitoge);
+      padding-left: 12px;
+      margin-bottom: 8mm;
+    }
+
+    .couv-statut {
+      display: inline-block;
+      background: var(--gris-fond);
+      border: 1pt solid var(--gris-bordure);
+      padding: 6px 12px;
+      font-size: 9pt;
+      color: var(--gris-texte);
+    }
+
+    .couv-accroche {
+      font-family: var(--font-note);
+      font-size: 13pt;
+      color: var(--noir-encre);
+      margin-top: 10mm;
+      border-top: 1pt dashed var(--gris-bordure);
+      padding-top: 5mm;
+      max-width: 140mm;
+    }
+
+    .couv-pied {
+      border-top: 1.5pt solid var(--noir-encre);
+      padding-top: 5mm;
+      font-size: 8.5pt;
+      color: var(--gris-texte);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .couv-pied strong {
+      color: var(--noir-encre);
+    }
+
+    .couv-avertissement {
+      background: var(--jaune-doux);
+      border-left: 3pt solid var(--noir-encre);
+      padding: 6px 10px;
+      font-size: 8pt;
+      color: var(--noir-encre);
+      margin-top: 4px;
+    }
+
+    /* =====================================================================
+       5. SOMMAIRE PAGINÉ AUTOMATIQUE
+       Utilise target-counter(attr(href), page) pour éviter les oublis/erreurs
+       ===================================================================== */
+    .page-sommaire {
+      page: sommaire;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .titre-sommaire {
+      font-family: var(--font-titre);
+      font-weight: 800;
+      font-size: 20pt;
+      color: var(--noir-encre);
+      margin-bottom: 6mm;
+      padding-bottom: 3mm;
+      border-bottom: 3pt solid var(--jaune-surligneur);
+    }
+
+    .toc-liste {
+      list-style: none;
+    }
+
+    .toc-item a {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      text-decoration: none;
+      color: var(--noir-encre);
+      padding: 2.5px 0;
+    }
+
+    /* Points de conduite + numéro de page dynamique */
+    .toc-item a::after {
+      content: leader('.') target-counter(attr(href), page);
+      font-family: var(--font-titre);
+      font-size: 8.5pt;
+      color: var(--gris-texte);
+      margin-left: 8px;
+    }
+
+    .toc-partie {
+      font-family: var(--font-titre);
+      font-weight: 800;
+      font-size: 10.5pt;
+      margin-top: 10px;
+      background: var(--jaune-doux);
+      padding: 3px 6px;
+      border-left: 3pt solid var(--accent-biblio);
+    }
+
+    .toc-livre {
+      font-family: var(--font-titre);
+      font-weight: 800;
+      font-size: 9.5pt;
+      margin-top: 6px;
+      padding-left: 10px;
+    }
+
+    .toc-titre {
+      font-weight: 700;
+      font-size: 9pt;
+      padding-left: 20px;
+    }
+
+    .toc-chapitre {
+      font-size: 8.8pt;
+      padding-left: 32px;
+      color: var(--gris-texte);
+    }
+
+    /* =====================================================================
+       6. HIÉRARCHIE DES DIVISIONS (string-set dynamique)
+       ===================================================================== */
+    .division-partie {
+      string-set: division-active attr(data-header);
+      page-break-before: always;
+      break-before: page;
+      background: var(--jaune-surligneur);
+      color: var(--noir-encre);
+      padding: 5mm 6mm;
+      margin-bottom: 6mm;
+      border-left: 5pt solid var(--noir-encre);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .division-partie h1 {
+      font-family: var(--font-titre);
+      font-weight: 800;
+      font-size: 16pt;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .division-livre {
+      string-set: division-active attr(data-header);
+      margin-top: 8mm;
+      margin-bottom: 4mm;
+      padding-bottom: 2mm;
+      border-bottom: 2pt solid var(--accent-biblio);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .division-livre h2 {
+      font-family: var(--font-titre);
+      font-weight: 800;
+      font-size: 13pt;
+      color: var(--accent-biblio);
+    }
+
+    .division-titre {
+      string-set: division-active attr(data-header);
+      margin-top: 6mm;
+      margin-bottom: 3mm;
+      padding: 2mm 3mm;
+      background: var(--jaune-doux);
+      border-left: 3pt solid var(--rouge-epitoge);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .division-titre h3 {
+      font-family: var(--font-titre);
+      font-weight: 800;
+      font-size: 11pt;
+      color: var(--noir-encre);
+    }
+
+    .division-chapitre {
+      string-set: division-active attr(data-header);
+      margin-top: 5mm;
+      margin-bottom: 3mm;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .division-chapitre h4 {
+      font-family: var(--font-titre);
+      font-weight: 600;
+      font-size: 10.5pt;
+      color: var(--noir-encre);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-bottom: 1pt solid var(--gris-bordure);
+      padding-bottom: 1mm;
+    }
+
+    .division-section {
+      margin-top: 4mm;
+      margin-bottom: 2mm;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .division-section h5 {
+      font-family: var(--font-corps);
+      font-weight: 700;
+      font-size: 9.8pt;
+      font-style: italic;
+      color: var(--gris-texte);
+    }
+
+    /* =====================================================================
+       7. BLOC ARTICLE INDIVISIBLE (Corrige les titres séparés de l'alinéa)
+       ===================================================================== */
+    .article {
+      margin-top: 3.5mm;
+      margin-bottom: 3.5mm;
+      padding-left: 3mm;
+      border-left: 1.5pt solid var(--gris-bordure);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .article-entete {
+      font-family: var(--font-titre);
+      font-size: 9.8pt;
+      margin-bottom: 1.2mm;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .article-num {
+      font-weight: 800;
+      color: var(--noir-encre);
+      background: var(--jaune-doux);
+      padding: 0 4px;
+      border-radius: 2px;
+      margin-right: 4px;
+    }
+
+    .article-intitule {
+      font-weight: 600;
+      color: var(--accent-biblio);
+    }
+
+    .article p {
+      text-align: justify;
+      hyphens: auto;
+      margin-bottom: 1.5mm;
+    }
+
+    .article ol.liste-legal {
+      margin: 1.5mm 0 1.5mm 6mm;
+      padding-left: 2mm;
+    }
+
+    .article ol.liste-legal li {
+      margin-bottom: 1mm;
+      text-align: justify;
+    }
+
+    /* Statut d'article abrogé / remplacé (ex. OHADA) */
+    .article.abroge {
+      border-left-color: var(--rouge-epitoge);
+      background: var(--gris-fond);
+      padding: 2mm 3mm;
+    }
+
+    .badge-statut {
+      display: inline-block;
+      font-family: var(--font-titre);
+      font-size: 7pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--rouge-epitoge);
+      border: 0.75pt solid var(--rouge-epitoge);
+      padding: 0 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* =====================================================================
+       8. NOTE PÉDAGOGIQUE (Kalam, 3 lignes max — Charte ADeL v2.1)
+       ===================================================================== */
+    .note-peda {
+      font-family: var(--font-note);
+      font-size: 9.5pt;
+      line-height: 1.38;
+      color: var(--noir-encre);
+      background: var(--jaune-doux);
+      border-left: 3pt solid var(--rouge-epitoge);
+      padding: 2.5mm 4mm;
+      margin: 3mm 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .note-peda strong {
+      font-family: var(--font-titre);
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--rouge-epitoge);
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRE D'OUTILS ÉCRAN (masquée à l'impression) -->
+  <div class="toolbar-ecran" role="region" aria-label="Options d'affichage et d'export">
+    <span><strong>ADeL v2.1</strong> — Gabarit Bibliothèque (Textes &amp; Codes)</span>
+    <div class="toolbar-actions">
+      <button type="button" class="btn-couleur" onclick="document.body.classList.remove('mode-nb')">Mode Couleur (PDF)</button>
+      <button type="button" class="btn-nb" onclick="document.body.classList.add('mode-nb')">Mode N&amp;B (Photocopie)</button>
+      <button type="button" class="btn-print" onclick="window.print()">Imprimer / Exporter PDF</button>
+    </div>
+  </div>
+
+  <!-- MÉTADONNÉE POUR EN-TÊTE COURANT DYNAMIQUE -->
+  <div class="meta-nom-code" data-titre="Code des obligations civiles et commerciales (COCC)"></div>
+
+  <!-- ===================================================================
+       PAGE DE COUVERTURE
+       =================================================================== -->
+  <section class="page-couverture">
+    <div class="couv-entete">
+      <!-- Logo ADeL v2.1 (SVG vectoriel net en couleur comme en N&B) -->
+      <div class="logo-adel">
+        <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="42" height="42" rx="6" fill="#14121F"/>
+          <path d="M12 31L21 9L30 31" stroke="#FFE600" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M15.5 23.5H26.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="31" cy="11" r="3" fill="#DB1420"/>
+        </svg>
+        <div class="logo-adel-texte">
+          <span class="logo-adel-sigle">AD<span class="e-incline">e</span>L</span>
+          <span class="logo-adel-nom">Académie de Droit En Ligne</span>
+        </div>
+      </div>
+
+      <div class="badge-rubrique">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        Textes et codes
+      </div>
+    </div>
+
+    <div class="couv-centre">
+      <div class="couv-collection">Bibliothèque juridique sénégalaise</div>
+      <h1 class="couv-titre">
+        <span class="surligne">Code des obligations</span><br>
+        <span class="surligne">civiles et commerciales</span>
+      </h1>
+      <div class="couv-reference">
+        Loi n° 63-62 du 10 juillet 1963 et lois modificatives suivantes
+      </div>
+      <div class="couv-statut">
+        <strong>Version :</strong> Édition compilée à jour des réformes OHADA — Décembre 2026
+      </div>
+      <p class="couv-accroche">
+        « Réviser le droit sénégalais, texte en main. »
+      </p>
+    </div>
+
+    <div class="couv-pied">
+      <div><strong>Contact :</strong> adel.etudiants@gmail.com</div>
+      <div>Document compilé, produit par ADEL, Académie de Droit En Ligne.</div>
+      <div class="couv-avertissement">
+        <strong>Avertissement :</strong> Ce support est un outil pédagogique de révision et de consultation. Seul le texte publié au <em>Journal officiel de la République du Sénégal</em> fait foi.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       SOMMAIRE PAGINÉ (Hiérarchie complète + numéros automatiques)
+       =================================================================== -->
+  <section class="page-sommaire">
+    <h2 class="titre-sommaire">Sommaire</h2>
+    <ul class="toc-liste">
+      <li class="toc-item toc-partie"><a href="#partie-1">Première partie : Partie générale</a></li>
+      <li class="toc-item toc-livre"><a href="#livre-1">Livre premier : Les sources des obligations</a></li>
+      <li class="toc-item toc-titre"><a href="#titre-1">Titre premier : Le contrat</a></li>
+      <li class="toc-item toc-chapitre"><a href="#chap-1">Chapitre premier : Formation du contrat</a></li>
+      <li class="toc-item toc-chapitre"><a href="#chap-1bis">Chapitre premier bis : Exemple d’intitulé complet</a></li>
+      <li class="toc-item toc-partie"><a href="#partie-3">Troisième partie : Les contrats spéciaux</a></li>
+      <li class="toc-item toc-livre"><a href="#livre-4">Livre quatrième : Les contrats de transport terrestre</a></li>
+      <li class="toc-item toc-livre"><a href="#livre-5">Livre cinquième : Les contrats aléatoires</a></li>
+      <li class="toc-item toc-chapitre"><a href="#chap-assu">Chapitre premier : L’assurance</a></li>
+    </ul>
+  </section>
+
+  <!-- ===================================================================
+       CORPS DU CODE (Exemples illustrant les corrections)
+       =================================================================== -->
+  <main class="corps-code">
+
+    <!-- PARTIE 1 -->
+    <div id="partie-1" class="division-partie" data-header="Première partie : Partie générale">
+      <h1>Première partie : Partie générale</h1>
+    </div>
+
+    <div id="livre-1" class="division-livre" data-header="Livre premier : Les sources des obligations">
+      <h2>Livre premier : Les sources des obligations</h2>
+    </div>
+
+    <div id="titre-1" class="division-titre" data-header="Titre premier : Le contrat">
+      <h3>Titre premier : Le contrat</h3>
+    </div>
+
+    <div id="chap-1" class="division-chapitre" data-header="Chapitre premier : Formation du contrat">
+      <h4>Chapitre premier : Formation du contrat</h4>
+    </div>
+
+    <div class="division-section">
+      <h5>Section première : Dispositions générales</h5>
+    </div>
+
+    <article class="article">
+      <div class="article-entete">
+        <span class="article-num">Article 40</span>
+        <span class="article-intitule">— Définition du contrat</span>
+      </div>
+      <p>Le contrat est un accord de volontés générateur d’obligations.</p>
+      <p>Il est soumis aux règles de formation et d’exécution fixées par le présent Code, sous réserve des dispositions particulières applicables à certains contrats.</p>
+    </article>
+
+    <article class="article">
+      <div class="article-entete">
+        <span class="article-num">Article 47</span>
+        <span class="article-intitule">— Conditions de validité (exemple de liste propre)</span>
+      </div>
+      <p>La validité du contrat est subordonnée à la réunion des conditions suivantes :</p>
+      <ol class="liste-legal">
+        <li>le consentement des parties qui s’obligent ;</li>
+        <li>leur capacité de contracter ;</li>
+        <li>un objet déterminé et licite ;</li>
+        <li>une cause licite pour le contrat et pour chacune des obligations.</li>
+      </ol>
+    </article>
+
+    <div class="note-peda">
+      <strong>Repère ADeL :</strong>
+      Ce bloc en police <em>Kalam</em> (3 lignes max) sert uniquement aux notes pédagogiques ou avertissements de mise à jour — jamais au texte de loi.
+    </div>
+
+    <div id="chap-1bis" class="division-chapitre" data-header="Chapitre premier bis : Exemple d’intitulé complet">
+      <h4>Chapitre premier bis : Exemple d’intitulé complet</h4>
+    </div>
+
+    <article class="article abroge">
+      <div class="article-entete">
+        <span class="article-num">Article 000</span>
+        <span class="article-intitule">— Disposition modifiée</span>
+        <span class="badge-statut">Remplacé OHADA</span>
+      </div>
+      <p>Exemple de rendu visuel pour signaler un article abrogé ou remplacé par un Acte uniforme OHADA, avec un liseré rouge épitoge discret (qui passe en gris foncé en mode N&amp;B).</p>
+    </article>
+
+    <!-- PARTIE 3 : TEST DE SYNCHRONISATION DYNAMIQUE DES EN-TÊTES -->
+    <div id="partie-3" class="division-partie" data-header="Troisième partie : Les contrats spéciaux">
+      <h1>Troisième partie : Les contrats spéciaux</h1>
+    </div>
+
+    <div id="livre-4" class="division-livre" data-header="Livre IV : Les contrats de transport terrestre">
+      <h2>Livre quatrième : Les contrats de transport terrestre</h2>
+    </div>
+
+    <article class="article">
+      <div class="article-entete">
+        <span class="article-num">Article 640</span>
+        <span class="article-intitule">— En-tête dynamique (test)</span>
+      </div>
+      <p>Tant que le lecteur se trouve dans ce livre, l’en-tête supérieur droit affiche automatiquement <em>« Livre IV : Les contrats de transport terrestre »</em>.</p>
+    </article>
+
+    <div id="livre-5" class="division-livre" data-header="Livre V : Les contrats aléatoires">
+      <h2>Livre cinquième : Les contrats aléatoires</h2>
+    </div>
+
+    <div id="chap-assu" class="division-chapitre" data-header="Livre V — Chapitre premier : L’assurance">
+      <h4>Chapitre premier : L’assurance</h4>
+    </div>
+
+    <article class="article">
+      <div class="article-entete">
+        <span class="article-num">Article 680</span>
+        <span class="article-intitule">— Bascule automatique de l’en-tête</span>
+      </div>
+      <p>Dès l’entrée dans ce chapitre, la directive CSS <code>string-set</code> met immédiatement à jour l’en-tête courant en <em>« Livre V — Chapitre premier : L’assurance »</em>. L’intitulé du livre précédent ne reste plus figé.</p>
+    </article>
+
+  </main>
+
+</body>
+</html>

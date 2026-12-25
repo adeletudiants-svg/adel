@@ -1,0 +1,51 @@
+{
+  "slug": "cocc",
+  "titre_court": "Code des obligations civiles et commerciales (COCC)",
+  "titre_lignes": [
+    "Code des obligations",
+    "civiles et commerciales"
+  ],
+  "collection": "Bibliothèque juridique sénégalaise",
+  "reference": "Loi n° 63-62 du 10 juillet 1963 et lois modificatives suivantes",
+  "version": "Édition compilée à jour des réformes OHADA — Décembre 2026",
+  "accroche": "Réviser le droit sénégalais, texte en main.",
+  "contact": "adel.etudiants@gmail.com",
+  "divisions": [
+    {
+      "id": "partie-1",
+      "niveau": "partie",
+      "titre": "Première partie : Partie générale",
+      "header": "Première partie : Partie générale",
+      "articles": []
+    },
+    {
+      "id": "chap-1",
+      "niveau": "chapitre",
+      "titre": "Chapitre premier : Formation du contrat",
+      "header": "Chapitre premier : Formation du contrat",
+      "articles": [
+        {
+          "numero": "Article 40",
+          "intitule": "Définition du contrat",
+          "statut": null,
+          "paragraphes": [
+            "Le contrat est un accord de volontés générateur d’obligations.",
+            "Il est soumis aux règles de formation et d’exécution fixées par le présent Code."
+          ],
+          "liste": [],
+          "note_peda": "Repère clé : vérifiez toujours l’articulation avec les dispositions spéciales."
+        },
+        {
+          "numero": "Article 000",
+          "intitule": "Disposition modifiée",
+          "statut": "Remplacé OHADA",
+          "paragraphes": [
+            "Exemple d’article signalé comme abrogé ou remplacé par un Acte uniforme OHADA."
+          ],
+          "liste": [],
+          "note_peda": null
+        }
+      ]
+    }
+  ]
+}

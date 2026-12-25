@@ -322,6 +322,7 @@ html header .chl{width:44px;height:44px;flex:none;justify-content:center;padding
 <script src="matiere-commercial.js"></script>
 <script src="matiere-suretes.js"></script>
 <script src="matiere-collectives.js"></script>
+<script src="matiere-contrats.js"></script>
 <script src="matiere-societes.js"></script>
 <script src="matiere-societes-complement.js"></script>
 <script src="matiere-proccivile.js"></script>
@@ -354,7 +355,7 @@ html header .chl{width:44px;height:44px;flex:none;justify-content:center;padding
 {
 const D=window.ADEL,$=i=>document.getElementById(i),KEY='adel-v1';
 /* matières : chacune se remplit avec son fichier matiere-<nom>.js, sans toucher à ce code */
-const MAT={m_constitutionnel:['Droit constitutionnel','l1','constitutionnel'],m_organisation:['Organisation judiciaire','l1','organisation'],m_histoire:['Histoire du droit','l1','histoire'],m_personnes:['Droit des personnes','l1','personnes'],m_famille:['Droit de la famille','l1','famille'],m_politique:['Système politique sénégalais','l1','politique'],m_responsabilite:['Responsabilité civile','l2','responsabilite'],m_administratif1:['Droit administratif, semestre 1','l2','administratif1'],m_administratif2:['Droit administratif, semestre 2','l2','administratif2'],m_biens:['Droit des biens','l2','biens'],m_communautaire:['Droit communautaire','l2','communautaire'],m_penal:['Droit pénal','l2','penal'],m_procedure:['Procédure pénale','l2','procedure'],m_commercial:['Droit commercial','l3prive','commercial'],m_suretes:['Droit des sûretés','l3prive','suretes'],m_collectives:['Procédures collectives (entreprises en difficulté)','l3prive','collectives'],m_societes:['Droit des sociétés','l3prive','societes'],m_proccivile:['Procédure civile','l3prive','proccivile'],m_dip:['Droit international privé','l3prive','dip'],m_arbitrage:['Arbitrage et médiation','l3prive','arbitrage'],m_comptable:['Droit comptable','l3prive','comptable'],m_speciaux:['Contrats spéciaux','l3prive','speciaux'],m_travail:['Droit du travail','l3prive','travail'],m_fiscal:['Droit fiscal','l3prive','fiscal'],m_numerique:['Droit du numérique','l3prive','numerique'],m_investissements:['Droit des investissements','l3prive','investissements'],m_assurances:['Droit des assurances','l3prive','assurances'],m_bancaire:['Droit bancaire','l3prive','bancaire'],m_intellectuelle:['Propriété intellectuelle','l3prive','intellectuelle'],m_successions:['Régimes matrimoniaux et successions','l3prive','successions'],m_international:['Droit international public','l3public','international'],m_humanitaire:['Droit international humanitaire','l3public','humanitaire'],m_construction:['Droit de la construction','l3public','construction'],m_urbanisme:['Droit de l\'urbanisme','l3public','urbanisme'],m_foncier:['Droit foncier','l3public','foncier'],m_administration:['Administration publique','l3public','administration'],m_electoral:['Droit électoral','l3public','electoral'],m_admbiens:['Droit administratif des biens','l3public','admbiens'],m_finances:['Finances publiques','l3public','finances'],m_contentieux:['Contentieux administratif','l3public','contentieux'],m_environnement:['Droit de l\'environnement','l3public','environnement'],m_libertes:['Libertés publiques','l3public','libertes'],m_fonction:['Droit de la fonction publique','l3public','fonction']};
+const MAT={m_contrats:['Droit des contrats','l2','contrats'],m_constitutionnel:['Droit constitutionnel','l1','constitutionnel'],m_organisation:['Organisation judiciaire','l1','organisation'],m_histoire:['Histoire du droit','l1','histoire'],m_personnes:['Droit des personnes','l1','personnes'],m_famille:['Droit de la famille','l1','famille'],m_politique:['Système politique sénégalais','l1','politique'],m_responsabilite:['Responsabilité civile','l2','responsabilite'],m_administratif1:['Droit administratif, semestre 1','l2','administratif1'],m_administratif2:['Droit administratif, semestre 2','l2','administratif2'],m_biens:['Droit des biens','l2','biens'],m_communautaire:['Droit communautaire','l2','communautaire'],m_penal:['Droit pénal','l2','penal'],m_procedure:['Procédure pénale','l2','procedure'],m_commercial:['Droit commercial','l3prive','commercial'],m_suretes:['Droit des sûretés','l3prive','suretes'],m_collectives:['Procédures collectives (entreprises en difficulté)','l3prive','collectives'],m_societes:['Droit des sociétés','l3prive','societes'],m_proccivile:['Procédure civile','l3prive','proccivile'],m_dip:['Droit international privé','l3prive','dip'],m_arbitrage:['Arbitrage et médiation','l3prive','arbitrage'],m_comptable:['Droit comptable','l3prive','comptable'],m_speciaux:['Contrats spéciaux','l3prive','speciaux'],m_travail:['Droit du travail','l3prive','travail'],m_fiscal:['Droit fiscal','l3prive','fiscal'],m_numerique:['Droit du numérique','l3prive','numerique'],m_investissements:['Droit des investissements','l3prive','investissements'],m_assurances:['Droit des assurances','l3prive','assurances'],m_bancaire:['Droit bancaire','l3prive','bancaire'],m_intellectuelle:['Propriété intellectuelle','l3prive','intellectuelle'],m_successions:['Régimes matrimoniaux et successions','l3prive','successions'],m_international:['Droit international public','l3public','international'],m_humanitaire:['Droit international humanitaire','l3public','humanitaire'],m_construction:['Droit de la construction','l3public','construction'],m_urbanisme:['Droit de l\'urbanisme','l3public','urbanisme'],m_foncier:['Droit foncier','l3public','foncier'],m_administration:['Administration publique','l3public','administration'],m_electoral:['Droit électoral','l3public','electoral'],m_admbiens:['Droit administratif des biens','l3public','admbiens'],m_finances:['Finances publiques','l3public','finances'],m_contentieux:['Contentieux administratif','l3public','contentieux'],m_environnement:['Droit de l\'environnement','l3public','environnement'],m_libertes:['Libertés publiques','l3public','libertes'],m_fonction:['Droit de la fonction publique','l3public','fonction']};
 for(const k in MAT)D[k]=Object.assign({titre:MAT[k][0],chapeau:'',fiches:[],cartes:[],quiz:[],cas:null,carte:null},window.MATIERE?.[MAT[k][2]]);
 D.bientot={l1:[],l2:[]};
 const L3={l3prive:['Licence 3 et Master, droit privé','Droit des affaires, droit du travail, droit fiscal et les autres matières du privé.'],l3public:['Licence 3 et Master, droit public','Droit international, droit foncier, administration et les autres matières du public.']};
@@ -597,7 +598,7 @@ if(cible){if(cible.open!=null)cible.open=true;cible.scrollIntoView()}else if(fir
 const CL='adel-site';let db=null,MO={},MOI={},proprio=false,etat='Connexion…';
 const corpsAj=async id=>{if(frais[id])return frais[id];const a=AJ.find(z=>z.id===id);if(!a)throw 0;if(a.texteDisponible===false)return frais[id]='';if(proprio)return frais[id]=await(await gh(`/contents/ajouts/${id}.txt`,{brut:1})).text();const x=await fetch(`ajouts/${id}.txt?v=${a.maj||0}`);if(!x.ok)throw 0;return frais[id]=await x.text()};
 const lisQ=t=>{const L=[];let c=null;for(let l of t.split('\n')){l=l.trim();const m=l.match(/^(Q|R|N)\s*:\s*(.+)$/i);if(m&&/q/i.test(m[1])){c={q:m[2],b:'',f:[],e:'',r:'',n:1};L.push(c)}else if(!c||!l)continue;else if(m&&/n/i.test(m[1]))c.n=Math.min(3,Math.max(1,parseInt(m[2])||1));else if(m)c.r=m[2];else if(/^\+/.test(l))c.b=l.slice(1).trim();else if(/^[-–]/.test(l))c.f.push(l.slice(1).trim());else if(/^=/.test(l))c.e=l.slice(1).trim();else if(c.r)c.r+=' '+l}return L};
-const NQ={},charge=()=>{for(const k of['intro','contrats']){NQ[k]??=[D[k].quiz.length,D[k].cartes.length];D[k].quiz.length=NQ[k][0];D[k].cartes.length=NQ[k][1]}const an=AJ.filter(a=>a.type==='annot').sort((a,b)=>a.maj-b.maj);if(!an.length)TA=D.expliques;else Promise.all(an.map(a=>corpsAj(a.id).catch(()=>''))).then(l=>{if(AJ.filter(a=>a.type==='annot').length!==an.length)return;const M=new Map(D.expliques.map(z=>[z.c+' '+z.n,z]));l.flatMap(lisA).filter(z=>!z.err).forEach(z=>M.set(z.c+' '+z.n,z));TA=[...M.values()];if(!location.hash.startsWith('#gestion'))rafr()});AJ.filter(a=>(a.type==='quiz'||a.type==='cartes')&&(!a.niveau||/^(Licence [12]|Méthodologie)$/.test(a.niveau))).forEach(async a=>{const k=a.niveau==='Licence 2'?'contrats':'intro',maj=a.maj;try{const L=lisQ(await corpsAj(a.id));if(!AJ.some(z=>z.id===a.id&&z.maj===maj)||D[k].quiz._v===a.id+maj)return;L.forEach(x=>{if(a.type==='quiz'){if(x.b&&x.f.length&&!D[k].quiz.some(z=>z[0]===E(x.q)))D[k].quiz.push([E(x.q),[x.b,...x.f].map(E),E(x.e),x.n])}else if(x.r&&!D[k].cartes.some(z=>z[1]===E(x.q)))D[k].cartes.push([E(a.titre),E(x.q),E(x.r),''])})}catch(e){}})};
+const NQ={},charge=()=>{const allKeys=new Set(['intro','contrats',...Object.keys(MAT).filter(k=>D[k])]);for(const k of allKeys){if(!D[k])continue;D[k].quiz||=[];D[k].cartes||=[];NQ[k]??=[D[k].quiz.length,D[k].cartes.length];D[k].quiz.length=NQ[k][0];D[k].cartes.length=NQ[k][1]}const an=AJ.filter(a=>a.type==='annot').sort((a,b)=>a.maj-b.maj);if(!an.length)TA=D.expliques;else Promise.all(an.map(a=>corpsAj(a.id).catch(()=>''))).then(l=>{if(AJ.filter(a=>a.type==='annot').length!==an.length)return;const M=new Map(D.expliques.map(z=>[z.c+' '+z.n,z]));l.flatMap(lisA).filter(z=>!z.err).forEach(z=>M.set(z.c+' '+z.n,z));TA=[...M.values()];if(!location.hash.startsWith('#gestion'))rafr()});AJ.filter(a=>a.type==='quiz'||a.type==='cartes').forEach(async a=>{const mt=(a.matiere||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');let k=Object.keys(MAT).find(key=>D[key]&&((D[key].titre||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')===mt||(MAT[key][0]||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')===mt||(MAT[key][2]||'').toLowerCase()===mt));if(!k)k=a.niveau==='Licence 2'?'contrats':'intro';if(!D[k])return;D[k].quiz||=[];D[k].cartes||=[];const maj=a.maj;try{const L=lisQ(await corpsAj(a.id));if(!AJ.some(z=>z.id===a.id&&z.maj===maj)||D[k].quiz._v===a.id+maj)return;L.forEach(x=>{if(a.type==='quiz'){if(x.b&&x.f.length&&!D[k].quiz.some(z=>z[0]===E(x.q)))D[k].quiz.push([E(x.q),[x.b,...x.f].map(E),E(x.e),x.n])}else if(x.r&&!D[k].cartes.some(z=>z[1]===E(x.q)))D[k].cartes.push([E(a.titre),E(x.q),E(x.r),''])})}catch(e){}})};
 const riche=t=>{const o=[];let u=0;for(const l of t.split('\n')){const x=E(l.trim()).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');const li=/^[-•] /.test(l.trim());if(u&&!li){o.push('</ul>');u=0}if(!x)continue;if(li){if(!u){o.push('<ul>');u=1}o.push('<li>'+x.replace(/^[-•] /,'')+'</li>')}else if(/^###\s/.test(x))o.push('<h4>'+x.slice(4)+'</h4>');else if(/^##\s/.test(x))o.push('<h3>'+x.slice(3)+'</h3>');else if(/^#\s/.test(x))o.push('<h2>'+x.slice(2)+'</h2>');else o.push('<p>'+x+'</p>')}if(u)o.push('</ul>');return o.join('')};
 /* Cas pratiques ajoutables depuis Gestion : ## Énoncé / ## Question juridique / ## Corrigé. */
 function parseCas(t){const S={enonce:[],question:[],corrige:[],intro:[]};let cur='intro';for(const line of String(t||'').replace(/\r/g,'').split('\n')){const h=line.trim().replace(/^#{1,2}\s*/,'').replace(/:$/,'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');if(/^(enonce|faits|situation)$/.test(h)){cur='enonce';continue}if(/^(question|question juridique|probleme de droit)$/.test(h)){cur='question';continue}if(/^(corrige|correction|solution)$/.test(h)){cur='corrige';continue}S[cur].push(line)}const clean=k=>S[k].join('\n').trim();const c={enonce:clean('enonce'),question:clean('question'),corrige:clean('corrige')};c.valid=!!(c.enonce&&c.question&&c.corrige);return c}
@@ -610,10 +611,10 @@ const appl=r=>{if(!r||r.nodeType===1&&r.closest?.(HORS))return;const w=document.
 new MutationObserver(l=>{if(Object.keys(MO).length)l.forEach(m=>m.addedNodes.forEach(appl))}).observe(document.body,{childList:true,subtree:true});
 const appliqueTextesIndependants=()=>{document.querySelectorAll('[data-adel-instance]').forEach(el=>{if(!Object.prototype.hasOwnProperty.call(el,'_adelDefaultHTML'))el._adelDefaultHTML=el.innerHTML;const v=MOI[el.dataset.adelInstance];if(typeof v==='string'){if(el.dataset.adelMultiline==='paragraphs')el.innerHTML=v.split(/\n\s*\n/).map(x=>`<p>${E(x.trim())}</p>`).join('');else el.textContent=v}else el.innerHTML=el._adelDefaultHTML})};
 const recoit=(aj,mo,moi)=>{if(aj){const v={};AJ.forEach(a=>v[a.id]=a);AJ=aj.filter(a=>a&&a.id&&a.titre).map(a=>v[a.id]?.maj===a.maj?v[a.id]:a).sort((a,b)=>(b.maj||0)-(a.maj||0));majCT();charge();for(const k in TX)if(k.startsWith('aj'))delete TX[k];RS0();AJ.filter(a=>!['quiz','cartes','annot'].includes(a.type)).forEach(a=>RS.push({ty:TYA[a.type]?.[0]||'Fiche de cours',t:a.titre,h:a.type==='code'?'article-'+(a.remplace||'aj'+a.id):'doc-'+a.id,nv:a.type==='code'||a.type==='decision'?'Bibliothèque':a.niveau||'Méthodologie',c:a.niveau==='Licence 1'?'n1':a.niveau==='Licence 2'?'n2':a.type==='methode'?'n3':'',m:a.matiere||(a.type==='code'?rayon(a.rayon||'textes')?.t:a.type==='decision'?a.source||'Jurisprudence':'Autres ressources')||'',g:a.type==='decision'?a.matiere||'Autres décisions':'',x:plat([a.titre,a.desc,a.matiere,a.domaine,a.niveau,a.source,(a.texte||'').slice(0,20000)].join(' '))}))}
-if(mo)MO=mo;if(moi)MOI=moi;appliqueTextesIndependants();appl(document.body);if(location.hash.match(/^#(intro|contrats)/))ecoute();try{localStorage.setItem(CL,JSON.stringify({m:MO}))}catch(e){}};
+if(mo)MO=mo;if(moi)MOI=moi;appliqueTextesIndependants();appl(document.body);if(location.hash.match(/^#(intro|contrats|matiere)/)||MAT[location.hash.slice(1).split('-')[0]])ecoute();try{localStorage.setItem(CL,JSON.stringify({m:MO}))}catch(e){}};
 const rafr=()=>{const v=(location.hash.slice(1)||'accueil').split('-')[0];if(['niveau','l1','l2',...nivs(),'accueil','cours','ressources','bibliotheque','doc','gestion'].includes(v)&&!(v==='gestion'&&$('gt')?.value)||/^#niv/.test(location.hash)||/^#(article|lire)-/.test(location.hash)&&(proprio||Object.keys(AR).length||AJ.some(a=>a.type==='code')))route(true)};
 try{MO=JSON.parse(localStorage.getItem(CL)||'{}').m||{}}catch(e){}
-fetch('ajouts.json?v='+Date.now()).then(x=>x.ok?x.json():null).then(j=>{if(j&&!db){AR=j.articles||{};fusR(j.rayons);fusN(j.niveaux);recoit(j.ajouts||[],j.textes||{},j.textesIndependants||{});rafr()}}).catch(()=>{});
+fetch('ajouts.json?v='+Date.now()).then(x=>x.ok?x.json():null).then(j=>{if(j&&!db){AR=j.articles||{};fusR(j.rayons);fusN(j.niveaux);window.ADEL_MASQUES=j.masques||[];window.ADEL_CM=j.cartesMentales||{};recoit(j.ajouts||[],j.textes||{},j.textesIndependants||{});window.adelApplMasques?.();window.adelApplCM?.();rafr()}}).catch(()=>{});
 /* ---------- acces de gestion : le site est range sur GitHub, on y enregistre avec une cle personnelle ---------- */
 const AC='adel-acces';let acces=null;try{localStorage.removeItem(AC);acces=JSON.parse(sessionStorage.getItem(AC)||'null')}catch(e){}
 const b64=t=>{const u=new TextEncoder().encode(t);let z='';for(let i=0;i<u.length;i+=30000)z+=String.fromCharCode(...u.subarray(i,i+30000));return btoa(z)};
@@ -625,7 +626,7 @@ const lit=async()=>{try{return JSON.parse(await(await gh('/contents/ajouts.json'
 const enreg=async(f,msg)=>{const j=await lit();j.ajouts||=[];j.textes||={};f(j);await ecrit('ajouts.json',JSON.stringify(j,null,1),msg);AR=j.articles||{};fusR(j.rayons);fusN(j.niveaux);recoit(j.ajouts.map(a=>({...a,texte:frais[a.id]||''})),j.textes,j.textesIndependants)};
 const frais={};
 const outils=()=>{if(!$('out'))document.body.insertAdjacentHTML('beforeend','<div class="outil" id="out"><a href="#gestion">Gérer le site</a><button id="bed">Modifier les textes</button></div>');$('bed').onclick=()=>{const on=document.body.classList.toggle('edite');$('bed').textContent=on?'Terminer':'Modifier les textes';$('out').firstChild.textContent=on?'Touche un texte pour le changer':'Gérer le site'}};
-const entre=async()=>{const p=await(await gh('')).json();if(!p.permissions?.push){const e=new Error('droits');e.s=403;throw e}const j=await lit();db=1;proprio=true;etat='ok';AR=j.articles||{};fusR(j.rayons);fusN(j.niveaux);recoit(j.ajouts||[],j.textes||{},j.textesIndependants||{});outils();rafr()};
+const entre=async()=>{const p=await(await gh('')).json();if(!p.permissions?.push){const e=new Error('droits');e.s=403;throw e}const j=await lit();db=1;proprio=true;etat='ok';AR=j.articles||{};fusR(j.rayons);fusN(j.niveaux);window.ADEL_MASQUES=j.masques||[];window.ADEL_CM=j.cartesMentales||{};recoit(j.ajouts||[],j.textes||{},j.textesIndependants||{});window.adelApplMasques?.();window.adelApplCM?.();outils();rafr()};
 if(acces)entre().catch(e=>{etat=e.s===401?'cle':'erreur';rafr()});else etat='absent';
 /* modifier un article d'un code */
 const ouvreA=async(c,n)=>{const T=await brut(c),o=T.find(a=>a[0]===n),m=AR[c]?.[n];if(!o)return;const el=document.createElement('div');el.className='edi';el.innerHTML=`<div role="dialog" aria-modal="true" aria-label="Modifier cet article"><h2 style="font-size:24px">${E(CT[c].t)}${n==='texte'?'':', article '+nomA(n)}</h2><label for="eat">Titre de l'article (facultatif)</label><input type="text" id="eat" value="${E(m?.t??o[3])}"><label for="eax">Texte</label><textarea id="eax" style="min-height:240px"></textarea><label for="ean">Note sous l'article (facultatif)</label><input type="text" id="ean" value="${E(m?.n??o[2])}" placeholder="Exemple : modifié par la loi du…"><p class="aide" id="eam" aria-live="polite">Le PDF à télécharger et l'article expliqué gardent leur propre texte.</p><div class="row"><button class="btn f" id="eao">Enregistrer</button>${m?'<button id="ear">Remettre le texte d\'origine</button>':''}<button id="eaa">Annuler</button></div></div>`;document.body.append(el);$('eax').value=m?.x??o[1];$('eax').focus();
@@ -635,9 +636,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ma]');if(b
 /* Textes de présentation indépendants : la bio du fondateur et le crédit du pied de page ne partagent plus le même remplacement. */
 const ouvreInstance=el=>{const key=el.dataset.adelInstance,initial=MOI[key]??el.innerText.replace(/\n{3,}/g,'\n\n').trim(),dlg=document.createElement('div');dlg.className='edi';dlg.innerHTML='<div role="dialog" aria-modal="true" aria-label="Modifier ce texte"><h2 style="font-size:24px">Modifier ce texte indépendamment</h2><textarea id="edi-instance" style="min-height:190px"></textarea><p class="aide" id="edi-instance-msg">Cette modification ne changera pas les autres mentions du fondateur.</p><div class="row"><button class="btn f" id="edi-instance-save">Enregistrer</button><button id="edi-instance-reset">Rétablir le texte d’origine</button><button id="edi-instance-cancel">Annuler</button></div></div>';document.body.append(dlg);const ta=dlg.querySelector('#edi-instance');ta.value=initial;ta.focus();const close=()=>dlg.remove();const save=async value=>{const next={...MOI};if(value==null)delete next[key];else next[key]=value.trim();dlg.querySelector('#edi-instance-msg').textContent='Enregistrement…';try{await enreg(j=>{j.textesIndependants||={};if(value==null)delete j.textesIndependants[key];else j.textesIndependants[key]=value.trim()},'Texte indépendant : '+key);MOI=next;appliqueTextesIndependants();close()}catch(e){dlg.querySelector('#edi-instance-msg').textContent="L’enregistrement n’a pas fonctionné. Réessaie."}};dlg.querySelector('#edi-instance-save').onclick=()=>{if(ta.value.trim())save(ta.value);else dlg.querySelector('#edi-instance-msg').textContent='Le texte ne peut pas être vide.'};dlg.querySelector('#edi-instance-reset').onclick=()=>save(null);dlg.querySelector('#edi-instance-cancel').onclick=close;dlg.onkeydown=e=>{if(e.key==='Escape')close()}};
 /* mode modification */
-const ouvreE=n=>{const o=n._o??norm(n.data),el=document.createElement('div');el.className='edi';el.innerHTML='<div role="dialog" aria-modal="true" aria-label="Modifier ce texte"><h2 style="font-size:24px">Modifier ce texte</h2><textarea id="edt"></textarea><p class="aide" id="edm" aria-live="polite">Le même texte sera changé partout où il apparaît sur le site.</p><div class="row"><button class="btn f" id="edo">Enregistrer</button>'+(n._o?'<button id="edr">Remettre le texte d\'origine</button>':'')+'<button id="eda">Annuler</button></div></div>';document.body.append(el);const t=$('edt');t.value=norm(n.data);t.focus();
+const ouvreE=n=>{const o=n._o??norm(n.data),el=document.createElement('div');el.className='edi';el.innerHTML='<div role="dialog" aria-modal="true" aria-label="Modifier ce texte"><h2 style="font-size:24px">Modifier ce texte</h2><textarea id="edt"></textarea><p class="aide" id="edm" aria-live="polite">Le même texte sera changé partout où il apparaît sur le site.</p><div class="row"><button class="btn f" id="edo">Enregistrer</button>'+(n._o?'<button id="edr">Remettre le texte d\'origine</button>':'')+'<button id="edm-hide" style="color:#a12622;border-color:#d99a98">Masquer / Supprimer ce bloc</button><button id="eda">Annuler</button></div></div>';document.body.append(el);const t=$('edt');t.value=norm(n.data);t.focus();
 const fin=async g=>{const m={...MO};if(g==null||norm(g)===o)delete m[o];else m[o]=norm(g);$('edm').textContent='Enregistrement…';try{await enreg(j=>{if(m[o]==null)delete j.textes[o];else j.textes[o]=m[o]},'Texte du site modifié');el.remove()}catch(e){$('edm').textContent="L'enregistrement n'a pas fonctionné. Vérifie ta connexion, puis réessaie."}};
-$('edo').onclick=()=>{if(norm(t.value))fin(t.value)};$('eda').onclick=()=>el.remove();if($('edr'))$('edr').onclick=()=>fin(null);el.onkeydown=e=>{if(e.key==='Escape')el.remove()}};
+$('edo').onclick=()=>{if(norm(t.value))fin(t.value)};const _bh=$('edm-hide');if(_bh)_bh.onclick=async()=>{if(!confirm('Masquer ce bloc sur le site ? (Tu pourras le réafficher à tout moment depuis #gestion.)'))return;$('edm').textContent='Masquage en cours…';const key=norm(n._o??n.data).slice(0,220);window.ADEL_MASQUES=window.ADEL_MASQUES||[];if(!window.ADEL_MASQUES.includes(key))window.ADEL_MASQUES.push(key);try{await enreg(j=>{j.masques=j.masques||[];if(!j.masques.includes(key))j.masques.push(key)},'Bloc masqué');window.adelApplMasques?.();el.remove()}catch(e){window.adelApplMasques?.();el.remove();alert('Masqué localement (enregistre ta clé GitHub dans #gestion pour sauvegarder en ligne).')}}; $('eda').onclick=()=>el.remove();if($('edr'))$('edr').onclick=()=>fin(null);el.onkeydown=e=>{if(e.key==='Escape')el.remove()}};
 document.addEventListener('click',e=>{if(!document.body.classList.contains('edite')||e.target.closest('.outil,.edi,header')&&!e.target.closest('.ruban'))return;const tx=e.target.closest('[data-ar]');if(tx){e.preventDefault();e.stopPropagation();ouvreA(...tx.dataset.ar.split('|'));return}const instance=e.target.closest('[data-adel-instance]');if(instance){e.preventDefault();e.stopPropagation();ouvreInstance(instance);return}e.preventDefault();e.stopPropagation();if(e.target.closest(HORS))return;let n=null;const p=document.caretPositionFromPoint?.(e.clientX,e.clientY),q=p?p.offsetNode:document.caretRangeFromPoint?.(e.clientX,e.clientY)?.startContainer;if(q?.nodeType===3&&norm(q.data)&&e.target.contains(q))n=q;else{const w=document.createTreeWalker(e.target,4);while(w.nextNode())if(norm(w.currentNode.data)){n=w.currentNode;break}}if(n&&!n.parentElement.closest(HORS))ouvreE(n)},true);
 /* page de gestion */
 const lib=u=>new Promise((ok,ko)=>{const x=document.createElement('script');x.src=u;x.onload=ok;x.onerror=ko;document.head.append(x)}),CDN='https://cdnjs.cloudflare.com/ajax/libs/';
@@ -1255,6 +1256,282 @@ html[data-adel-theme="nuit"] .adel-tabs-wrapper::after{
       });
     }
   });
+})();
+</script>
+
+
+<style id="adel-v5-styles">
+.adel-v5-panel{margin:22px 0;padding:18px;border:1px solid rgba(0,0,0,.12);border-radius:14px;background:rgba(255,255,255,.72)}
+.adel-v5-panel h3{margin:0 0 8px;font-size:18px}
+.adel-v5-panel .adel-v5-sub{font-size:13px;opacity:.75;margin:0 0 12px}
+.adel-v5-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.adel-v5-row select,.adel-v5-row input[type=text],.adel-v5-panel textarea{padding:8px 10px;border:1px solid rgba(0,0,0,.2);border-radius:8px;font-family:inherit;font-size:14px;background:#fff}
+.adel-v5-panel textarea{width:100%;min-height:90px;box-sizing:border-box}
+.adel-v5-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#f3f4f6;border:1px solid rgba(0,0,0,.12);font-size:13px;margin:3px}
+.adel-v5-chip button{border:0;background:none;color:#a12622;font-weight:700;cursor:pointer;padding:0 2px}
+.adel-v5-branch{border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:10px;margin:8px 0;background:#fff}
+.adel-v5-hidden{display:none!important}
+.adel-v5-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:#e6f4ea;color:#137333;margin-left:6px}
+</style>
+<script id="adel-v5-backoffice">
+(function(){
+  window.ADEL_MASQUES = window.ADEL_MASQUES || [];
+  window.ADEL_CM = window.ADEL_CM || {};
+
+  // 1) Application des blocs masqués
+  window.adelApplMasques = function(){
+    document.querySelectorAll('.adel-v5-hidden').forEach(el => el.classList.remove('adel-v5-hidden'));
+    const list = window.ADEL_MASQUES || [];
+    if(!list.length) return;
+    const set = new Set(list.map(s => String(s).trim()).filter(Boolean));
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const hits = [];
+    while(w.nextNode()){
+      const n = w.currentNode;
+      if(!n.data || !n.data.trim()) continue;
+      if(n.parentElement && n.parentElement.closest('#gestion,#out,.edi,.adel-v5-panel')) continue;
+      const t = n.data.replace(/\s+/g,' ').trim().slice(0,220);
+      if(set.has(t)) hits.push(n.parentElement);
+    }
+    hits.forEach(el => {
+      if(!el) return;
+      const blk = el.closest('li,p,h3,h4,article,details,.card,.adel-audio-card') || el;
+      blk.classList.add('adel-v5-hidden');
+    });
+  };
+
+  // 2) Application des cartes mentales personnalisées
+  window.adelApplCM = function(){
+    const cm = window.ADEL_CM || {};
+    Object.keys(cm).forEach(k => {
+      if(typeof D !== 'undefined' && D[k] && Array.isArray(cm[k])){
+        D[k].carte = cm[k];
+      }
+    });
+  };
+
+  // Helper liste des matières disponibles
+  function getMatList(){
+    const res = [];
+    if(typeof D !== 'undefined'){
+      if(D.intro) res.push(['intro', D.intro.titre || 'Introduction au droit (L1)']);
+      if(D.contrats) res.push(['contrats', D.contrats.titre || 'Droit des contrats (L2)']);
+    }
+    if(typeof MAT !== 'undefined'){
+      Object.keys(MAT).forEach(k => {
+        if(!res.some(x => x[0] === k)){
+          res.push([k, (typeof D !== 'undefined' && D[k]?.titre) || MAT[k][0] || k]);
+        }
+      });
+    }
+    return res;
+  }
+
+  // 3) Injection des 3 nouveaux modules dans #gestion
+  function mountGestionPanels(){
+    const g = document.getElementById('gestion');
+    if(!g || document.getElementById('adel-v5-root')) return;
+    const root = document.createElement('div');
+    root.id = 'adel-v5-root';
+    root.innerHTML = `
+      <div class="adel-v5-panel" id="adel-masques-panel">
+        <h3>Blocs masqués / supprimés <span class="adel-v5-badge">Réversible</span></h3>
+        <p class="adel-v5-sub">Les blocs masqués via « Modifier les textes » apparaissent ici. Clique sur <b>×</b> pour les réafficher.</p>
+        <div id="adel-masques-list"></div>
+      </div>
+
+      <div class="adel-v5-panel" id="adel-mm-editor">
+        <h3>Éditeur visuel de carte mentale</h3>
+        <p class="adel-v5-sub">Sélectionne une matière, ajoute/modifie ses branches sans écrire de code, puis enregistre dans <code>ajouts.json</code>.</p>
+        <div class="adel-v5-row">
+          <select id="adel-mm-mat"></select>
+          <button type="button" class="btn" id="adel-mm-add">+ Ajouter une branche</button>
+          <button type="button" class="btn f" id="adel-mm-save">Enregistrer la carte mentale</button>
+        </div>
+        <div id="adel-mm-branches"></div>
+        <p class="aide" id="adel-mm-msg" aria-live="polite"></p>
+      </div>
+
+      <div class="adel-v5-panel" id="adel-io-panel">
+        <h3>Import / Export rapide (JSON)</h3>
+        <p class="adel-v5-sub">Sauvegarde ou importe tes contenus (<code>ajouts</code>, <code>masques</code>, <code>cartesMentales</code>) en un clic.</p>
+        <div class="adel-v5-row">
+          <button type="button" class="btn" id="adel-io-export">Exporter ajouts.json</button>
+          <label class="btn" style="cursor:pointer">Importer un fichier .json<input type="file" id="adel-io-file" accept=".json,application/json" hidden></label>
+        </div>
+        <textarea id="adel-io-text" placeholder='Colle ici un JSON { "ajouts": [...], "masques": [...], "cartesMentales": {...} }'></textarea>
+        <div class="adel-v5-row">
+          <button type="button" class="btn f" id="adel-io-import">Appliquer le JSON collé</button>
+        </div>
+        <p class="aide" id="adel-io-msg" aria-live="polite"></p>
+      </div>
+    `;
+    g.appendChild(root);
+
+    renderMasques();
+    initMMEditor();
+    initIOPanel();
+  }
+
+  function renderMasques(){
+    const box = document.getElementById('adel-masques-list');
+    if(!box) return;
+    const list = window.ADEL_MASQUES || [];
+    if(!list.length){
+      box.innerHTML = '<small style="opacity:.7">Aucun bloc masqué pour l’instant.</small>';
+      return;
+    }
+    box.innerHTML = list.map((txt, idx) =>
+      `<span class="adel-v5-chip"><span>${String(txt).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])).slice(0,70)}${txt.length>70?'…':''}</span><button type="button" data-unhide="${idx}" title="Réafficher ce bloc">×</button></span>`
+    ).join('');
+    box.querySelectorAll('[data-unhide]').forEach(btn => {
+      btn.onclick = async () => {
+        const i = Number(btn.dataset.unhide);
+        const removed = list[i];
+        window.ADEL_MASQUES = list.filter((_, k) => k !== i);
+        renderMasques();
+        window.adelApplMasques();
+        if(typeof enreg === 'function'){
+          try{ await enreg(j => { j.masques = (j.masques||[]).filter(x => x !== removed); }, 'Bloc réaffiché'); }catch(e){}
+        }
+      };
+    });
+  }
+
+  function initMMEditor(){
+    const sel = document.getElementById('adel-mm-mat');
+    const brBox = document.getElementById('adel-mm-branches');
+    const msg = document.getElementById('adel-mm-msg');
+    if(!sel || !brBox) return;
+
+    const mats = getMatList();
+    sel.innerHTML = mats.map(([k,t]) => `<option value="${k}">${t}</option>`).join('');
+
+    let working = [];
+    function loadMat(k){
+      const existing = (window.ADEL_CM && window.ADEL_CM[k]) || (typeof D !== 'undefined' && D[k]?.carte) || [];
+      working = JSON.parse(JSON.stringify(Array.isArray(existing) ? existing : []));
+      draw();
+    }
+
+    function draw(){
+      if(!working.length){
+        brBox.innerHTML = '<small style="opacity:.7">Aucune branche définie. Clique sur « + Ajouter une branche ».</small>';
+        return;
+      }
+      brBox.innerHTML = working.map((b, i) => {
+        const title = typeof b === 'string' ? b : (b.t || b.titre || (Array.isArray(b) ? b[0] : ''));
+        const leaves = Array.isArray(b?.s || b?.sous) ? (b.s || b.sous) : (Array.isArray(b) && Array.isArray(b[1]) ? b[1] : []);
+        const leafTxt = leaves.map(x => typeof x === 'string' ? x : (x.t || x.titre || JSON.stringify(x))).join('\n');
+        return `<div class="adel-v5-branch" data-bi="${i}">
+          <div class="adel-v5-row">
+            <input type="text" class="mm-title" value="${String(title).replace(/"/g,'&quot;')}" placeholder="Titre de la branche" style="flex:1">
+            <button type="button" class="mm-del" style="color:#a12622">Supprimer</button>
+          </div>
+          <textarea class="mm-leaves" placeholder="Sous-branches / feuilles (une par ligne)" style="min-height:64px">${String(leafTxt).replace(/</g,'&lt;')}</textarea>
+        </div>`;
+      }).join('');
+      brBox.querySelectorAll('.mm-del').forEach(btn => {
+        btn.onclick = () => {
+          const idx = Number(btn.closest('.adel-v5-branch').dataset.bi);
+          syncFromDOM();
+          working.splice(idx, 1);
+          draw();
+        };
+      });
+    }
+
+    function syncFromDOM(){
+      const cards = brBox.querySelectorAll('.adel-v5-branch');
+      working = Array.from(cards).map(c => ({
+        t: c.querySelector('.mm-title').value.trim(),
+        s: c.querySelector('.mm-leaves').value.split('\n').map(l => l.trim()).filter(Boolean)
+      })).filter(b => b.t);
+    }
+
+    sel.onchange = () => loadMat(sel.value);
+    document.getElementById('adel-mm-add').onclick = () => {
+      syncFromDOM();
+      working.push({t: 'Nouvelle branche', s: ['Point clé 1', 'Point clé 2']});
+      draw();
+    };
+    document.getElementById('adel-mm-save').onclick = async () => {
+      syncFromDOM();
+      const k = sel.value;
+      window.ADEL_CM[k] = working;
+      window.adelApplCM();
+      msg.textContent = 'Enregistrement…';
+      if(typeof enreg === 'function' && typeof proprio !== 'undefined' && proprio){
+        try{
+          await enreg(j => { j.cartesMentales = j.cartesMentales || {}; j.cartesMentales[k] = working; }, 'Carte mentale : ' + k);
+          msg.textContent = 'Carte mentale enregistrée sur GitHub.';
+        }catch(e){
+          msg.textContent = 'Erreur GitHub : modifications gardées localement pour cette session.';
+        }
+      } else {
+        msg.textContent = 'Appliqué localement. Connecte ta clé GitHub dans #gestion pour publier.';
+      }
+    };
+    if(mats.length) loadMat(sel.value);
+  }
+
+  function initIOPanel(){
+    const txt = document.getElementById('adel-io-text');
+    const msg = document.getElementById('adel-io-msg');
+    document.getElementById('adel-io-export').onclick = () => {
+      const data = {
+        ajouts: (typeof AJ !== 'undefined' ? AJ : []),
+        masques: window.ADEL_MASQUES || [],
+        cartesMentales: window.ADEL_CM || {}
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'ajouts-export.json';
+      a.click();
+      msg.textContent = 'Export téléchargé (ajouts-export.json).';
+    };
+    document.getElementById('adel-io-file').onchange = e => {
+      const f = e.target.files?.[0];
+      if(!f) return;
+      const r = new FileReader();
+      r.onload = () => { txt.value = r.result; msg.textContent = 'Fichier chargé. Clique sur « Appliquer le JSON collé ».'; };
+      r.readAsText(f);
+    };
+    document.getElementById('adel-io-import').onclick = async () => {
+      try{
+        const j = JSON.parse(txt.value);
+        if(Array.isArray(j.masques)) window.ADEL_MASQUES = j.masques;
+        if(j.cartesMentales && typeof j.cartesMentales === 'object') window.ADEL_CM = j.cartesMentales;
+        if(typeof recoit === 'function') recoit(j.ajouts || null, j.textes || null, j.textesIndependants || null);
+        window.adelApplMasques();
+        window.adelApplCM();
+        renderMasques();
+        if(typeof enreg === 'function' && typeof proprio !== 'undefined' && proprio){
+          await enreg(d => {
+            if(Array.isArray(j.ajouts)) d.ajouts = j.ajouts;
+            if(Array.isArray(j.masques)) d.masques = j.masques;
+            if(j.cartesMentales) d.cartesMentales = j.cartesMentales;
+            if(j.textes) d.textes = j.textes;
+          }, 'Import JSON');
+          msg.textContent = 'JSON importé et publié sur GitHub.';
+        } else {
+          msg.textContent = 'JSON appliqué localement (prévisualisation).';
+        }
+      }catch(err){
+        msg.textContent = 'JSON invalide : ' + err.message;
+      }
+    };
+  }
+
+  // Montage automatique à l'ouverture de #gestion et au chargement
+  const check = () => {
+    window.adelApplMasques();
+    if(location.hash.startsWith('#gestion')) mountGestionPanels();
+  };
+  window.addEventListener('hashchange', () => setTimeout(check, 60));
+  document.addEventListener('DOMContentLoaded', () => setTimeout(check, 120));
+  setTimeout(check, 200);
 })();
 </script>
 

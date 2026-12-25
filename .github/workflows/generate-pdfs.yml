@@ -1,0 +1,52 @@
+name: Générer les PDF ADeL
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "data/codes/**"
+      - "templates/adel-gabarit-code.html"
+      - "scripts/build_pdfs.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-pdfs:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer les dépendances système (WeasyPrint)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libpango-1.0-0 libpangoft2-1.0-0 libgdk-pixbuf-2.0-0 \
+            libcairo2 libffi-dev shared-mime-info fonts-liberation
+
+      - name: Configurer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer Python (weasyprint & jinja2)
+        run: pip install --upgrade pip weasyprint jinja2
+
+      - name: Générer les PDF (Couleur & N&B)
+        run: python scripts/build_pdfs.py
+
+      - name: Enregistrer les PDF générés dans le dépôt
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/pdf/*.pdf
+          if git diff --cached --quiet; then
+            echo "Aucun changement sur les PDF."
+          else
+            git commit -m "chore: régénération automatique des PDF ADeL [skip ci]"
+            git push
+          fi

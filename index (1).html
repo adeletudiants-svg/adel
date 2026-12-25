@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>ADeL, Académie de droit en ligne</title>
+<meta name="description" content="Plateforme de révision en droit sénégalais pour les étudiants de licence 1 et 2 : fiches de cours, flashcards, quiz corrigés, cas pratiques, cartes mentales et fiches de méthode en introduction au droit et droit des contrats, codes et lois à lire article par article. Cours et bibliothèque par niveau (licence 1, licence 2, méthodologie générale), recherche de ressources. ADeL, Académie de droit en ligne.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Archivo:wght@600;800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14121f);--ink:light-dark(#14121f,#f6f4ff);--soft:light-dark(#5b5869,#bcb8cc);--line:light-dark(#dcdae3,#3d394d);--pane:light-dark(#f3f2f6,#231f31);--fluo:#ffe600;--link:light-dark(#14121f,#ffe600);--red:light-dark(#db1420,#ff7478);--k:#14121f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Trebuchet MS",sans-serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.6vw,60px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px;line-height:1.25}
+p{margin:0;max-width:66ch}a{color:var(--link)}
+.w{max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+button,.btn{font:700 17px/1.2 Archivo,sans-serif;min-height:46px;padding:12px 20px;border:2px solid currentColor;border-radius:8px;background:none;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.f{background:light-dark(#14121f,#ffe600);border-color:light-dark(#14121f,#ffe600);color:light-dark(#fff,#14121f)}.hero .btn.f{background:#14121f;border-color:#14121f;color:#fff}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+mark{background:linear-gradient(179.4deg,transparent 12%,#ffee75 14%,#ffee75 90%,transparent 92%);color:#14121f;padding:0 .18em}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{overflow-x:clip}.v{scroll-margin-top:600px}body{--c:light-dark(#fff3b0,#3a3412);--ct:var(--ink);--s:light-dark(#14121f,#ffe600);--st:light-dark(#fff,#14121f)}
+[data-m=l1],[data-m=intro],.n1{--c:light-dark(#dce7ff,#1c2a55);--ct:var(--ink);--s:#1f4fd0;--st:#fff}
+[data-m=l2],[data-m=contrats],.n2{--c:light-dark(#d6f0e0,#143d2a);--ct:var(--ink);--s:#0a7049;--st:#fff}
+[data-m=methode],.n3{--c:light-dark(#ffe4d1,#4d2a12);--ct:var(--ink);--s:#b04a0c;--st:#fff}
+.body .btn.f,.pan .btn.f{background:var(--s);border-color:var(--s);color:var(--st)}
+.pr i{background:var(--s)!important}
+.fil{display:flex;flex-wrap:wrap;gap:4px 10px;margin:0 0 14px;font-size:16px}.fil a{color:inherit}.fil span::before{content:"/";margin-right:10px}
+.top{display:flow-root}.pay{display:inline-block;flex:none;font:600 14px/1 Archivo,sans-serif;padding:6px 9px;border-radius:5px;background:#db1420;color:#fff;white-space:nowrap}.pay.g{background:none;color:var(--soft);padding-inline:0}
+.yeux{transform-box:fill-box;transform-origin:center;animation:cli 5s infinite}@keyframes cli{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+.gland{transform-origin:160px 48px;animation:bal 4s ease-in-out infinite}@keyframes bal{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(5deg)}}
+.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pas{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--c);color:var(--ct);flex:none}.pas .i{width:26px;height:26px}
+.av2,.top .w.av{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 clamp(12px,3vw,40px);align-items:end}.av>div:first-child{padding-bottom:36px}.av2>div:first-child{padding-bottom:24px}.av2 .prf,.av .prf{width:clamp(112px,17vw,196px);display:block}
+.top .bul{position:relative;background:light-dark(#fff,#14121f);color:light-dark(#14121f,#f6f4ff);border-radius:14px;padding:14px 18px;margin:16px 0 0;width:fit-content;max-width:52ch}
+.bul::after{content:"";position:absolute;right:-13px;bottom:20px;border:7px solid transparent;border-left-color:light-dark(#fff,#14121f)}
+.dit{display:flex;align-items:end;gap:14px;margin:20px 0 4px}.dit .prf{width:92px;flex:none}.dit p{background:var(--c);color:var(--ct);border-radius:14px;padding:14px 18px}
+.pan .t{display:flex;align-items:center;gap:12px}.pan .t .pas{background:var(--s);color:var(--st)}
+@media(max-width:600px){.av2,.top .w.av{gap:0 14px}.top .bul{font-size:17px;padding:12px 14px}.av2 .prf,.av .prf{width:104px}}
+.la{color:inherit;text-decoration-style:dotted;text-underline-offset:3px}.pas.viv{background:var(--t);color:#fff;width:50px;height:50px;border-radius:14px}.pas.viv .i{width:28px;height:28px}
+.tyb{display:flex;flex-wrap:wrap;gap:8px}.tyb button{border:2px solid var(--line);border-radius:12px;padding:6px 14px 6px 6px;min-height:50px;gap:10px;font-size:16px;background:var(--bg);color:var(--ink)}.tyb .pas.viv{width:36px;height:36px;border-radius:9px}.tyb .pas.viv .i{width:21px;height:21px}.tyb button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}.tyb button.tout{padding-left:14px}
+.gr{margin-top:34px}.gr>h2{font-size:26px;display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:3px solid var(--s)}.gr>h2 small{font:400 16px "Atkinson Hyperlegible",sans-serif;color:var(--soft);margin-left:auto;text-align:right}
+.ray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}.ray a{display:flex;flex-direction:column;gap:10px;background:color-mix(in srgb,var(--t) 13%,var(--bg));border-radius:14px;padding:22px;color:var(--ink);text-decoration:none}.ray a:hover b{text-decoration:underline}.ray b{font:800 22px/1.2 Archivo,sans-serif}.ray small{font-size:16px;line-height:1.45;color:var(--ink)}.ray .n2b{margin-top:auto;font-weight:700}
+.art0{background:var(--c);border-radius:16px;padding:clamp(20px,3vw,34px)}.art0 h2{font-size:clamp(24px,3vw,32px)}.art0 p{margin:6px 0 16px}.art0 form{display:flex;flex-wrap:wrap;gap:10px}.art0 select{flex:0 1 270px}.art0 input{flex:1 1 220px}.art0 .btn.f{background:var(--s);border-color:var(--s);color:var(--st)}
+.txa{max-width:760px}.txa h1{font-size:clamp(30px,4.4vw,46px)}.txa .tx{font-size:19px;line-height:1.65;margin:22px 0;max-width:68ch}.txa .av{background:light-dark(#fff3b0,#3a3412);border-radius:10px;padding:14px 18px;font-size:16px}.txa .nt{color:var(--soft);font-size:15px}
+.tr0{list-style:none;padding:0;margin:20px 0 0}.tr0 a{display:block;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}.tr0 a:hover b{text-decoration:underline}.tr0 small{display:block;color:var(--soft);font-size:16px;line-height:1.5}
+.dec{display:grid;gap:18px;margin-top:22px}.dec article{border:2px solid var(--line);border-radius:14px;padding:clamp(18px,2.6vw,28px)}.dec h3{margin:4px 0 12px}.dec .rf{color:var(--soft);font-size:15px}.dec p+p{margin-top:8px}.dec .mt{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:15px;color:var(--soft)}
+@media(max-width:860px){.ray{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.tyb{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;padding-bottom:6px}.tyb button{flex:none}.art0 select{flex:1 1 100%}}@media(max-width:560px){.ray{grid-template-columns:minmax(0,1fr)}.ray a{padding:18px}}
+.anno{margin:0;background:#fff;color:#14121f;border-radius:6px;padding:clamp(18px,2.6vw,32px);box-shadow:0 1px 0 #14121f22,0 10px 30px #14121f1c;max-width:760px}.anno>small{font-size:15px;color:#5b5869;display:block}.anno .art{font:800 clamp(20px,2.3vw,27px)/1.5 Archivo,sans-serif;margin:10px 0 14px;max-width:none}.anno .art.lon{font-size:clamp(17px,1.6vw,20px);font-weight:600}.anno .note{min-height:84px;font-size:19px}.anno .pd{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:space-between;margin-top:12px;font-size:15px;color:#5b5869}.anno .pd a{color:#14121f}
+.acc{padding-block:clamp(44px,6vw,84px)}.acc h2{margin-bottom:10px}.acc>.w>p{font-size:19px;margin-bottom:26px}.acc.t1{background:light-dark(#fff3b0,#2b2712)}.acc.t2{background:light-dark(#e3e9ff,#1a2347)}.dx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(24px,5vw,64px);align-items:center}.ryl{list-style:none;margin:0 0 22px;padding:0}.ryl a{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid light-dark(#14121f33,#ffffff40);color:inherit;text-decoration:none}.ryl a:hover b{text-decoration:underline}.ryl small{display:block;font-size:16px;color:inherit}.tls{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 28px}.tls button{border:0;border-radius:14px;background:light-dark(#fff,#14121f);padding:10px 18px 10px 10px;gap:12px;font-size:17px}.tls button:hover{text-decoration:underline}.abo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,5vw,64px);align-items:end}.abo .prf{width:clamp(110px,18vw,220px);display:block}.abo>div{padding-bottom:clamp(44px,6vw,84px)}.abo p{font-size:19px;margin:0 0 20px}
+.nvx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:22px}.nvx button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;border:2px solid var(--line);border-radius:14px;padding:20px;font:400 16px/1.45 "Atkinson Hyperlegible",sans-serif}.nvx button:hover{border-color:var(--s)}.nvx b{display:block;font:800 21px/1.2 Archivo,sans-serif;margin-bottom:6px}.nvx .pr{margin:auto 0 6px;transform:translateY(-2px)}.nvx b+*{margin-top:12px}.nvx small{font-size:15px;color:var(--soft)}.nvx .ms{background:var(--c);border-color:var(--c)}.q h2.lg{font:700 clamp(19px,2.3vw,24px)/1.45 "Atkinson Hyperlegible",sans-serif}.q .cs{font-weight:700;margin-bottom:10px}.pcs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.pcs button{min-height:44px;padding:8px 16px;font-size:16px}.pcs [aria-pressed=true]{background:var(--s);border-color:var(--s);color:var(--st)}
+.nd.n0{min-height:0;border:0;cursor:pointer}@media(max-width:800px){.dx{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.abo{grid-template-columns:minmax(0,1fr)}.abo .prf{margin-left:auto;order:2}.abo>div{padding-bottom:0}}
+.gan{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:22px;align-items:start}.ray:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:560px){.ray:has(>:nth-child(4)){grid-template-columns:minmax(0,1fr)}}
+.tete{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 34px}.plan{list-style:none;margin:0;padding:0;max-width:860px}.plan a{display:flex;gap:14px;justify-content:space-between;color:var(--ink);text-decoration:none;padding:8px 0;border-bottom:1px solid var(--line)}.plan a:hover span{text-decoration:underline}.plan small{color:var(--soft);white-space:nowrap}.plan .n0 a,.plan .n1 a{font:800 21px/1.25 Archivo,sans-serif;padding:26px 0 10px;border-bottom:3px solid var(--ink)}.plan .n2 a{font-weight:700;padding-left:0;padding-top:14px}.plan .n3 a{padding-left:20px}.plan .n4 a{padding-left:44px}.plan .n5 a,.plan .n6 a{padding-left:68px;font-size:16px}
+.lec{max-width:760px}.lec h2{font-size:28px;margin:38px 0 16px}.lec h3.n{width:auto;color:inherit;font-size:19px;margin:28px 0 6px;display:block}.lec h3.n a{color:inherit;text-decoration:none}.txa .tx p,.lec .tx p{margin:0 0 .7em;max-width:68ch}.tx p.l{padding-left:1.6em;text-indent:-1em}.lec .tx{font-size:18px;line-height:1.65;max-width:68ch}.lec .av{color:var(--soft);font-size:15px;margin-top:6px}
+.liv button.la2{all:unset;cursor:pointer;font-weight:700;text-decoration:underline;color:var(--link)}.liv button.la2:focus-visible{outline:3px solid var(--ink)}.liv .ac{display:flex;flex-wrap:wrap;gap:4px 18px}
+.doc{max-width:760px}.doc h2{font-size:27px;margin:34px 0 10px}.doc h3{margin:24px 0 8px}.doc p{margin-bottom:14px}.doc ul{max-width:66ch;padding-left:22px}.doc li{margin-bottom:6px}
+.ges label{display:block;font-weight:700;margin:18px 0 6px}.ges textarea,.ges input[type=text],.ges input[type=password],.edi textarea{width:100%;font:17px/1.5 "Atkinson Hyperlegible",sans-serif;padding:12px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}.ges textarea{min-height:300px}.ges .deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.ges select{width:100%}.ges{max-width:860px}.ges .liste{list-style:none;padding:0;margin:0}.ges .liste li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.ges .liste span{flex:1 1 260px}.ges .liste button{min-height:44px;padding:8px 14px;font-size:15px}.dep{border:3px dashed var(--ink);border-radius:14px;padding:24px;margin-top:10px}.aide{color:var(--soft);font-size:16px;margin-top:6px}
+.outil{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:15;display:flex;gap:10px;align-items:center;background:#14121f;color:#fff;border-radius:40px;padding:8px 8px 8px 20px;box-shadow:0 8px 30px #0006;max-width:calc(100vw - 24px);font-size:16px}.outil button{background:#ffe600;color:#14121f;border:0;border-radius:30px;font-size:16px;min-height:44px}.outil a{color:#fff}
+body.edite main :is(p,h1,h2,h3,li,span,b,a,small,td,th,button,div,summary):hover{outline:2px dashed #db1420;outline-offset:2px}body.edite{cursor:text}
+.edi{position:fixed;inset:0;z-index:40;background:#14121fb3;display:grid;place-items:center;padding:16px}.edi>div{background:var(--bg);color:var(--ink);border-radius:16px;padding:clamp(18px,4vw,30px);width:min(680px,100%)}.edi textarea{min-height:150px;margin:14px 0}
+@media(max-width:600px){.ges .deux{grid-template-columns:minmax(0,1fr)}.plan .n4 a{padding-left:32px}.plan .n5 a,.plan .n6 a{padding-left:44px}.fini{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}}
+</style><style id="adel-theme-system">
+
+/* ==========================================================
+   ADeL — THÈMES VISUELS
+   Classique ADeL · Océan · Académique · Nuit
+   ========================================================== */
+:root[data-adel-theme="classique"] {
+  color-scheme: light;
+  --bg: #faf8f0;
+  --ink: #20342a;
+  --soft: #617267;
+  --line: #dce3d9;
+  --pane: #ffffff;
+  --fluo: #174b3a;
+  --link: #176344;
+  --red: #b83d42;
+  --k: #ffffff;
+  --adel-header-bg: #174b3a;
+  --adel-header-fg: #ffffff;
+  --adel-panel: #edf2e9;
+  --adel-accent: #176344;
+  --adel-accent-hover: #103f2d;
+  --adel-accent-contrast: #ffffff;
+  --adel-strip-bg: #e9efdf;
+  --adel-strip-fg: #244b38;
+  --adel-highlight: #e4c878;
+  --adel-logo-accent: #e4c878;
+  --adel-shadow: 0 8px 28px rgba(27, 58, 40, .09);
+}
+
+:root[data-adel-theme="ocean"] {
+  color-scheme: light;
+  --bg: #f2f7fb;
+  --ink: #1b3042;
+  --soft: #60778a;
+  --line: #d5e2eb;
+  --pane: #ffffff;
+  --fluo: #123d5a;
+  --link: #176b91;
+  --red: #bd4c58;
+  --k: #ffffff;
+  --adel-header-bg: #123d5a;
+  --adel-header-fg: #ffffff;
+  --adel-panel: #e4eff6;
+  --adel-accent: #176b91;
+  --adel-accent-hover: #10516e;
+  --adel-accent-contrast: #ffffff;
+  --adel-strip-bg: #e1eff6;
+  --adel-strip-fg: #214f69;
+  --adel-highlight: #8ed7d0;
+  --adel-logo-accent: #8ed7d0;
+  --adel-shadow: 0 8px 28px rgba(22, 67, 94, .09);
+}
+
+:root[data-adel-theme="academique"] {
+  color-scheme: light;
+  --bg: #f7f5f5;
+  --ink: #292b3c;
+  --soft: #6c6b7c;
+  --line: #dfdce3;
+  --pane: #ffffff;
+  --fluo: #252b48;
+  --link: #783c55;
+  --red: #a43d53;
+  --k: #ffffff;
+  --adel-header-bg: #252b48;
+  --adel-header-fg: #ffffff;
+  --adel-panel: #eee9ed;
+  --adel-accent: #783c55;
+  --adel-accent-hover: #5e2b40;
+  --adel-accent-contrast: #ffffff;
+  --adel-strip-bg: #eee7ec;
+  --adel-strip-fg: #4b3145;
+  --adel-highlight: #d7b7c7;
+  --adel-logo-accent: #d7b7c7;
+  --adel-shadow: 0 8px 28px rgba(44, 37, 62, .09);
+}
+
+:root[data-adel-theme="nuit"] {
+  color-scheme: dark;
+  --bg: #171a23;
+  --ink: #f0eff7;
+  --soft: #b1b3c2;
+  --line: #414657;
+  --pane: #222735;
+  --fluo: #222638;
+  --link: #c0b3f4;
+  --red: #ff858e;
+  --k: #f5f3ff;
+  --adel-header-bg: #202437;
+  --adel-header-fg: #f7f5ff;
+  --adel-panel: #2a3040;
+  --adel-accent: #b4a5f0;
+  --adel-accent-hover: #c9bdf8;
+  --adel-accent-contrast: #1b1d29;
+  --adel-strip-bg: #292e3d;
+  --adel-strip-fg: #e2def4;
+  --adel-highlight: #66578f;
+  --adel-logo-accent: #c0b3f4;
+  --adel-shadow: 0 8px 28px rgba(0, 0, 0, .28);
+}
+
+/* Appliquer les couleurs de base sur toutes les pages et sections. */
+html[data-adel-theme] body {
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+  --c: var(--adel-panel);
+  --ct: var(--ink);
+  --s: var(--adel-accent);
+  --st: var(--adel-accent-contrast);
+}
+html[data-adel-theme] body a { color: var(--link); }
+html[data-adel-theme] body :is(p, li, h1, h2, h3, small, label, summary) { color: inherit; }
+
+/* Barre supérieure, logo et navigation. */
+html[data-adel-theme] body header {
+  background: var(--adel-header-bg) !important;
+  color: var(--adel-header-fg) !important;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 3px 16px rgba(0,0,0,.08);
+}
+html[data-adel-theme] body header svg { color: var(--adel-header-fg); }
+html[data-adel-theme] body header nav a { color: var(--adel-header-fg) !important; }
+html[data-adel-theme] body header nav a[aria-current] {
+  background: rgba(255,255,255,.17) !important;
+  color: var(--adel-header-fg) !important;
+}
+html[data-adel-theme] body .ruban {
+  background: var(--adel-strip-bg) !important;
+  color: var(--adel-strip-fg) !important;
+  border-top: 1px solid var(--line);
+}
+html[data-adel-theme] body .ruban a,
+html[data-adel-theme] body .ruban .fr .i { color: var(--adel-strip-fg) !important; }
+html[data-adel-theme] body .ruban q {
+  background: linear-gradient(179.4deg, transparent 14%, var(--adel-highlight) 16%, var(--adel-highlight) 88%, transparent 90%);
+}
+
+/* Accueil et panneaux principaux. */
+html[data-adel-theme] body .hero {
+  background: var(--adel-panel) !important;
+  color: var(--ink) !important;
+}
+html[data-adel-theme] body .hero .leaf,
+html[data-adel-theme] body .anno,
+html[data-adel-theme] body .top .bul,
+html[data-adel-theme] body .txa .av,
+html[data-adel-theme] body .pan,
+html[data-adel-theme] body .art0,
+html[data-adel-theme] body .dec article,
+html[data-adel-theme] body .ray a,
+html[data-adel-theme] body .nvx button,
+html[data-adel-theme] body .edi > div {
+  background: var(--pane) !important;
+  color: var(--ink) !important;
+  border-color: var(--line);
+  box-shadow: var(--adel-shadow);
+}
+html[data-adel-theme] body .hero .note,
+html[data-adel-theme] body .hero .leaf small,
+html[data-adel-theme] body .anno > small,
+html[data-adel-theme] body .anno .pd,
+html[data-adel-theme] body .anno .pd a { color: var(--soft) !important; }
+html[data-adel-theme] body .hero .art button {
+  background: linear-gradient(179.4deg, transparent 12%, var(--adel-highlight) 14%, var(--adel-highlight) 90%, transparent 92%);
+  color: var(--ink);
+}
+html[data-adel-theme] body .hero .btn.f,
+html[data-adel-theme] body .btn.f,
+html[data-adel-theme] body .body .btn.f,
+html[data-adel-theme] body .pan .btn.f,
+html[data-adel-theme] body .art0 .btn.f,
+html[data-adel-theme] body .pcs button[aria-pressed="true"] {
+  background: var(--adel-accent) !important;
+  border-color: var(--adel-accent) !important;
+  color: var(--adel-accent-contrast) !important;
+}
+html[data-adel-theme] body .acc.t1,
+html[data-adel-theme] body .acc.t2,
+html[data-adel-theme] body .tr li,
+html[data-adel-theme] body .tr li:nth-child(1),
+html[data-adel-theme] body .tr li:nth-child(2),
+html[data-adel-theme] body .tr li:nth-child(3) {
+  background: var(--adel-panel) !important;
+  color: var(--ink) !important;
+  --c: var(--adel-panel);
+  --ct: var(--ink);
+  --s: var(--adel-accent);
+}
+html[data-adel-theme] body .pas,
+html[data-adel-theme] body .pan .t .pas {
+  background: var(--adel-accent) !important;
+  color: var(--adel-accent-contrast) !important;
+}
+html[data-adel-theme] body .tr .pas { color: var(--adel-accent-contrast) !important; }
+html[data-adel-theme] body .fil a,
+html[data-adel-theme] body .plan a,
+html[data-adel-theme] body .tr0 a,
+html[data-adel-theme] body .liv button.la2 { color: var(--link) !important; }
+html[data-adel-theme] body :is(hr, .cr, .liv li, .plan a) { border-color: var(--line); }
+
+/* Formulaires, choix de quiz et champs de gestion. */
+html[data-adel-theme] body :is(input, select, textarea) {
+  background: var(--pane) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+html[data-adel-theme] body :is(input, select, textarea):focus-visible {
+  outline-color: var(--adel-accent) !important;
+}
+html[data-adel-theme] body .tyb button {
+  background: var(--pane);
+  color: var(--ink);
+  border-color: var(--line);
+}
+html[data-adel-theme] body .tyb button[aria-pressed="true"] {
+  background: var(--adel-accent) !important;
+  border-color: var(--adel-accent) !important;
+  color: var(--adel-accent-contrast) !important;
+}
+html[data-adel-theme] body .outil {
+  background: var(--adel-header-bg) !important;
+  color: var(--adel-header-fg) !important;
+  border: 1px solid var(--line);
+}
+html[data-adel-theme] body .outil button {
+  background: var(--adel-accent) !important;
+  color: var(--adel-accent-contrast) !important;
+}
+html[data-adel-theme] body mark {
+  background: var(--adel-highlight);
+  color: var(--ink);
+}
+
+/* Sélecteur de thème dans l'en-tête. */
+.adel-theme-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex: 0 0 auto;
+  margin-left: 10px;
+  padding: 5px 8px 5px 10px;
+  border: 1px solid rgba(255,255,255,.34);
+  border-radius: 10px;
+  background: rgba(255,255,255,.10);
+  color: var(--adel-header-fg);
+}
+.adel-theme-picker label {
+  color: inherit;
+  font: 700 13px/1.2 Archivo, sans-serif;
+  white-space: nowrap;
+}
+.adel-theme-picker .adel-theme-swatch {
+  display: block;
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  border-radius: 50%;
+  background: var(--adel-accent);
+  border: 2px solid rgba(255,255,255,.75);
+}
+.adel-theme-picker select {
+  width: auto;
+  max-width: 150px;
+  min-height: 34px;
+  padding: 4px 25px 4px 8px;
+  border: 1px solid rgba(255,255,255,.40) !important;
+  border-radius: 7px;
+  background: var(--adel-header-bg) !important;
+  color: var(--adel-header-fg) !important;
+  font: 700 13px/1.2 "Atkinson Hyperlegible", sans-serif;
+  cursor: pointer;
+}
+.adel-theme-picker option { background: var(--pane); color: var(--ink); }
+@media (max-width: 760px) {
+  .adel-theme-picker {
+    flex: 1 0 100%;
+    justify-content: flex-end;
+    margin: 4px 0 0;
+    padding-right: 10px;
+  }
+  .adel-theme-picker select { flex: 0 1 190px; max-width: 190px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-adel-theme] body,
+  html[data-adel-theme] body :is(header, .ruban, .hero, .pan, .acc, .anno, .art0, .ray a) {
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+  }
+}
+
+</style>
+<script id="adel-theme-system-script">
+
+/* ADeL — choix du thème, sauvegardé indépendamment des données de révision. */
+(function () {
+  "use strict";
+  const KEY = "adel-theme-choice-v1";
+  const THEMES = {
+    classique: "Classique ADeL",
+    ocean: "Océan",
+    academique: "Académique",
+    nuit: "Mode nuit"
+  };
+  const root = document.documentElement;
+  const hasTheme = (value) => Object.prototype.hasOwnProperty.call(THEMES, value);
+
+  function readTheme() {
+    try {
+      const saved = localStorage.getItem(KEY);
+      return hasTheme(saved) ? saved : "classique";
+    } catch (error) {
+      return "classique";
+    }
+  }
+
+  function setTheme(value, persist = true) {
+    const theme = hasTheme(value) ? value : "classique";
+    root.dataset.adelTheme = theme;
+    const select = document.getElementById("adelThemeSelect");
+    if (select && select.value !== theme) select.value = theme;
+    const swatch = document.querySelector(".adel-theme-swatch");
+    if (swatch) swatch.dataset.theme = theme;
+    if (persist) {
+      try { localStorage.setItem(KEY, theme); } catch (error) { /* stockage indisponible */ }
+    }
+    return theme;
+  }
+
+  function mountSelector() {
+    const nav = document.querySelector("header nav");
+    if (!nav || document.getElementById("adelThemeSelect")) return;
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "adel-theme-picker";
+
+    const swatch = document.createElement("span");
+    swatch.className = "adel-theme-swatch";
+    swatch.setAttribute("aria-hidden", "true");
+
+    const label = document.createElement("label");
+    label.htmlFor = "adelThemeSelect";
+    label.textContent = "Apparence";
+
+    const select = document.createElement("select");
+    select.id = "adelThemeSelect";
+    select.name = "adelThemeSelect";
+    select.setAttribute("aria-label", "Choisir l'apparence du site ADeL");
+    Object.entries(THEMES).forEach(([value, title]) => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = title;
+      select.appendChild(option);
+    });
+    select.addEventListener("change", () => setTheme(select.value, true));
+
+    wrapper.append(swatch, label, select);
+    nav.insertAdjacentElement("afterend", wrapper);
+    setTheme(root.dataset.adelTheme || readTheme(), false);
+  }
+
+  /* Appliquer avant le premier affichage pour éviter un flash de couleurs. */
+  setTheme(readTheme(), false);
+  window.ADeLTheme = {
+    get: () => root.dataset.adelTheme || "classique",
+    set: (theme) => setTheme(theme, true),
+    themes: Object.freeze({ ...THEMES })
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountSelector, { once: true });
+  } else {
+    mountSelector();
+  }
+})();
+
+</script>
+</head><body>
+
+<style>
+header{background:var(--fluo);color:var(--k);position:sticky;top:0;z-index:5}
+header .w{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap;padding-block:8px}
+header svg{height:80px;display:block}header nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
+header nav a{flex:none;color:var(--k);text-decoration:none;padding:9px clamp(7px,2vw,11px);border-radius:6px;white-space:nowrap;font-size:16px}
+header nav a[aria-current]{background:var(--k);color:#fff;font-weight:700}
+.ruban{background:var(--fluo);color:var(--k);border-top:2px solid #14121f}.ruban .w{display:flex;align-items:center;gap:14px;min-height:56px;padding-block:8px;overflow:hidden}.ruban a{color:inherit;text-decoration:none;font:400 21px/1.3 Kalam,"Segoe Print",cursive;flex:1 1 auto;transition:opacity .35s}.ruban a:hover q{text-decoration:underline;text-underline-offset:4px}.ruban q{quotes:none;background:linear-gradient(179.4deg,transparent 14%,#fff 16%,#fff 88%,transparent 90%);padding:0 .3em;box-decoration-break:clone;-webkit-box-decoration-break:clone}.ruban small{font:600 14px/1 Archivo,sans-serif;white-space:nowrap;margin-left:6px}.ruban .ri .i{width:30px;height:30px}.ruban .fr{display:flex;gap:18px}.ruban .fr .i{width:32px;height:32px;color:#14121f}.ruban .fr .i:nth-child(2){color:#db1420}@media(max-width:760px){.ruban .fr{display:none}.ruban a{font-size:18px}.ruban .w{min-height:70px}header nav{gap:0!important;justify-content:space-between}header nav a{font-size:14.5px!important;padding-inline:6px!important}header svg{height:68px}}
+@media(max-width:760px){header nav{margin:0 -12px;width:calc(100% + 24px)}header .w{padding-block:12px 8px}}
+</style>
+<header><div class="w"><a href="#accueil" aria-label="ADeL, accueil">
+<svg role="img" aria-label="ADeL, Académie de droit en ligne" xmlns="http://www.w3.org/2000/svg" viewBox="2 -48 320.4 168"><text x="4" y="117" textLength="317" lengthAdjust="spacingAndGlyphs" font-family="Archivo,'Trebuchet MS',sans-serif" font-weight="800" font-size="25.500" fill="currentColor">Académie de droit en ligne</text><path fill="currentColor" d="M30.800 -19.300L48 -12.600 65.200 -19.300A17.500 17.500 0 1 1 30.800 -19.300Z"/><path fill="currentColor" d="M48 -46L84 -32 48 -18 12 -32Z"/><path fill="none" stroke="var(--adel-logo-accent)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M49 -32L77 -28V-13"/><path fill="var(--adel-logo-accent)" d="M73.400 -14H80.600L82.500 -1H71.500Z"/><path fill="currentColor" fill-rule="evenodd" d="M53 8H35L4 92H30L35.500 76H64.500L70 92H83Z"/><path fill="#FFFFFF" d="M43.200 8H37.600L32 46 43 50ZM51.400 8H45.400L46.800 50 57.400 46Z"/><path fill="var(--adel-logo-accent)" d="M65 8H56.500L87.300 92H96Z"/><path fill="currentColor" d="M101 92V8H136.09Q149.79 8 159.26 12.52Q168.74 17.05 173.69 26.28Q178.64 35.51 178.64 49.94Q178.64 64.24 173.69 73.6Q168.74 82.95 159.26 87.48Q149.79 92 136.09 92ZM122.89 74.88H135.85Q140.98 74.88 144.77 73.41Q148.56 71.95 151.13 69.14Q153.7 66.32 154.92 62.17Q156.14 58.01 156.14 52.63V47.49Q156.14 41.99 154.92 37.83Q153.7 33.68 151.13 30.86Q148.56 28.05 144.77 26.59Q140.98 25.12 135.85 25.12H122.89ZM255.83 92V8H277.71V74.03H320.39V92ZM234.88 87.92Q225.54 93.31 217.24 94.02Q208.93 94.74 201.8 90.41Q194.67 86.09 188.98 76.23Q183.41 66.58 183.18 58.27Q182.95 49.97 187.58 43.14Q192.22 36.31 201.25 31.1Q210.17 25.95 218.08 25.39Q226 24.84 232.81 29.21Q239.62 33.57 245.31 43.43L247.41 47.06L208.18 69.71Q210.7 74.07 213.68 76.36Q216.66 78.65 220.16 78.71Q223.65 78.77 228.01 76.25Q230.6 74.75 232.21 72.99Q233.83 71.23 234.49 69.26Q235.15 67.29 234.91 65.21Q234.68 63.13 233.48 61.05L249.98 51.53Q252.86 56.51 253.29 61.45Q253.72 66.39 251.72 71.07Q249.72 75.75 245.47 80.01Q241.21 84.26 234.88 87.92ZM202.83 60.21 224.63 47.63Q223.07 44.93 221.23 43.29Q219.38 41.66 217.31 41.06Q215.23 40.46 213.02 40.83Q210.82 41.21 208.43 42.59Q204.7 44.74 202.93 47.43Q201.15 50.11 201.18 53.27Q201.21 56.44 202.83 60.21Z"/></svg></a>
+<nav aria-label="Principal"><a href="#accueil">Accueil</a><a href="#cours">Cours</a><a href="#ressources">Ressources</a><a href="#bibliotheque">Bibliothèque</a><a href="#apropos">À propos</a></nav></div></header>
+<div class="ruban"><div class="w"><span class="ri" aria-hidden="true"></span><a id="rub" href="#article-cocc-118"><q>Est responsable celui qui par sa faute cause un dommage à autrui.</q> <small>COCC, art. 118</small></a><span class="fr" aria-hidden="true"></span></div></div>
+
+<main id="accueil" class="v">
+<style>
+.hero{background:#fff3b0;color:var(--k);overflow:clip}
+.hero .w>div:first-child{align-self:center}.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,5vw,72px);align-items:center;padding-top:clamp(16px,2vw,24px)}
+.hero p{font-size:19px;margin:20px 0 26px;max-width:42ch}.acts{display:flex;flex-wrap:wrap;gap:12px}
+.leaf{background:#fff;color:#14121f;padding:clamp(22px,3.4vw,44px) clamp(20px,3.4vw,44px) 40px;align-self:end;border-radius:4px 4px 0 0;min-height:400px;display:flex;flex-direction:column}
+.prof{align-self:end}.prof svg{display:block;width:clamp(170px,19vw,230px);margin:0 clamp(16px,3vw,40px) 0 auto}
+.leaf small{font-size:15px;color:#5b5869}.leaf .art{font:800 clamp(25px,3.2vw,38px)/1.42 Archivo,sans-serif;margin:14px 0 20px}
+.art button{all:unset;cursor:pointer;padding:0 .14em;background:linear-gradient(179.4deg,transparent 12%,var(--fluo) 14%,var(--fluo) 90%,transparent 92%)}
+.art button[aria-pressed=true]{box-shadow:0 4px 0 #db1420}.art button:focus-visible{outline:3px solid #db1420}
+.note{font:400 20px/1.45 Kalam,"Segoe Print",cursive;color:#14121f;min-height:120px;margin:0!important}.note b{color:#db1420;display:block}
+@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}.leaf{min-height:0}.hero .acts{flex-direction:column;align-items:start;padding-bottom:0!important}.hero .w{gap:0}.prof svg.prf{width:min(43vw,200px);margin:-118px 0 0 auto}}
+</style>
+<section class="hero"><div class="w"><div><h1>Réviser le droit sénégalais, texte en main</h1>
+<p>Fiches, flashcards, quiz et cas pratiques corrigés pour la licence 1 et la licence 2, construits à partir des textes en vigueur au Sénégal.</p>
+<div class="acts" style="padding-bottom:clamp(20px,4vw,64px)"><a class="btn f" href="#l1">Je suis en L1</a><a class="btn" href="#l2">Je suis en L2</a></div></div>
+<div class="prof"><svg aria-hidden="true" class="prf" viewBox="10 10 180 190"><path fill="#14121F" d="M14 200C16 160 44 146 76 140H124C156 146 184 160 186 200Z"/><path fill="#7A4A2B" d="M82 118H118V146L100 160 82 146Z"/><path fill="#5E3720" d="M82 126C92 137 108 137 118 126V132C108 143 92 143 82 132Z"/><path fill="#FFFFFF" d="M91 156H99V200H84ZM101 156H109L116 200H101Z"/><path fill="#FFFFFF" d="M80 138L100 156 92 164 72 146Z"/><path fill="#FFFFFF" d="M120 138L100 156 108 164 128 146Z"/><path fill="#DB1420" d="M150 149L134 143 138 200H158Z"/><circle cx="63" cy="92" r="9" fill="#7A4A2B"/><circle cx="137" cy="92" r="9" fill="#7A4A2B"/><path fill="#7A4A2B" d="M64 62H136V94C136 118 120 134 100 134S64 118 64 94Z"/><path fill="#14121F" d="M62 84V56H138V84H134C133 74 130 70 126 68H74C70 70 67 74 66 84Z"/><g fill="none" stroke="#14121F" stroke-width="4.500"><circle cx="83" cy="92" r="12"/><circle cx="117" cy="92" r="12"/><path d="M95 91Q100 87 105 91"/></g><g class="yeux"><circle cx="83" cy="92" r="3.600" fill="#14121F"/><circle cx="117" cy="92" r="3.600" fill="#14121F"/></g><path fill="none" stroke="#3A1E10" stroke-width="4" stroke-linecap="round" d="M88 114Q100 123 112 114"/><path fill="#14121F" d="M100 14L176 42 100 70 24 42Z"/><g class="gland"><path fill="none" stroke="#DB1420" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M100 42L160 48V78"/><path fill="#DB1420" d="M154 76H166L169 98H151Z"/></g></svg><div class="leaf"><small>Code des obligations civiles et commerciales, article 118</small>
+<div class="art">Est responsable celui qui par <button aria-pressed="true" data-n="0">sa faute</button> <button aria-pressed="false" data-n="1">cause</button> <button aria-pressed="false" data-n="2">un dommage</button> à autrui.</div>
+<p class="note" id="note" aria-live="polite"><b>1re condition : la faute</b>Un manquement à une obligation préexistante, quelle qu'en soit la nature (art. 119).</p>
+<small>Touchez un passage surligné pour lire l'annotation.</small></div></div></div></section>
+
+<style>
+.pans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pan{background:var(--c);color:var(--ct);padding:clamp(32px,4vw,56px) clamp(16px,3vw,40px);display:flex;flex-direction:column;gap:12px;align-items:start}
+.pan h2{font-size:clamp(28px,3vw,36px)}.pan ul{list-style:none;margin:10px 0 18px;padding:0;width:100%}.pan li{padding:10px 0;border-bottom:1px solid light-dark(#14121f33,#ffffff40)}.pan li a{color:inherit;font-weight:700}.pan li small{display:block;font-size:15px;color:var(--soft)}.pan .btn{margin-top:auto}
+@media(min-width:1200px){.pans .pan:first-child{padding-left:calc((100vw - 1120px)/2)}.pans .pan:last-child{padding-right:calc((100vw - 1120px)/2)}}
+@media(max-width:820px){.pans{grid-template-columns:minmax(0,1fr)}}
+.cher{padding-block:clamp(40px,6vw,76px)}.cher p{margin:10px 0 20px}.ch{display:flex;flex-wrap:wrap;gap:10px;max-width:760px}
+input[type=search],select{font:17px "Atkinson Hyperlegible",sans-serif;min-height:48px;padding:10px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}input[type=search]{flex:1 1 260px}
+</style>
+<section aria-label="Les cours"><div class="pans" id="pans1"></div></section>
+<section class="acc t1"><div class="w dx"><div><h2>La bibliothèque</h2><p style="font-size:19px;margin:10px 0 18px">Les textes se lisent ici, article par article, et se téléchargent en PDF.</p><ul class="ryl" id="hbib"></ul><a class="btn f" href="#bibliotheque">Ouvrir la bibliothèque</a></div><div id="hano"></div></div></section>
+<section class="acc cher" style="padding-block:clamp(44px,6vw,84px)"><div class="w"><h2>Les ressources</h2><p>Choisissez une façon de réviser, ou cherchez une notion, un article, un exercice.</p><div class="tls" id="htyp"></div><form class="ch" id="fch"><input type="search" aria-label="Chercher une ressource" placeholder="Exemple : nullité" id="q0"><button class="btn f">Chercher</button></form></div></section>
+<section class="acc t2" style="padding-bottom:0"><div class="w abo"><span data-prof="ok"></span><div><h2>Pourquoi ADeL ?</h2><p>Beaucoup d'étudiants révisent avec des manuels et des vidéos de droit français. ADeL part des textes sénégalais, les rassemble au même endroit et renvoie toujours à l'article, pour que chacun puisse vérifier.</p><div class="acts"><a class="btn f" href="#apropos">En savoir plus</a><a class="btn" href="mailto:adel.etudiants@gmail.com">Nous écrire</a></div></div></div></section>
+</main>
+<style>.cher .btn.f{background:var(--s);color:var(--st);border-color:var(--s)}</style>
+
+<style>
+.top{background:var(--c);color:var(--ct);padding-top:clamp(28px,4vw,56px)}.top p{margin:14px 0 26px;font-size:19px}
+.tabs{display:flex;gap:4px;overflow-x:auto}.tabs button{gap:8px;border:0;border-radius:8px 8px 0 0;white-space:nowrap;background:light-dark(#0000001a,#ffffff24);color:inherit;flex:none}.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.body{padding-block:32px 80px;min-height:60vh}
+.fiche{scroll-margin-top:110px;overflow-x:clip;border-bottom:1px solid var(--line)}.fiche summary,.off{display:flex;gap:16px;align-items:baseline;padding:16px 0;font:600 20px/1.3 Archivo,sans-serif}.fiche summary{cursor:pointer;list-style:none}.fiche summary::-webkit-details-marker{display:none}
+.fiche summary>span:last-child{margin-left:auto;font-size:26px;line-height:1;color:var(--link)}.fiche[open] summary>span:last-child{transform:rotate(45deg)}
+.n{width:1.6em;flex:none;color:var(--link)}.off{border-bottom:1px solid var(--line);color:var(--soft)}.off em{margin-left:auto;font:400 15px "Atkinson Hyperlegible"}
+.in{padding:4px 0 36px 48px;display:grid;gap:22px}.in ul{margin:8px 0 0;padding-left:20px;max-width:68ch}.in li{margin-bottom:8px}.in h3{font-size:20px}
+.idee{font-size:20px;line-height:1.5}.pg{font:400 19px/1.45 Kalam,"Segoe Print",cursive;color:var(--red)}.pg b{display:block}.ref{color:var(--soft);font-size:15px}
+table{border-collapse:collapse;width:100%;max-width:820px}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}thead th{border-bottom:3px solid var(--ink);font-family:Archivo}
+@media(max-width:600px){.in{padding-left:0}table{font-size:14px}}
+.fc{max-width:760px;margin-inline:auto}.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:16px;color:var(--soft)}.bar button{min-height:44px;padding:8px 14px;font-size:15px}.bar span:last-child{margin-left:auto}
+.card{width:100%;min-height:330px;border:0;border-radius:14px;padding:clamp(24px,5vw,52px);flex-direction:column;align-items:start;justify-content:space-between;gap:20px;text-align:left;background:var(--c);color:var(--ct);font-size:clamp(23px,3.4vw,32px);line-height:1.25}
+.card.b{background:#fff3b0;color:#14121f;font:400 clamp(19px,2.6vw,23px)/1.5 "Atkinson Hyperlegible",sans-serif}.card small{font:400 15px/1.4 "Atkinson Hyperlegible",sans-serif}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}.row>*{flex:1 1 180px}
+.q h2{font-size:clamp(23px,3vw,31px);line-height:1.22;margin-bottom:22px}.q .o{display:flex;width:100%;justify-content:flex-start;text-align:left;margin-bottom:10px;border-color:var(--line);font:400 17px/1.4 "Atkinson Hyperlegible",sans-serif}.q .o:not(:disabled):hover{border-color:var(--link)}.q .o:disabled{cursor:default;color:var(--ink)}
+.q .ok{background:#ffee75!important;border-color:#ffee75!important;color:#14121f!important;font-weight:700}.q .ko{border-color:var(--red)!important;text-decoration:line-through;text-decoration-color:var(--red)}
+.pr{height:8px;background:var(--pane);border-radius:4px;margin-bottom:22px;overflow:hidden}.pr i{display:block;height:100%;background:var(--link)}
+.sc{font:800 clamp(64px,12vw,120px)/1 Archivo,sans-serif;color:var(--link)}
+.en{background:var(--pane);padding:clamp(20px,3.4vw,40px);border-radius:10px;font-size:19px}.en p+p{margin-top:14px}
+.st{padding:20px 0;border-bottom:1px solid var(--line)}.st h3{margin-bottom:6px}
+.cm{position:relative;height:min(78vh,820px);min-height:460px;border-radius:18px;background:radial-gradient(light-dark(#14121f1f,#ffffff1f) 1.2px,transparent 1.3px) 0 0/26px 26px,light-dark(#fffdf3,#1b1826);overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.cm:active{cursor:grabbing}.cm.plein{position:fixed;inset:0;z-index:20;height:auto;border-radius:0}
+.cml{margin-inline:calc(50% - min(50vw,740px) + 8px)}@media(max-width:700px){.cml{margin-inline:-12px}}
+.toile{position:absolute;left:0;top:0;transform-origin:0 0}.toile svg.li{position:absolute;overflow:visible;left:0;top:0;pointer-events:none}.toile .li path{fill:none;stroke:var(--t);stroke-linecap:round}
+.nd{position:absolute;width:max-content;color:light-dark(#14121f,#f6f4ff)}.nd.n0{max-width:250px;background:light-dark(#14121f,#ffe600);color:light-dark(#fff,#14121f);font:800 27px/1.12 Archivo,sans-serif;padding:24px 30px;border-radius:30px;text-align:center}
+button.nd{min-height:0;border:0;display:block}.nd.b1{max-width:230px;background:var(--t);color:#fff;font:800 20px/1.15 Archivo,sans-serif;padding:14px 20px;border-radius:40px;text-align:center}.nd.b2{max-width:210px;background:color-mix(in srgb,var(--t) 20%,light-dark(#fff,#1b1826));font:700 17px/1.2 Archivo,sans-serif;padding:9px 14px;border-radius:12px;text-align:center}
+.nd.f{max-width:250px;font-size:16px;line-height:1.3;padding:3px 0 5px;border-bottom:3px solid color-mix(in srgb,var(--t) 55%,transparent)}
+.nd.plie::after{content:"+" attr(data-c);display:inline-block;margin-left:8px;background:#ffe600;color:#14121f;border-radius:20px;padding:2px 8px;font-size:14px}
+.cmb{position:absolute;right:14px;top:14px;display:flex;gap:8px;z-index:2}.cmb button{width:46px;padding:0;background:light-dark(#fff,#14121f);border-width:2px;font-size:22px}.cmb button.lg{width:auto;padding:0 14px;font-size:15px}.cma{margin-top:14px;color:var(--soft);font-size:16px}
+.cm .prf{position:absolute;width:112px;pointer-events:none}
+@keyframes pop{0%{transform:scale(.3) translateY(40px);opacity:0}60%{transform:scale(1.14)}100%{transform:none;opacity:1}}@keyframes saut{0%,100%{transform:none}30%{transform:translateY(-22px) rotate(-5deg)}60%{transform:translateY(0) rotate(4deg)}}
+.dit.gagne .prf{width:128px;animation:pop .5s ease-out,saut .8s .5s 2}.fini{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px clamp(18px,4vw,44px);align-items:center;background:var(--c);color:var(--ct);border-radius:20px;padding:clamp(20px,4vw,40px);margin-bottom:34px}.fini .prf{width:clamp(120px,24vw,210px);animation:pop .6s ease-out,saut .9s .6s 3}.fini h2{margin-bottom:10px}.fini .sc{color:var(--ct);font-size:clamp(54px,10vw,96px)}
+.cfb{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}.cfb i{position:absolute;top:-24px;width:11px;height:17px;border-radius:2px;animation:tombe linear forwards}@keyframes tombe{to{transform:translate(var(--x),112vh) rotate(var(--r))}}@media(prefers-reduced-motion:reduce){.cfb{display:none}}
+</style>
+<main id="cours" class="v" hidden><section class="top"><div class="w av"><div><h1>Cours</h1><p class="bul">Vous êtes en quelle année ? La méthodologie, elle, sert à tout le monde.</p></div><span data-prof="ok"></span></div></section><div class="pans" id="pans2"></div></main>
+
+<style>
+.cr{padding:28px 0 34px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px clamp(24px,5vw,72px)}.cr h2{font-size:30px;margin-bottom:10px}.cr .btn{margin-top:18px}
+.ls{list-style:none;margin:0;padding:0}.ls a,.rs a{display:flex;align-items:center;gap:6px 16px;padding:13px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}.ls a:hover b,.rs a:hover b{text-decoration:underline}.ls a>:last-child,.rs a>:last-child{margin-left:auto}.cr.off2{color:var(--soft)}
+.barre{background:var(--bg);padding:14px;border-radius:12px 12px 0 0;margin-inline:-14px}@media(max-width:600px){.barre{margin-inline:-4px}}.fil2{display:flex;flex-wrap:wrap;gap:10px}.nb{margin:22px 0 6px;color:var(--soft)}.rs{list-style:none;margin:0;padding:0}.rs small{display:block;font-size:15px;color:var(--soft)}
+.lock{background:var(--c);color:var(--ct);border-radius:10px;padding:clamp(20px,3.4vw,40px);margin-top:20px;display:flex;flex-direction:column;gap:12px;align-items:start}.lock h3{font-size:24px}
+.of{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.of section{background:var(--pane);border-radius:10px;padding:clamp(22px,3vw,40px)}.of section+section{background:var(--c)}.of h2{font-size:30px;margin-bottom:12px}.of ul{padding-left:20px;margin:14px 0 0}.of li{margin-bottom:8px}.of+.cr{border:0}
+@media(max-width:700px){.cr,.of{grid-template-columns:minmax(0,1fr)}.fil2 select{flex:1 1 165px}}
+</style>
+<main id="niveau" class="v" hidden><section class="top"><div class="w"><nav class="fil" aria-label="Chemin"><a href="#cours">Cours</a></nav><h1 id="nt"></h1><p id="nc" style="padding-bottom:30px"></p></div></section><div class="w body" id="ncorps"></div></main>
+
+<main id="ressources" class="v" hidden><section class="top"><div class="w"><div class="av2"><div><h1>Toutes les ressources</h1><p class="bul">Dites-moi ce que vous cherchez : une notion, un article, un exercice.</p></div><span data-prof="clin"></span></div><div class="fil2 barre"><input type="search" id="q" aria-label="Chercher une ressource" placeholder="Exemple : nullité"><select id="fn" aria-label="Niveau"><option value="">Tous les niveaux</option><option>Licence 1</option><option>Licence 2</option><option>Méthodologie</option><option>Bibliothèque</option></select></div></div></section><div class="w body"><div class="tyb" id="tyb" role="group" aria-label="Type de ressource"></div><p class="nb" id="nb" aria-live="polite"></p><div id="rs"></div></div></main>
+
+<main id="matiere" class="v" hidden><section class="top"><div class="w"><nav class="fil" aria-label="Chemin" id="mfil"></nav><h1 id="mt"></h1><p id="mc"></p><div class="tabs" role="tablist" id="tabs"></div></div></section><div class="w body" id="corps" role="tabpanel"></div></main>
+
+<main id="methode" class="v" hidden><section class="top"><div class="w"><nav class="fil" aria-label="Chemin"><a href="#cours">Cours</a></nav><h1>Méthodologie générale</h1><p style="padding-bottom:30px">Quatre exercices reviennent dans toutes les matières. Chacun obéit à un ordre que le correcteur s'attend à retrouver.</p></div></section><div class="w body" id="meth"></div></main>
+
+<style>
+.eta{margin-bottom:52px}.eta>h2{display:flex;align-items:center;gap:14px;margin-bottom:6px;font-size:clamp(25px,3vw,32px)}.eta>p{color:var(--soft);margin-bottom:22px}
+.liv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px 28px}
+.liv li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:16px;align-items:start}
+.cov{aspect-ratio:3/4.1;border-radius:3px 7px 7px 3px;background:var(--b);color:#fff;position:relative;padding:12px 8px 8px 17px;font:800 12px/1.18 Archivo,sans-serif;overflow:hidden;transition:transform .2s}.cov::before{content:"";position:absolute;inset:0 auto 0 0;width:9px;background:#0003}.cov::after{content:"";position:absolute;right:10px;bottom:0;width:11px;height:26px;background:var(--fluo);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);opacity:0}.liv li.ln .cov::after{opacity:1}
+.cov i{position:absolute;left:17px;bottom:9px;font-style:normal}.cov .i{width:22px;height:22px;display:block}
+.liv li:hover .cov{transform:rotate(-3deg) translateY(-3px)}
+.liv b{display:block;line-height:1.35}.liv small{display:block;font-size:15px;line-height:1.45;color:var(--soft);margin:3px 0 8px}.liv a{font-weight:700}.liv .rch{font-size:15px;color:var(--soft)}
+</style>
+<main id="bibliotheque" class="v" hidden><section class="top"><div class="w av"><div><div id="bfil"></div><h1 id="btit">Bibliothèque</h1><p class="bul" id="bbul"></p></div><span data-prof="clin"></span></div></section><div class="w body" id="rayons"></div></main>
+<main id="article" class="v" hidden><section class="top"><div class="w"><nav class="fil" aria-label="Chemin"><a href="#bibliotheque">Bibliothèque</a></nav><h1 id="btx" style="padding-bottom:26px;max-width:24ch">Lire les textes</h1></div></section><div class="w body" id="acorps"></div></main>
+
+<main id="doc" class="v" hidden><section class="top"><div class="w"><nav class="fil" aria-label="Chemin" id="dfil"></nav><h1 id="dt"></h1><p id="dd" style="padding-bottom:26px"></p></div></section><div class="w body doc" id="dcorps"></div></main>
+<main id="gestion" class="v" hidden><section class="top"><div class="w"><h1>Gérer le site</h1><p style="padding-bottom:26px">Réservé au responsable du site.</p></div></section><div class="w body ges" id="gcorps"></div></main>
+<main id="apropos" class="v" hidden><style>.ab{display:grid;gap:36px clamp(24px,5vw,72px);grid-template-columns:repeat(2,minmax(0,1fr))}.ab h2{font-size:28px;margin-bottom:12px}.ab p+p{margin-top:12px}@media(max-width:700px){.ab{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="top"><div class="w av"><div><h1>À propos d'ADeL</h1><p class="bul">L'Académie de droit en ligne, pour les étudiants sénégalais.</p></div><span data-prof="ok"></span></div></section>
+<style>.tr{list-style:none;margin:26px 0 30px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.tr li{background:var(--c);color:var(--ct);border-radius:14px;padding:clamp(20px,2.6vw,30px)}.tr li:nth-child(1){--c:light-dark(#dce7ff,#1c2a55);--s:#1f4fd0}.tr li:nth-child(2){--c:light-dark(#d6f0e0,#143d2a);--s:#0a7049}.tr li:nth-child(3){--c:light-dark(#ffe4d1,#4d2a12);--s:#b04a0c}.tr .pas{background:var(--s);color:#fff;margin-bottom:16px}.tr h3{margin-bottom:8px}@media(max-width:820px){.tr{grid-template-columns:minmax(0,1fr)}}</style>
+<div class="w body"><h2>Pourquoi ADeL ?</h2>
+<ul class="tr"><li><span class="pas" data-i="balance"></span><h3>Réviser le bon droit</h3><p>Beaucoup d'étudiants révisent avec des manuels et des vidéos de droit français, et l'écart peut coûter cher. En droit des contrats, par exemple, la cause reste une condition de validité dans le COCC, alors qu'elle a disparu du Code civil français avec la réforme de 2016.</p></li>
+<li><span class="pas" data-i="cle"></span><h3>Trouver les ressources</h3><p>Les textes, les cours et les exercices de droit sénégalais existent, mais ils sont dispersés. ADeL les rassemble au même endroit, rangés par année.</p></li>
+<li><span class="pas" data-i="ok"></span><h3>Pouvoir s'y fier</h3><p>Un document qui circule sans auteur ni référence ne vaut pas grand-chose le jour de l'examen. Ici, les contenus sont préparés par un juriste et renvoient aux textes, pour que chacun puisse vérifier.</p></li></ul>
+<p style="font-size:20px;margin-bottom:48px">ADeL propose donc des cours et des méthodes de révision accessibles, compréhensibles et fiables.</p>
+<div class="ab"><section><h2>Le fondateur</h2><p><b>Chimère</b> est titulaire d'une licence en droit des affaires. Il a ensuite suivi un parcours master en droit des affaires, option droit du numérique, puis un parcours MBA en fiscalité.</p><p>Il a exercé en cabinet de conseil juridique et fiscal, puis en entreprise immobilière. Il tient la chaîne YouTube « Chimère, ton prof de droit », dont ADeL est le prolongement.</p></section>
+<section><h2>Le droit utilisé</h2><p>C'est le droit sénégalais : la Constitution, les codes, les lois, les décrets, les règlements, les arrêtés et la jurisprudence.</p><p>Les textes communautaires et internationaux sont cités quand ils s'appliquent au Sénégal. Les autres, dont le droit français, servent seulement de comparaison utile. Les textes se lisent dans la <a href="#bibliotheque">bibliothèque</a>.</p></section>
+<section><h2>Bon usage</h2><p>Ces ressources accompagnent le cours de votre enseignant et ne le remplacent pas. Elles ne constituent pas une consultation juridique. Les textes évoluent : vérifiez toujours la version en vigueur avant un examen.</p><p>Votre progression est enregistrée dans votre navigateur seulement.</p></section>
+<section><h2>Nous écrire</h2><p>Une question, une erreur dans une fiche, un texte à nous transmettre ? Écrivez à <a href="mailto:adel.etudiants@gmail.com">adel.etudiants@gmail.com</a>.</p></section></div>
+</div></main>
+
+<style>footer{background:#14121f;color:#fff}footer .w{padding-block:30px;display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}footer a{color:#fff}</style>
+<footer><div class="w"><b>ADeL, Académie de droit en ligne</b><span>Dakar, 2026. <a href="#apropos">À propos</a></span><a href="mailto:adel.etudiants@gmail.com">adel.etudiants@gmail.com</a><a href="#gestion" id="lges">Gestion</a></div></footer>
+
+<script src="contenu.js"></script>
+<script>
+{
+const D=window.ADEL,$=i=>document.getElementById(i),KEY='adel-v1';
+let S={su:{},best:{},q:{}};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+S.q||={};const clq=x=>{let h=5381;for(const c of m+x.q)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const IC={"fiches": "<path d=\"M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z\" fill=\"currentColor\" fill-opacity=\".28\"/><path d=\"M14 2v5h5M8 11.500h7M8 15h7M8 18.500h4\"/>", "cartes": "<rect x=\"7\" y=\"3\" width=\"14\" height=\"11\" rx=\"2\" fill=\"currentColor\" fill-opacity=\".28\"/><rect x=\"3\" y=\"9\" width=\"14\" height=\"12\" rx=\"2\" fill=\"var(--t,#0000)\"/><path d=\"M7 15l2.200 2.200L13 13.500\"/>", "quiz": "<path d=\"M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\" fill=\"currentColor\" fill-opacity=\".28\"/><path d=\"M9.600 7.600a2.400 2.400 0 1 1 3.400 2.200c-.7.300-1 .7-1 1.400M12 13.900h.01\"/>", "balance": "<path d=\"M5 7l-3 7a3.200 3.200 0 0 0 6 0zM19 7l-3 7a3.200 3.200 0 0 0 6 0z\" fill=\"currentColor\" fill-opacity=\".28\"/><path d=\"M12 3v18M7.500 21h9M4 7h16\"/>", "carte": "<circle cx=\"12\" cy=\"5\" r=\"3\" fill=\"currentColor\" fill-opacity=\".28\"/><circle cx=\"4.500\" cy=\"18.500\" r=\"2.500\" fill=\"currentColor\" fill-opacity=\".28\"/><circle cx=\"12\" cy=\"18.500\" r=\"2.500\" fill=\"currentColor\" fill-opacity=\".28\"/><circle cx=\"19.500\" cy=\"18.500\" r=\"2.500\" fill=\"currentColor\" fill-opacity=\".28\"/><path d=\"M12 8v8M4.500 16v-4h15v4\"/>", "plume": "<path d=\"M4 20l1-5L16 4l4 4L9 19z\" fill=\"currentColor\" fill-opacity=\".28\"/><path d=\"M13.500 6.500l4 4M13 21h8\"/>", "cle": "<circle cx=\"7.500\" cy=\"15.500\" r=\"4.500\"/><path d=\"M11 12l9-9M16 7l3 3\"/>", "ok": "<path d=\"M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM8.500 12l2.500 2.500L15.500 10\"/>", "un": "<path d=\"M9 8l3.500-2.500V18M9 18h7\"/>", "deux": "<path d=\"M8.500 9a3.500 3.500 0 1 1 6.500 2c-1 1.700-4 4-6.500 7H16\"/>", "code": "<path d=\"M6 2h13v20H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z\" fill=\"currentColor\" fill-opacity=\".28\"/><path d=\"M8 2v20M12 7h4M12 11h4\"/>", "journal": "<path d=\"M3 4h14v17H5a2 2 0 0 1-2-2z\" fill=\"currentColor\" fill-opacity=\".28\"/><path d=\"M17 9h4v10a2 2 0 0 1-2 2H5M6.500 8h7M6.500 12h7M6.500 16h4\"/>", "monde": "<circle cx=\"12\" cy=\"12\" r=\"9.500\" fill=\"currentColor\" fill-opacity=\".28\"/><path d=\"M2.500 12h19M12 2.500c5 5 5 14 0 19-5-5-5-14 0-19z\"/>", "loupe": "<circle cx=\"10.500\" cy=\"10.500\" r=\"6.500\"/><path d=\"M15.500 15.500L21 21\"/>", "livres": "<path d=\"M3 4h5v17H3z\" fill=\"currentColor\" fill-opacity=\".28\"/><path d=\"M8 7h5v14H8zM14.200 6.200l4.600-1.300 3.400 14.500-4.600 1.300z\"/>"};const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+const YX={ok:"<g class=\"yeux\"><circle cx=\"83\" cy=\"92\" r=\"3.600\" fill=\"#14121F\"/><circle cx=\"117\" cy=\"92\" r=\"3.600\" fill=\"#14121F\"/></g>",clin:"<circle cx=\"83\" cy=\"92\" r=\"3.600\" fill=\"#14121F\"/><path fill=\"none\" stroke=\"#14121F\" stroke-width=\"3.500\" stroke-linecap=\"round\" d=\"M111 93Q117 88 123 93\"/>",bravo:"<path fill=\"none\" stroke=\"#14121F\" stroke-width=\"3.500\" stroke-linecap=\"round\" d=\"M77 94Q83 87 89 94M111 94Q117 87 123 94\"/>",hmm:"<circle cx=\"85\" cy=\"89\" r=\"3.600\" fill=\"#14121F\"/><circle cx=\"119\" cy=\"89\" r=\"3.600\" fill=\"#14121F\"/>"};
+const BC={ok:'M88 114Q100 123 112 114',clin:'M88 114Q100 123 112 114',bravo:'M86 112Q100 128 114 112',hmm:'M91 118Q98 114 109 117'};
+const PF="<path fill=\"#14121F\" d=\"M14 200C16 160 44 146 76 140H124C156 146 184 160 186 200Z\"/><path fill=\"#7A4A2B\" d=\"M82 118H118V146L100 160 82 146Z\"/><path fill=\"#5E3720\" d=\"M82 126C92 137 108 137 118 126V132C108 143 92 143 82 132Z\"/><path fill=\"#FFFFFF\" d=\"M91 156H99V200H84ZM101 156H109L116 200H101Z\"/><path fill=\"#FFFFFF\" d=\"M80 138L100 156 92 164 72 146Z\"/><path fill=\"#FFFFFF\" d=\"M120 138L100 156 108 164 128 146Z\"/><path fill=\"#DB1420\" d=\"M150 149L134 143 138 200H158Z\"/><circle cx=\"63\" cy=\"92\" r=\"9\" fill=\"#7A4A2B\"/><circle cx=\"137\" cy=\"92\" r=\"9\" fill=\"#7A4A2B\"/><path fill=\"#7A4A2B\" d=\"M64 62H136V94C136 118 120 134 100 134S64 118 64 94Z\"/><path fill=\"#14121F\" d=\"M62 84V56H138V84H134C133 74 130 70 126 68H74C70 70 67 74 66 84Z\"/><g fill=\"none\" stroke=\"#14121F\" stroke-width=\"4.500\"><circle cx=\"83\" cy=\"92\" r=\"12\"/><circle cx=\"117\" cy=\"92\" r=\"12\"/><path d=\"M95 91Q100 87 105 91\"/></g>@Y@B<path fill=\"#14121F\" d=\"M100 14L176 42 100 70 24 42Z\"/><g class=\"gland\"><path fill=\"none\" stroke=\"#DB1420\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M100 42L160 48V78\"/><path fill=\"#DB1420\" d=\"M154 76H166L169 98H151Z\"/></g>";
+const prof=e=>`<svg class="prf" viewBox="10 10 180 190" aria-hidden="true">${PF.replace('@Y',YX[e]).replace('@B',`<path fill="none" stroke="#3A1E10" stroke-width="4" stroke-linecap="round" d="${BC[e]}"/>`)}</svg>`;
+document.querySelectorAll('[data-prof]').forEach(x=>x.innerHTML=prof(x.dataset.prof));document.querySelectorAll('[data-i]').forEach(x=>x.innerHTML=ic(x.dataset.i));
+const VC={fiches:'#2456e6',cartes:'#d9048e',quiz:'#7b2ff2',balance:'#00894f',carte:'#0a7ea4',plume:'#d94f00',code:'#d3122a',livres:'#8a5a00',journal:'#d94f00',monde:'#2456e6'};const pas=n=>`<span class="pas viv" style="--t:${VC[n]}">${ic(n)}</span>`;
+const TI={'Fiche de cours':'fiches','Flashcards':'cartes','Quiz':'quiz','Cas pratique':'balance','Carte mentale':'carte','Méthode':'plume','Texte ou décision':'code','Article':'journal'},TB={fiches:'fiches',cartes:'cartes',quiz:'quiz',cas:'balance',carte:'carte'};
+const TABS=[['fiches','Fiches de cours'],['cartes','Flashcards'],['quiz','Quiz'],['cas','Cas pratique'],['carte','Carte mentale']];
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let m='intro',tab='fiches',fc,qz,vus=1;
+
+const N=[['1re condition : la faute',"Un manquement à une obligation préexistante, quelle qu'en soit la nature (art. 119)."],['2e condition : le lien de causalité',"Le dommage doit découler de la faute. La force majeure ou la faute de la victime peuvent rompre ou atténuer ce lien (art. 128 et 129)."],['3e condition : le dommage',"Matériel ou moral (art. 124), il doit toujours être certain et direct (art. 125)."]];
+document.querySelectorAll('.art button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.art button').forEach(x=>x.setAttribute('aria-pressed',x===b));const n=N[b.dataset.n];$('note').innerHTML=`<b>${n[0]}</b>${n[1]}`});
+
+const lier=el=>{const w=document.createTreeWalker(el,4),L=[];while(w.nextNode())if(/\bart\. \d/.test(w.currentNode.data))L.push(w.currentNode);L.forEach(t=>{const s=document.createElement('span');s.innerHTML=t.data.replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])).replace(/\bart\. (\d+)/g,'<a class="la" href="#article-cocc-$1">art. $1</a>');t.replaceWith(s)})};
+const annoH=x=>{let i=0;const nb=(x.t.match(/\[.+?\]/g)||[]).length,xx=Array.from({length:nb},(_,k)=>(x.x[k]||['','']).map(E));return `<figure class="anno"><small>${E(x.r)}</small><div class="art${x.t.length>230?' lon':''}">${E(x.t).replace(/\n/g,'<br>').replace(/\[(.+?)\]/g,(_,t)=>`<button aria-pressed="${!i}" data-n="${i++}">${t}</button>`)}</div><p class="note" aria-live="polite"><b>${xx[0][0]}</b>${xx[0][1]}</p><div class="pd"><span>Touchez un passage surligné.</span><a href="#article-${x.c}-${x.n}">Lire l'article</a></div></figure>`};
+let TA=D.expliques;const annoDe=(c,n)=>TA.find(z=>z.c===c&&z.n===n);
+/* format du document de relecture : Article / Texte / Explications */
+const refA=(c,n)=>`${D.noms[c]||CT[c]?.t||c}, article ${n==='1'?'premier':n}`,ecA=l=>l.map(z=>`Article : ${D.noms[z.c]||z.c} ${z.n}${/extrait/.test(z.r||"")?" (extrait)":""}\nTexte : ${z.t}\nExplications\n${z.x.map(q=>q[0]+' : '+q[1]).join('\n')}`).join('\n\n');
+const lisA=t=>{const R=[];let z=null,e=0;for(let l of t.replace(/\u00a0/g,' ').split('\n')){l=l.trim();if(!l)continue;let m=l.match(/^article\s*:\s*(.+?)[ ,]+(?:article\s+)?(premier|\d+(?:-\d+)*(?:-?(?:bis|ter))?)\s*(\(extrait\))?$/i);if(m){const nm=m[1].trim(),p=plat(nm).trim();let c=Object.keys(D.noms).find(k=>plat(D.noms[k]).trim()===p||k===p);if(!c){c='p'+p.replace(/[^a-z0-9]/g,'');D.noms[c]=nm}z={c,n:m[2].toLowerCase()==='premier'?'1':m[2],t:'',x:[]};z.r=refA(z.c,z.n)+(m[3]?' (extrait)':'');R.push(z);e=0;continue}if(!z||e===2)continue;if(/^remarques?\s*:/i.test(l)||Object.values(D.noms).includes(l)){e=2;continue}if(/^explications?\s*:?$/i.test(l)){e=1;continue}if(!e){l=l.replace(/^texte\s*:\s*/i,'');if(l)z.t+=(z.t?'\n':'')+l;continue}l=l.replace(/^\d+\s*[.)]\s*/,'');m=l.match(/^(.+?)\s*:\s*(.*)$/);const nb=(z.t.match(/\[.+?\]/g)||[]).length;if(m&&(z.x.length<nb||!z.x.length))z.x.push([m[1],m[2]]);else if(z.x.length)z.x[z.x.length-1][1]+=' '+l}return R.map(q=>{const p=(q.t.match(/\[.+?\]/g)||[]).length;return{...q,err:!q.t?'pas de texte':!p?'aucun passage entre crochets':q.x.length!==p?`${p} passage(s) surligné(s) pour ${q.x.length} explication(s)`:q.x.some(y=>!y[1])?'une explication est vide':''}})};
+const ANO={k:Math.random()*TA.length|0};
+document.addEventListener('click',e=>{const b=e.target.closest('.anno button[data-n]');if(!b||document.body.classList.contains('edite'))return;const f=b.closest('.anno'),x=TA.find(z=>z.r===f.querySelector('small').textContent)||TA.find(z=>f.innerHTML.includes(`#article-${z.c}-${z.n}"`));f.querySelectorAll('.art button').forEach(z=>z.setAttribute('aria-pressed',z===b));const n=x.x[b.dataset.n]||['',''];f.querySelector('.note').innerHTML=`<b>${E(n[0])}</b>${E(n[1])}`});
+function accueil(){$('hbib').innerHTML=D.biblio.map(b=>{const n=b.k==='jurisprudence'?tousAr().length+' décisions résumées':b.k==='expliques'?TA.length+' articles surlignés et commentés':b.k==='textes'?'Constitution, COCC, famille, pénal et procédures':'Traité, droit commercial, sociétés';return `<li><a href="#bibliotheque-${b.k}">${pas(b.i)}<span><b>${b.t}</b><small>${n}</small></span></a></li>`}).join('');$('hano').innerHTML=annoH(TA[ANO.k]);$('htyp').innerHTML=Object.keys(TI).filter(k=>RS.some(r=>r.ty===k)).map(k=>`<button data-ht="${k}">${pas(TI[k])}${{'Fiche de cours':'Fiches de cours','Cas pratique':'Cas pratiques','Carte mentale':'Cartes mentales','Méthode':'Méthodes','Texte ou décision':'Textes et décisions','Article':'Articles'}[k]||k}</button>`).join('');$('htyp').onclick=e=>{const b=e.target.closest('[data-ht]');if(b){typ=b.dataset.ht;$('q').value='';$('fn').value='';location.hash='ressources'}}}
+document.querySelector('.ruban .ri').innerHTML=ic('plume');document.querySelector('.ruban .fr').innerHTML=ic('balance')+ic('livres')+ic('code');
+{let i=1;const go=()=>{const a=$('rub'),x=D.ruban[i=(i+1)%D.ruban.length];a.style.opacity=0;setTimeout(()=>{a.href=`#article-${x[0]}-${x[1]}`;a.innerHTML=`<q>${x[2]}</q> <small>${x[3]}</small>`;a.style.opacity=1},350)};if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!document.hidden&&!$('rub').matches(':hover,:focus')&&!document.body.classList.contains('edite'))go()},11000)}
+const nf=k=>D[k].fiches.filter(x=>x.f).length;
+const LV={l1:['Licence 1','intro','n1',"Les premières matières de droit, à partir des textes sénégalais."],l2:['Licence 2','contrats','n2',"Les matières de deuxième année, avec le Code des obligations civiles et commerciales."]};
+const parts=k=>{const d=D[k];return [['fiches','Fiches de cours',nf(k)],['cartes','Flashcards',d.cartes.length],['quiz','Questions de quiz'+'',d.quiz.length],['cas','Cas pratique',1],['carte','Carte mentale',1]]};
+function pans(id){$(id).innerHTML=['l1','l2'].map(l=>{const v=LV[l];return `<article class="pan ${v[2]}"><div class="t"><span class="pas">${ic(l==='l1'?'un':'deux')}</span><h2>${v[0]}</h2></div><p>${v[3]}</p><ul><li><a href="#${v[1]}">${D[v[1]].titre}</a><small>${nf(v[1])} fiches, ${D[v[1]].cartes.length} flashcards, quiz et cas pratique</small></li>${D.bientot[l].map(b=>`<li>${b[0]}<small>En préparation</small></li>`).join('')}</ul><a class="btn f" href="#${l}">Voir la ${v[0].toLowerCase()}</a></article>`}).join('')+`<article class="pan n3"><div class="t"><span class="pas">${ic('plume')}</span><h2>Méthodologie générale</h2></div><p>Les exercices demandés dans toutes les matières.</p><ul>${D.methode.map((x,i)=>`<li><a href="#methode-${i+1}">${x.t}</a></li>`).join('')}</ul><a class="btn f" href="#methode">Voir la méthodologie</a></article>`}
+const TYA={cours:['Cours','fiches'],fiche:['Fiche de cours','fiches'],methode:['Méthode','plume'],article:['Article','journal'],decision:['Texte ou décision','balance'],quiz:['Questions de quiz','quiz'],cartes:['Flashcards','cartes'],annot:['Articles expliqués','plume'],code:['Texte ou décision','code']};const lisAj=l=>`<ul class="ls">${l.map(a=>`<li><a href="#doc-${a.id}">${pas(TYA[a.type]?.[1]||'fiches')}<b>${E(a.titre)}</b><span>${E(a.matiere||'')}</span></a></li>`).join('')}</ul>`;
+function niveau(l){const v=LV[l],d=D[v[1]];$('nt').textContent=v[0];$('nc').textContent=v[3];
+const aj=AJ.filter(a=>!['code','decision','quiz','cartes','annot'].includes(a.type)&&a.niveau===v[0]);$('ncorps').innerHTML=`<article class="cr" style="padding-top:0"><div><h2>${d.titre}</h2><p>${d.chapeau}</p><a class="btn f" href="#${v[1]}">Ouvrir le cours</a></div><ul class="ls">${parts(v[1]).map(p=>`<li><a href="#${v[1]}-${p[0]}">${pas(TB[p[0]])}<b>${p[1]}</b><span>${p[2]}</span></a></li>`).join('')}</ul></article>${D.bientot[l].map(b=>`<article class="cr off2"><div><h2>${b[0]}</h2></div><p>${b[1]} En préparation.</p></article>`).join('')}${aj.length?`<article class="cr"><div><h2>Autres ressources</h2><p>Ajoutées récemment.</p></div>${lisAj(aj)}</article>`:''}<article class="cr" style="border:0"><div><h2>Méthodologie générale</h2></div><div><p>Cas pratique, fiche d'arrêt, dissertation, commentaire : les règles de forme comptent dans chaque matière.</p><a class="btn" href="#methode">Voir la méthodologie</a></div></article>`}
+const plat=x=>String(x).replace(/<[^>]+>/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ').toLowerCase();
+const RS=[];for(const l of ['l1','l2']){const k=LV[l][1],d=D[k],nv=LV[l][0],c=LV[l][2],add=(ty,t,h,tx)=>RS.push({ty,t,h,nv,c,m:d.titre,x:plat(t+' '+ty+' '+d.titre+' '+nv+' '+JSON.stringify(tx))});
+d.fiches.forEach((f,i)=>f.f&&add('Fiche de cours',f.t,`${k}-fiches-${i+1}`,f.f));add('Flashcards',`${d.cartes.length} flashcards`,k+'-cartes',d.cartes);add('Quiz',`Quiz de ${d.quiz.length} questions`,k+'-quiz',d.quiz);add('Cas pratique',d.cas.titre,k+'-cas',d.cas);add('Carte mentale',`Carte mentale : ${d.carte[0].toLowerCase()}`,k+'-carte',d.carte)}
+D.methode.forEach((x,i)=>RS.push({ty:'Méthode',t:x.t,h:'methode-'+(i+1),nv:'Méthodologie',c:'n3',m:'Toutes les matières',x:plat(x.t+' methode methodologie '+JSON.stringify(x))}));
+const E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let AJ=[];const CT={};
+const LI=(z,x)=>`<li class="ln" style="--b:${x.b}"><div class="cov" aria-hidden="true">${E(z.c).replace(/Consti|Procé|commer|person|Socié/g,'$&\u00ad')}<i>${ic(x.i)}</i></div><div><b>${E(z.t)}</b><small>${E(z.d)}</small><div class="ac"><a href="#article-${z.k}">Lire</a>${z.p?`<a href="${z.p}" target="_blank" rel="noopener">PDF</a>`:''}</div></div></li>`;
+const rayon=k=>D.biblio.find(b=>b.k===k),titres=x=>x.l.concat(AJ.filter(a=>a.type==='code'&&(a.rayon||'textes')===x.k).map(a=>({k:'aj'+a.id,c:a.titre,t:a.titre,d:a.desc||'',g:'Ajoutés récemment',a})));
+const majCT=()=>{for(const k in CT)delete CT[k];D.biblio.forEach(x=>titres(x).forEach(z=>CT[z.k]=z))};majCT();
+/* Decoupe un texte colle ou importe en articles */
+const RT={test:l=>/^[A-ZÀ-Þ]/.test(l)&&!/\.{4}|…{2}/.test(l)&&/^(?:(?:premi[eè]re|deuxi[eè]me|troisi[eè]me|quatri[eè]me)\s+partie|(?:partie|(?:sous[- ])?(?:livre|titre|chapitre|section)|paragraphe)\s+(?:premi[eè]re?|pr[eé]liminaire|unique|deuxi[eè]me|troisi[eè]me|quatri[eè]me|cinqui[eè]me|[ivxl]+|\d+)(?:\s*(?:bis|ter))?(?![a-zà-ÿ]))/i.test(l)};
+const RA=/^[«\s]*(?:art(?:icle)?\.?)\s*(premier|1er|[LR]?\.?\s?\d+(?:[-. ]\d+)*(?:\s*(?:bis|ter|quater))?)\s*(?:[.:\-–—]+\s*|$)(.*)$/i;
+function decoupe(t){const A=[];let cur=null,H=[];for(let l of t.replace(/\r/g,'').split('\n')){l=l.trim();if(!l||/\.{8}/.test(l))continue;const m=l.match(RA);
+if(m){cur=[m[1].toLowerCase().replace(/premier|1er/,'1').replace(/[.\s]+/g,'-').replace(/^-|-$/g,''),m[2]?[m[2]]:[],'',''];if(H.length)cur.push(H);H=[];A.push(cur);continue}
+if(RT.test(l)&&l.length<200){const w=l.toLowerCase();H.push([/partie/.test(w.slice(0,20))?0:/^livre/.test(w)?1:/titre/.test(w.slice(0,11))?2:/^(sous-)?chap/.test(w)?3:/^sous-sec/.test(w)?5:/^sec/.test(w)?4:6,l]);cur=cur&&H.length?cur:cur;continue}
+if(H.length&&l===l.toUpperCase()&&/[A-Z]{3}/.test(l)){H[H.length-1][1]+=' '+l;continue}
+if(cur&&!H.length){const p=cur[1],z=p[p.length-1];if(z&&!/^([-–•]|\d+[°.)])/.test(l)&&(/[a-zéèàç,'’-]$/.test(z)&&/^[a-zéèàç]/.test(l)||z.length>60&&!/[.;:!?»)]$/.test(z)))p[p.length-1]=/-$/.test(z)?z.slice(0,-1)+l:z+' '+l;else p.push(l)}else if(!cur&&!H.length){cur=['texte',[l],'',''];A.push(cur)}}
+A.forEach(a=>a[1]=a[1].join('\n'));return A}
+const TX={};const textes=k=>TX[k]||(TX[k]=k.startsWith('aj')?corpsAj(k.slice(2)).then(decoupe):new Promise((ok,ko)=>{const e=document.createElement('script');e.src=`texte-${k}.js`;e.onload=()=>ok(window.ADEL_TEXTES[k]);e.onerror=ko;document.head.append(e)}));
+const formA=(c,v)=>`<form id="fa"><select id="ca" aria-label="Texte">${Object.keys(CT).map(k=>`<option value="${k}" ${k===c?'selected':''}>${E(k==='cocc'?'COCC (obligations)':CT[k].c)}</option>`).join('')}</select><input type="search" id="va" aria-label="Numéro d'article ou mot" placeholder="Un numéro (118) ou un mot (dol)" value="${v||''}"><button class="btn f">Chercher</button></form>`;
+const brF=()=>{const f=$('fa');if(f)f.onsubmit=e=>{e.preventDefault();const v=$('va').value.trim(),c=$('ca').value,h='article-'+c+(v?'-'+encodeURIComponent(v.replace(/^art(icle|\.)?\s*/i,'').replace(/^(premier|1er)$/i,'1').replace(/\s+/g,/^\d/.test(v)?'-':' ')):'');if(location.hash.slice(1)===h)route();else location.hash=h}};
+const tousAr=()=>AJ.filter(a=>a.type==='decision').map(a=>({t:a.titre,d:a.date||'',c:a.source||'',n:'',q:'',r:'',x:'',b:'',id:a.id,m:a.desc||''})).concat(D.arrets);
+const decs=q=>{const w=mots(q||'');return tousAr().filter(a=>w.every(z=>plat(Object.values(a).join(' ')).includes(z)))};
+const decH=l=>l.length?l.map(a=>a.id?`<article><span class="rf">${E([a.c,a.d].filter(Boolean).join(', '))}</span><h3>${E(a.t)}</h3><p>${E(a.m)}</p><p style="margin-top:12px"><a href="#doc-${a.id}">Lire la décision</a></p></article>`:`<article><span class="rf">Cour suprême, ${a.c}, ${a.d}, n° ${a.n}</span><h3>${a.t}</h3><p><b>La question.</b> ${a.q}</p><p><b>La réponse.</b> ${a.r}</p><div class="mt"><span>${a.x.replace(/COCC, articles? (\d+)/,'<a href="#article-cocc-$1">$&</a>').replace(/Code de la famille, articles? (\d+)/,'<a href="#article-famille-$1">$&</a>').replace(/Code pénal, articles? (\d+)/,'<a href="#article-penal-$1">$&</a>').replace(/Code de procédure pénale, articles? (\d+)/,'<a href="#article-cpp-$1">$&</a>').replace(/Code de procédure civile, articles? (\d+)/,'<a href="#article-cpc-$1">$&</a>')}</span><span>${a.b}</span></div></article>`).join(''):'<p>Aucune décision ne correspond. Essayez un autre mot, par exemple : preuve, divorce, bail.</p>';
+function rayons(k){const x=rayon(k);$('bfil').innerHTML=x?'<nav class="fil" aria-label="Chemin"><a href="#bibliotheque">Bibliothèque</a></nav>':'';$('acorps').innerHTML='';$('btit').textContent=x?x.t:'Bibliothèque';$('bbul').textContent=x?x.d:'Un bon juriste cite ses sources. Que voulez-vous consulter ?';
+if(!x){$('rayons').innerHTML=`<section class="art0"><h2>Trouver un article</h2><p>Donnez un numéro ou un mot : le texte s'affiche ici.</p>${formA('cocc')}</section><div class="ray">${D.biblio.map(b=>{const n=titres(b).length;return `<a href="#bibliotheque-${b.k}" style="--t:${VC[b.i]}">${pas(b.i)}<b>${b.t}</b><small>${b.d}</small><small class="n2b">${b.k==='jurisprudence'?tousAr().length+' décisions résumées':b.k==='expliques'?TA.length+' articles':n+(n>1?' textes':' texte')}</small></a>`}).join('')}</div><section style="margin-top:52px"><h2 style="font-size:28px;margin-bottom:18px">Un article expliqué</h2>${annoH(TA[ANO.k=(ANO.k+1)%TA.length])}</section>`;brF();return}
+if(k==='jurisprudence'){$('rayons').innerHTML=`<section class="art0"><h2>Trouver une décision</h2><p>Par thème, par article ou par année : preuve, divorce, article 118, 2019.</p><form id="fd"><input type="search" id="vd" aria-label="Chercher une décision" placeholder="Exemple : preuve"></form></section><p class="nb" id="nd" aria-live="polite"></p><div class="dec" id="ld"></div>`;const go=()=>{const l=decs($('vd').value);$('nd').textContent=`${l.length} décision${l.length>1?'s':''}`;$('ld').innerHTML=decH(l)};$('vd').oninput=go;$('fd').onsubmit=e=>{e.preventDefault();go()};go();return}
+if(k==='expliques'){$('rayons').innerHTML=`<section class="art0"><h2>Trouver un article expliqué</h2><p>Par numéro ou par notion : 96, dol, traité, preuve.</p><form id="fe"><input type="search" id="ve" aria-label="Chercher un article expliqué" placeholder="Exemple : dol"></form></section><p class="nb" id="ne" aria-live="polite"></p><div id="le"></div>`;const go=()=>{const w=mots($('ve').value),q=$('ve').value.trim(),l=TA.filter(z=>/^\d+$/.test(q)?z.n===q:w.every(y=>plat(z.r+' '+z.t+' '+z.x.flat().join(' ')).includes(y)));$('ne').textContent=l.length?`${l.length} article${l.length>1?'s':''}`:'Aucun article expliqué pour cette recherche. Essayez un autre mot.';const c=[...new Set(l.map(z=>z.c))];$('le').innerHTML=c.map(y=>`<section class="eta"><h2 style="font-size:24px;margin-bottom:18px">${E(D.noms[y]||'')}</h2><div class="gan">${l.filter(z=>z.c===y).map(annoH).join('')}</div></section>`).join('')};$('ve').oninput=go;$('fe').onsubmit=e=>{e.preventDefault();go()};go();return}
+const L=titres(x),gs=[...new Set(L.map(z=>z.g||''))];
+$('rayons').innerHTML=`<section class="art0" style="margin-bottom:40px"><h2>Trouver un article</h2><p>Donnez un numéro ou un mot : le texte s'affiche ici.</p>${formA(L[0].k)}</section>`+gs.map(g=>`<section class="eta">${g?`<h2 style="font-size:24px;margin-bottom:18px">${E(g)}</h2>`:''}<ul class="liv">${L.filter(z=>(z.g||'')===g).map(z=>LI(z,x)).join('')}</ul></section>`).join('');brF()}
+const nomA=n=>n==='1'?'premier':n==='texte'?'':n.replace(/-(bis|ter|quater)$/,' $1'),paras=t=>t.split('\n').map(l=>`<p${/^([-–•]|\d+[°.)]|[a-z][)°])/.test(l)?' class="l"':''}>${E(typo(l))}</p>`).join(''),typo=t=>t.replace(/ ([:;?!»])/g,'\u00a0$1').replace(/« /g,'«\u00a0');
+/* Lecture suivie : articles i a j */
+function lire(c,i){const el=$('acorps'),tt=CT[c];$('rayons').innerHTML='';if(!tt)return article('cocc');el.innerHTML='<p>Ouverture du texte…</p>';textes(c).then(T=>{const L=[];T.forEach((a,k)=>(a[4]||[]).forEach(h=>L.push([k,h])));i=+i||0;const [d,h]=L[i]||[0,[0,'']];let f=T.length;for(let k=i+1;k<L.length;k++)if(L[k][1][0]<=h[0]&&L[k][0]>d){f=L[k][0];break}
+const nx=L.findIndex((z,k)=>k>i&&z[0]>=f);let av=i-1;while(av>0&&L[av][0]===d)av--;const coupe=Math.min(f,d+60);
+el.innerHTML=`<div class="lec"><p><a href="#article-${c}">Revenir au plan</a></p>${T.slice(d,coupe).map((a,k)=>`${(a[4]||[]).filter(z=>k||L[i]&&z[0]>=h[0]).map(z=>`<h2 style="${z[0]>3?'font-size:21px':''}">${E(z[1])}</h2>`).join('')}<h3 class="n"><a href="#article-${c}-${a[0]}">${a[0]==='texte'?'':'Article '+nomA(a[0])}${a[3]?'. '+E(a[3]):''}</a></h3><div class="tx">${paras(a[1])}</div>${a[2]?`<p class="av">${E(a[2])}</p>`:''}`).join('')}<div class="row" style="margin-top:36px">${i>0?`<a class="btn" href="#lire-${c}-${Math.max(0,av)}">Partie précédente</a>`:''}${coupe<f?`<a class="btn f" href="#lire-${c}-${L.findIndex((z,k)=>k>i&&z[0]>d)}">Continuer la lecture</a>`:nx>0?`<a class="btn f" href="#lire-${c}-${nx}">Partie suivante</a>`:''}</div></div>`;scrollTo(0,0)}).catch(()=>el.innerHTML="<p>Le texte ne s'est pas chargé. Vérifiez votre connexion, puis réessayez.</p>")}
+async function article(c,q){if(!CT[c])c='cocc';$('rayons').innerHTML='';const tt=CT[c],el=$('acorps');q=decodeURIComponent(q||'');el.innerHTML=`<section class="art0">${formA(c,q)}</section><div id="ares"><p style="margin-top:24px">Ouverture du texte…</p></div>`;brF();
+let T;try{T=await textes(c)}catch(e){delete TX[c];$('ares').innerHTML='<p style="margin-top:24px">Le texte ne s\'est pas chargé. Vérifiez votre connexion, puis relancez la recherche.</p>';return}
+const res=$('ares');if(!res)return;const ver=E(tt.v||'');$('btx').textContent=tt.t;
+const k=T.findIndex(a=>a[0]===q.toLowerCase());
+if(k>=0){const a=T[k],n=x=>nomA(x[0]);res.innerHTML=`<article class="txa" style="margin-top:32px"><span class="nt">${E(tt.t)}</span><h1>${a[0]==='texte'?'Le texte':'Article '+n(a)}</h1>${a[3]?`<h2 style="margin-top:10px">${E(a[3])}</h2>`:''}<div class="tx"></div>${a[2]?`<p class="av">${E(a[2])}</p>`:''}<div class="row">${k?`<a class="btn" href="#article-${c}-${T[k-1][0]}">Article ${n(T[k-1])}</a>`:''}${k<T.length-1?`<a class="btn" href="#article-${c}-${T[k+1][0]}">Article ${n(T[k+1])}</a>`:''}</div><p class="nt" style="margin-top:22px">${ver} <a href="#article-${c}">Voir le plan du texte</a></p></article>`;res.querySelector('.tx').innerHTML=paras(a[1]);const an=annoDe(c,a[0]);if(an)res.querySelector('.tx').insertAdjacentHTML('afterend','<h2 style="font-size:24px;margin:30px 0 14px">L\'article annoté</h2>'+annoH(an));return}
+const w=mots(q),l=w.length&&!/^\d/.test(q)?T.filter(a=>{const p=plat(a[3]+' '+a[1]);return w.every(z=>p.includes(z))}).sort((a,b)=>w.filter(z=>plat(b[3]).includes(z)).length-w.filter(z=>plat(a[3]).includes(z)).length):[];
+if(!q){let h=0;const pl=T.map((a,k)=>(a[4]||[]).map(z=>`<li class="n${z[0]}"><a href="#lire-${c}-${h++}"><span>${E(z[1])}</span><small>${a[0]==='texte'?'':'art. '+(a[0]==='1'?'1er':nomA(a[0]))}</small></a></li>`).join('')).join('');
+res.innerHTML=`<div style="margin-top:32px"><p>${E(tt.s?tt.s+'. ':'')}${T.length>1?T.length+' articles. ':''}${ver}</p><div class="tete">${T.length?`<a class="btn f" href="#lire-${c}-0">Lire depuis le début</a>`:''}${tt.p?`<a class="btn" href="${tt.p}" target="_blank" rel="noopener">Télécharger le PDF</a>`:''}</div>${pl?`<ul class="plan">${pl}</ul>`:''}</div>`;return}
+res.innerHTML=l.length?`<p class="nb">${l.length} article${l.length>1?'s':''} de ce texte${l.length>30?', les 30 premiers sont affichés':''}</p><ul class="tr0">${l.slice(0,30).map(a=>{const p=plat(a[1]),o=Math.max(0,p.indexOf(w[0])-70);return `<li><a href="#article-${c}-${a[0]}"><b>Article ${a[0]==='1'?'premier':a[0]}${a[3]?'. '+E(a[3]):''}</b><small>${o?'… ':''}${a[1].slice(o,o+210).replace(/[<>&]/g,'')}…</small></a></li>`}).join('')}</ul>`:`<p style="margin-top:24px">${/^\d/.test(q)?'Cet article ne figure pas dans cette édition. Il a pu être abrogé ou remplacé, par exemple par un Acte uniforme de l\'OHADA.':'Rien pour cette recherche dans ce texte.'} Essayez un autre mot, ou choisissez un autre code.</p>`}
+D.biblio.forEach(x=>x.l.forEach(z=>RS.push({ty:'Texte ou décision',t:z.t,h:'article-'+z.k,nv:'Bibliothèque',c:'',m:x.t,x:plat([z.c,z.t,z.d].join(' ')+' '+x.t+' texte loi code')})));const RS0=()=>RS.length=RSN;let RSN=0;
+let typ='';
+$('tyb').innerHTML='<button class="tout" data-y="" aria-pressed="true">Tout</button>'+Object.keys(TI).map(k=>`<button data-y="${k}" aria-pressed="false">${pas(TI[k])}${{'Fiche de cours':'Fiches','Cas pratique':'Cas pratiques','Carte mentale':'Cartes mentales','Méthode':'Méthodes','Texte ou décision':'Textes et décisions','Article':'Articles'}[k]||k}</button>`).join('');
+$('tyb').onclick=e=>{const b=e.target.closest('[data-y]');if(!b)return;typ=b.dataset.y;chercher()};
+const mots=v=>plat(v).split(/\s+/).map(z=>/^articles?$/.test(z)?'art':z).filter(z=>z.length>1&&!['la','le','les','de','du','des','un','une','et','en'].includes(z));
+D.arrets.forEach(a=>RS.push({ty:'Texte ou décision',t:a.t,h:'bibliotheque-jurisprudence',nv:'Bibliothèque',c:'',m:`Cour suprême, ${a.d}`,x:plat(Object.values(a).join(' '))}));D.expliques.forEach(z=>RS.push({ty:'Texte ou décision',t:z.r.replace(' (extrait)','')+', expliqué',h:`article-${z.c}-${z.n}`,nv:'Bibliothèque',c:'',m:'Les articles expliqués',x:plat(z.r+' explique '+z.x.flat().join(' ')+' '+z.t)}));RSN=RS.length;
+function chercher(){document.querySelectorAll('[data-y]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.y===typ));const w=mots($('q').value),n=$('fn').value;
+const l=RS.filter(r=>w.every(z=>r.x.includes(z))&&(!n||r.nv===n)&&(!typ||r.ty===typ));
+$('nb').textContent=l.length?`${l.length} ressource${l.length>1?'s':''}`:'Aucune ressource ne correspond. Essayez un mot plus court ou retirez un filtre.';
+const G={};l.forEach(r=>(G[r.nv==='Bibliothèque'?'Bibliothèque':r.nv==='Méthodologie'?'Méthodologie générale':r.m]??=[]).push(r));
+$('rs').innerHTML=Object.keys(G).map(g=>{const a=G[g].sort((p,q)=>w.length?w.filter(z=>plat(q.t).includes(z)).length-w.filter(z=>plat(p.t).includes(z)).length:0);return `<section class="gr ${a[0].c}"><h2>${g}<small>${/^Lic/.test(a[0].nv)?a[0].nv+', ':''}${a.length}</small></h2><ul class="rs">${a.map(r=>`<li><a href="#${r.h}">${pas(TI[r.ty])}<span><b>${E(r.t)}</b><small>${r.ty}${g==='Bibliothèque'?', '+r.m:''}</small></span>${r.nv==='Bibliothèque'?'':'<span class="pay g">Gratuit</span>'}</a></li>`).join('')}</ul></section>`}).join('')}
+['q','fn'].forEach(i=>$(i).addEventListener('input',chercher));
+$('fch').onsubmit=e=>{e.preventDefault();$('q').value=$('q0').value;$('fn').value='';typ='';location.hash='ressources'};
+
+function fiche(x,i){const ax=D.annote[m]?.[i+1],an=ax&&annoDe(...ax);if(!x.f)return `<div class="off"><span class="n">${i+1}</span>${x.t}<em>En préparation</em></div>`;const f=x.f;
+return `<details class="fiche" ${i?'':'open'}><summary><span class="n">${i+1}</span><span>${x.t}</span><span aria-hidden="true">+</span></summary><div class="in"><p class="idee">${f.idee}</p>${an?annoH(an):''}${f.compare?`<table><thead><tr>${f.compare[0].map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${f.compare.slice(1).map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>`:''}${f.blocs.map(b=>`<div><h3><mark>${b[0]}</mark></h3><ul>${b[1].map(l=>`<li>${l}</li>`).join('')}</ul></div>`).join('')}<p class="pg"><b>L'erreur à éviter</b>${f.piege}</p><p class="ref">Textes : ${f.refs}</p></div></details>`}
+
+let pqt='';const jeuF=()=>D[m].cartes.map((c,i)=>i).filter(i=>!pqt||(D[m].cartes[i][0]==='Article du COCC')===(pqt==='a'));
+function newFc(rev){const all=jeuF(),rg=i=>S.su[m+i]==null?0:S.su[m+i]===0?1:2;const l=rev?mix(all.filter(i=>S.su[m+i]===0)):mix(all).sort((a,b)=>rg(a)-rg(b));fc={l:(l.length?l:all).slice(0,15),i:0,b:false}}
+function drawFc(){const all=jeuF(),su=all.filter(i=>S.su[m+i]===1).length,re=all.filter(i=>S.su[m+i]===0).length,ch=`<div class="pcs" role="group" aria-label="Paquet">${[['','Tout'],['n','Notions'],['a','Articles du COCC']].map(z=>`<button data-pq="${z[0]}" aria-pressed="${pqt===z[0]}">${z[1]}</button>`).join('')}</div>`;
+if(fc.i>=fc.l.length){$('corps').innerHTML=`<div class="fc">${ch}<h2>Série terminée</h2><p style="margin:14px 0">${su} cartes sues sur ${all.length}, ${re} à revoir.</p><div class="row">${re?'<button class="btn f" data-a="rev">Reprendre les cartes à revoir</button>':''}<button class="btn ${re?'':'f'}" data-a="tout">Quinze autres cartes</button></div></div>`;return}
+const c=D[m].cartes[fc.l[fc.i]];
+$('corps').innerHTML=`<div class="fc">${ch}<div class="bar"><span>Carte ${fc.i+1} sur ${fc.l.length}</span>${re?`<button data-a="rev">À revoir (${re})</button>`:''}<button data-a="mix">Mélanger</button><span>${su} sues sur ${all.length}</span></div><button class="card ${fc.b?'b':''}" data-a="flip" id="fcard"><small>${c[0]}</small><span>${fc.b?c[2]:c[1]}</span><small>${fc.b?(c[3]||'Toucher pour revoir la question'):'Toucher pour voir la réponse'}</small></button><div class="row">${fc.b?'<button data-a="non">À revoir</button><button class="btn f" data-a="oui">Je savais</button>':`<button data-a="prev" ${fc.i?'':'disabled style="opacity:.4"'}>Précédente</button><button data-a="next">Passer</button>`}</div></div>`}
+
+const COU=['#2456e6','#d9048e','#00804a','#d14b00','#7b2ff2','#0a7690'];
+function fete(n){const b=document.createElement('div');b.className='cfb';b.innerHTML=Array.from({length:n},()=>`<i style="left:${Math.random()*100}%;background:${['#ffe600','#db1420','#2456e6','#00a35c','#d9048e','#ff8a00'][Math.random()*6|0]};--x:${(Math.random()*240-120)|0}px;--r:${(Math.random()*1400-700)|0}deg;animation-duration:${(1.8+Math.random()*2).toFixed(2)}s;animation-delay:${(Math.random()*.7).toFixed(2)}s"></i>`).join('');document.body.append(b);setTimeout(()=>b.remove(),4800)}
+/* Carte mentale : racine au centre, branches a droite et a gauche */
+let ferme=new Set(),cle='',vueC=null,finC=null;
+function carteM(R){if(cle!==R[0]){cle=R[0];ferme=new Set(['r',...R[1].flatMap((b,i)=>[''+i,...b[1].map((_,j)=>i+'.'+j)])]);vueC=null}
+$('corps').innerHTML=`<div class="cml"><div class="cm" id="cm"><div class="cmb"><button data-z="1.25" aria-label="Agrandir">+</button><button data-z=".8" aria-label="Réduire">−</button><button class="lg" data-z="d">Tout déplier</button><button class="lg" data-z="p">Plein écran</button></div><div class="toile" id="toile"></div></div></div><p class="cma">Touchez le titre du cours pour commencer, puis chaque bulle pour développer ou replier. Faites glisser la carte pour vous déplacer.</p>`;
+const cm=$('cm'),t=$('toile');
+const dessine=()=>{const H=[],nb=t=>t.replace(/art\. /g,'art.\u00a0'),nd=(cls,x,i)=>`<${cls!=='f'?'button':'div'} class="nd ${cls}${ferme.has(i)?' plie':''}" data-n="${i}" ${x.c?`data-c="${x.c}" aria-expanded="${!ferme.has(i)}"`:''} style="--t:${x.k||''}">${nb(x.t)}</${cls!=='f'?'button':'div'}>`;
+H.push(nd('n0',{t:R[0],c:R[1].length},'r'));const RR=ferme.has('r')?[]:R[1];RR.forEach((b,i)=>{const k=COU[i%6];H.push(nd('b1',{t:b[0],k,c:b[1].length},''+i));if(!ferme.has(''+i))b[1].forEach((s,j)=>{H.push(nd('b2',{t:s[0],k,c:s[1].length},i+'.'+j));if(!ferme.has(i+'.'+j))s[1].forEach((f,q)=>H.push(nd('f',{t:f,k},i+'.'+j+'.'+q)))})});
+t.innerHTML='<svg class="li" aria-hidden="true"></svg>'+H.join('');const el=i=>t.querySelector(`[data-n="${i}"]`),M=i=>{const e=el(i);return{e,w:e.offsetWidth,h:e.offsetHeight}};
+const N=RR.length,mi=Math.ceil(N/2),arb=RR.map((b,i)=>{const n=M(''+i);n.f=ferme.has(''+i)?[]:b[1].map((s,j)=>{const m=M(i+'.'+j);m.f=ferme.has(i+'.'+j)?[]:s[1].map((_,q)=>M(i+'.'+j+'.'+q));m.H=Math.max(m.h,m.f.reduce((a,z)=>a+z.h+7,-7));return m});n.H=Math.max(n.h,n.f.reduce((a,z)=>a+z.H+20,-20));n.k=COU[i%6];return n});
+const r0=M('r'),P=[];const li=(x1,y1,x2,y2,k,w)=>{const d=(x2-x1)*.5;P.push(`<path d="M${x1} ${y1}C${x1+d} ${y1} ${x2-d} ${y2} ${x2} ${y2}" style="--t:${k};stroke-width:${w}"/>`)};let ymin=-r0.h/2,ymax=r0.h/2,xm=r0.w/2;
+const pose=(n,x,y,s)=>{n.e.style.left=(s>0?x:x-n.w)+'px';n.e.style.top=(y-n.h/2)+'px';xm=Math.max(xm,Math.abs(x)+n.w)};
+[[arb.slice(0,mi),1],[arb.slice(mi),-1]].forEach(([l,s])=>{if(!l.length)return;let y=-l.reduce((a,z)=>a+z.H+46,-46)/2;const x1=r0.w/2+84,W1=Math.max(...l.map(z=>z.w)),x2=x1+W1+62,W2=Math.max(0,...l.flatMap(z=>z.f.map(q=>q.w))),x3=x2+W2+46;
+l.forEach(n=>{const c=y+n.H/2;ymin=Math.min(ymin,y);ymax=Math.max(ymax,y+n.H);pose(n,s*x1,c,s);li(s*(r0.w/2-14),0,s*x1,c,n.k,9);let yy=c-n.f.reduce((a,z)=>a+z.H+20,-20)/2;n.f.forEach(m=>{const cm=yy+m.H/2;pose(m,s*x2,cm,s);li(s*(x1+n.w-4),c,s*x2,cm,n.k,5);let y3=cm-m.f.reduce((a,z)=>a+z.h+7,-7)/2;m.f.forEach(f=>{pose(f,s*x3,y3+f.h/2,s);li(s*(x2+m.w-3),cm,s*x3,y3+f.h-1.5,n.k,2.6);y3+=f.h+7});yy+=m.H+20});y+=n.H+46})});
+r0.e.style.left=-r0.w/2+'px';r0.e.style.top=-r0.h/2+'px';t.querySelector('svg').innerHTML=P.join('');t.insertAdjacentHTML('beforeend',prof('clin'));const pf=t.querySelector('.prf');pf.style.left='-56px';pf.style.top=(-r0.h/2-112)+'px';
+return{x:xm,h0:Math.min(ymin,-r0.h/2-112),h1:ymax}};
+let B=dessine(),v=vueC;const app=()=>{t.style.transform=`translate(${v.x}px,${v.y}px) scale(${v.z})`;vueC=v},tout=d=>{if(d){t.style.transition='transform .35s';setTimeout(()=>t.style.transition='',380)}const w=cm.clientWidth,h=cm.clientHeight-70,z=Math.min((w-28)/(2*B.x),(h-16)/(B.h1-B.h0),1.15);v={z,x:w/2,y:z*(B.h1-B.h0)<h*.8?92-z*B.h0:70+h/2-z*(B.h0+B.h1)/2};app()},zoom=(k,cx,cy)=>{const z=Math.max(.2,Math.min(2.4,v.z*k)),q=z/v.z;v={z,x:cx-(cx-v.x)*q,y:cy-(cy-v.y)*q};app()};
+const lib=()=>{const x=cm.querySelector('[data-z=d]');if(x)x.textContent=ferme.size?'Tout déplier':'Tout replier'};
+const cadre=i=>{const L=[...t.querySelectorAll('.nd')].filter(n=>i==='r'?!n.classList.contains('f'):n.dataset.n===i||n.dataset.n.startsWith(i+'.')||n.dataset.n==='r'&&cm.clientWidth>=700);const X=L.map(n=>[n.offsetLeft,n.offsetTop,n.offsetLeft+n.offsetWidth,n.offsetTop+n.offsetHeight]),x0=Math.min(...X.map(q=>q[0])),y0=Math.min(...X.map(q=>q[1]))-(i==='r'?90:0),x1=Math.max(...X.map(q=>q[2])),y1=Math.max(...X.map(q=>q[3])),w=cm.clientWidth,h=cm.clientHeight-70,z=Math.max(.42,Math.min((w-28)/(x1-x0),(h-24)/(y1-y0),1.05));t.style.transition='transform .35s';v={z,x:w/2-z*(x0+x1)/2,y:70+h/2-z*(y0+y1)/2};app();setTimeout(()=>t.style.transition='',380)};
+if(v)app();else tout();lib();
+const PT=new Map();let bouge=0;cm.onpointerdown=e=>{if(e.target.closest('.cmb'))return;PT.set(e.pointerId,[e.clientX,e.clientY]);bouge=0};
+cm.onpointermove=e=>{const p=PT.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1],r=cm.getBoundingClientRect();if(PT.size===1){bouge+=Math.abs(dx)+Math.abs(dy);v={...v,x:v.x+dx,y:v.y+dy};if(bouge>6&&!cm.hasPointerCapture(e.pointerId))cm.setPointerCapture(e.pointerId);app()}else{const o=[...PT].find(q=>q[0]!==e.pointerId)[1],d0=Math.hypot(p[0]-o[0],p[1]-o[1]),d1=Math.hypot(e.clientX-o[0],e.clientY-o[1]);bouge=99;if(d0>0)zoom(d1/d0,(e.clientX+o[0])/2-r.left,(e.clientY+o[1])/2-r.top)}PT.set(e.pointerId,[e.clientX,e.clientY])};
+cm.onpointerup=cm.onpointercancel=e=>PT.delete(e.pointerId);
+cm.onwheel=e=>{if(!e.ctrlKey&&!cm.classList.contains('plein'))return;e.preventDefault();const r=cm.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0022),e.clientX-r.left,e.clientY-r.top)};
+cm.onclick=e=>{const z=e.target.closest('[data-z]');if(z){const k=z.dataset.z;if(k==='p'){const on=cm.classList.toggle('plein');z.textContent=on?'Fermer':'Plein écran';document.body.style.overflow=on?'hidden':'';tout()}else if(k==='d'){if(ferme.size)ferme.clear();else ferme=new Set(['r',...R[1].flatMap((b,i)=>[''+i,...b[1].map((_,j)=>i+'.'+j)])]);B=dessine();tout();lib()}else zoom(+k,cm.clientWidth/2,cm.clientHeight/2);return}
+const n=e.target.closest('button.nd');if(n&&bouge<=6&&!document.body.classList.contains('edite')){const i=n.dataset.n;ferme.has(i)?ferme.delete(i):ferme.add(i);B=dessine();const m=t.querySelector(`[data-n="${i}"]`);lib();if(cm.clientWidth>=700&&(cm.clientHeight-86)/(B.h1-B.h0)>.5)tout(1);else cadre(i);m.focus({preventScroll:true})}};
+finC?.();document.fonts?.ready.then(()=>{if(document.contains(cm)&&!bouge){B=dessine();if(cm.clientWidth>=700)tout()}});const re=()=>{if(document.contains(cm)&&cm.clientWidth)tout()};addEventListener('resize',re);const esc=e=>{if(e.key==='Escape'&&cm.classList.contains('plein'))cm.querySelector('[data-z=p]').click()};addEventListener('keydown',esc);finC=()=>{removeEventListener('resize',re);removeEventListener('keydown',esc);document.body.style.overflow=''}}
+const NV=[[1,'Les bases','Les définitions et les règles à connaître.'],[2,'Approfondir','Des situations courtes à résoudre.'],[3,'Aller plus loin','Des points précis, parfois absents des fiches.'],[4,'Texte en main','Reconnaître un article du COCC à sa lecture.'],[0,'Tout mélanger','Dix questions prises dans tous les niveaux.']];let nivQ=null;
+const banq=n=>D[m].quiz.filter(q=>!n||(q[3]||1)===n).map(q=>({q:q[0],r:q[1][0],o:q[1],e:q[2],n:q[3]||1})),su1=l=>l.filter(x=>S.q[clq(x)]===1).length;
+function newQz(){if(nivQ==null){qz=null;return}const rg=x=>S.q[clq(x)]==null?0:S.q[clq(x)]===0?1:2;const l=mix(banq(nivQ)).sort((a,b)=>rg(a)-rg(b)).slice(0,10);qz={l:mix(l).map(x=>({...x,o:mix(x.o)})),i:0,s:0,c:null,ko:[]}}
+function choixQz(){$('corps').innerHTML=`<div style="max-width:980px"><h2>Choisissez votre niveau</h2><p style="margin-top:8px">Chaque série compte dix questions. Celles que vous n'avez jamais vues passent d'abord, puis celles que vous avez manquées.</p><div class="nvx">${NV.map(v=>{const l=banq(v[0]),k=su1(l);return l.length?`<button data-niv="${v[0]}" class="${v[0]?'':'ms'}"><b>${v[1]}</b>${v[2]}<div class="pr"><i style="width:${k/l.length*100}%"></i></div><small>${k} réussie${k>1?'s':''} sur ${l.length}</small></button>`:''}).join('')}</div></div>`}
+function drawQz(){if(!qz){choixQz();return}const T=qz.l.length;
+if(qz.i>=T){save();
+const p=qz.s/T,F=p===1?['bravo','Sans faute !',"Félicitations, vous maîtrisez cette série. Le cas pratique vous attend."]:p>=.8?['bravo','Félicitations !',"Très beau score. Vous pouvez passer au cas pratique."]:p>=.5?['clin','Bien joué !',"La moyenne est là. Reprenez les questions ci-dessous et vous passerez la barre des 80 %."]:['ok','Courage !',"Le verdict n'est pas définitif : relisez les fiches, puis faites appel. Chaque essai compte."];if(p>=.8&&!qz.f){qz.f=1;fete(150)}
+$('corps').innerHTML=`<div class="fc"><div class="fini">${prof(F[0])}<div><div class="sc">${qz.s}/${T}</div><h2>${F[1]}</h2><p>${F[2]}</p></div></div><h2 style="margin:12px 0 18px">${qz.ko.length?'À reprendre avant le prochain essai':'Aucune erreur sur cette série'}</h2>${qz.ko.map(x=>`<div class="st"><h3>${x.q}</h3><p><mark>${x.r}</mark></p><p style="margin-top:6px">${x.e}</p></div>`).join('')}<div class="row"><button class="btn f" data-a="again">Dix autres questions</button><button data-a="niv">Changer de niveau</button><a class="btn" href="#${m}-fiches">Revoir les fiches</a></div></div>`;return}
+const x=qz.l[qz.i],d=qz.c!=null;
+$('corps').innerHTML=`<div class="fc q"><div class="bar"><span>Question ${qz.i+1} sur ${T}</span><span>${qz.s} bonne${qz.s>1?'s':''} réponse${qz.s>1?'s':''}</span></div><div class="pr"><i style="width:${(qz.i+(d?1:0))/T*100}%"></i></div>${x.n===4?'<p class="cs">De quoi parle cet article du COCC ?</p>':''}<h2 class="${x.q.length>150?'lg':''}">${x.q}</h2>${x.o.map((o,i)=>`<button class="o ${d&&o===x.r?'ok':d&&i===qz.c?'ko':''}" data-o="${i}" ${d?'disabled':''}>${o}</button>`).join('')}<div aria-live="polite">${d?`<div class="dit ${x.o[qz.c]===x.r?'gagne':''}">${prof(x.o[qz.c]===x.r?'bravo':'hmm')}<p><b>${x.o[qz.c]===x.r?['Exact.','Bien vu.','Objection rejetée, c\'est juste.'][qz.i%3]:'Pas cette fois.'}</b> ${x.e}</p></div>`:''}</div>${d?`<div class="row"><button class="btn f" data-a="qn" id="qn">${qz.i+1<T?'Question suivante':'Voir le résultat'}</button></div>`:''}</div>`}
+
+function drawCas(){const c=D[m].cas;$('corps').innerHTML=`<div style="max-width:820px"><h2 style="margin-bottom:18px">${c.titre}</h2><div class="en"><p>${c.enonce}</p><p><b>${c.question}</b></p></div><p style="margin:18px 0">Rédigez d'abord votre réponse sur une feuille, puis découvrez le corrigé étape par étape.</p>${c.etapes.slice(0,vus-1).map(e=>`<div class="st"><h3>${e[0]}</h3><p>${e[1]}</p></div>`).join('')}<div class="row">${vus<=c.etapes.length?`<button class="btn f" data-a="etape">${vus===1?'Voir la première étape':'Étape suivante : '+c.etapes[vus-1][0].toLowerCase()}</button><button data-a="toutes">Tout afficher</button>`:'<button data-a="cacher">Masquer le corrigé</button>'}</div></div>`}
+
+function draw(){const d=D[m];$('mt').textContent=d.titre;$('mc').textContent=d.chapeau;const lv=m==='intro'?'l1':'l2';$('mfil').innerHTML=`<a href="#cours">Cours</a><span><a href="#${lv}">${LV[lv][0]}</a></span>`;
+$('tabs').innerHTML=TABS.map(t=>`<button role="tab" aria-selected="${t[0]===tab}" data-t="${t[0]}">${ic(TB[t[0]])}<span>${t[1]}</span></button>`).join('');
+if(tab==='fiches'){$('corps').innerHTML=d.fiches.map(fiche).join('');if(m==='contrats')lier($('corps'))}
+if(tab==='cartes'){newFc();drawFc()}if(tab==='quiz'){nivQ=null;newQz();drawQz()}if(tab==='cas'){vus=1;drawCas()}
+if(tab==='carte'){$('corps').innerHTML='';requestAnimationFrame(()=>{if(tab==='carte'&&!$('matiere').hidden)carteM(d.carte)})}}
+$('tabs').onclick=e=>{const t=e.target.closest('[data-t]')?.dataset.t;if(t)location.hash=m+'-'+t};
+$('corps').onclick=e=>{const o=e.target.closest('[data-o]'),b=e.target.closest('[data-a]'),nq=e.target.closest('[data-niv]'),pq=e.target.closest('[data-pq]');if(nq){nivQ=+nq.dataset.niv;newQz();drawQz();return}if(pq){pqt=pq.dataset.pq;newFc();drawFc();return}
+if(o&&qz.c==null){qz.c=+o.dataset.o;const x=qz.l[qz.i];if(x.o[qz.c]===x.r){qz.s++;S.q[clq(x)]=1}else S.q[clq(x)]=0, qz.ko.push(x);drawQz();$('qn').focus({preventScroll:true});$('qn').scrollIntoView({block:'nearest',behavior:'smooth'});return}
+if(!b)return;const a=b.dataset.a,set=v=>{S.su[m+fc.l[fc.i]]=v;save();fc.i++;fc.b=false};
+({flip(){fc.b=!fc.b;drawFc();$('fcard').focus({preventScroll:true})},oui(){set(1);drawFc()},non(){set(0);drawFc()},next(){fc.i++;fc.b=false;drawFc()},prev(){if(fc.i){fc.i--;fc.b=false;drawFc()}},mix(){fc={l:mix(fc.l),i:0,b:false};drawFc()},rev(){newFc(true);drawFc()},tout(){newFc();drawFc()},qn(){qz.i++;qz.c=null;drawQz();const h=$('corps').getBoundingClientRect().top-130;if(h<0||qz.i>=qz.l.length)scrollTo({top:scrollY+h})},again(){document.querySelector('.cfb')?.remove();newQz();drawQz()},niv(){nivQ=null;newQz();drawQz()},etape(){vus++;drawCas()},toutes(){vus=D[m].cas.etapes.length+1;drawCas()},cacher(){vus=1;drawCas()}})[a]()};
+
+$('meth').innerHTML=D.methode.map((x,i)=>`<details class="fiche" id="mm${i+1}" ${i?'':'open'}><summary><span class="n">${i+1}</span><span>${x.t}</span><span aria-hidden="true">+</span></summary><div class="in"><p class="idee">${x.but}</p><div>${x.pas.map(p=>`<div class="st"><h3><mark>${p[0]}</mark></h3><p>${p[1]}</p></div>`).join('')}</div>${x.erreur?`<p class="pg"><b>L'erreur à éviter</b>${x.erreur}</p>`:''}</div></details>`).join('');
+
+function route(first){const [a,b,c]=(location.hash.slice(1)||'accueil').split('-');let v=a;
+if(a==='intro'||a==='contrats'){v='matiere';m=a;tab=TABS.some(t=>t[0]===b)?b:'fiches';draw();if(tab==='fiches'&&c)document.querySelectorAll('#corps>*').forEach((x,i)=>{if(x.open!=null)x.open=i===c-1})}
+else if(LV[a]){v='niveau';niveau(a)}
+else if(!['accueil','cours','ressources','bibliotheque','article','lire','doc','gestion','methode','apropos'].includes(a))v='accueil';
+if(v==='accueil'){pans('pans1');accueil()}if(v==='cours')pans('pans2');if(v==='ressources')chercher();if(v==='bibliotheque')rayons(b);if(v==='article')article(b,location.hash.slice(1).split('-').slice(2).join('-'));if(v==='lire'){v='article';$('btx').textContent=CT[b]?.t||'';lire(b,c)}if(v==='doc')docu(b);if(v==='gestion')gestion();if(v!=='matiere')finC?.();
+document.body.dataset.m=v==='matiere'||v==='niveau'?a:v;
+document.querySelectorAll('.v').forEach(x=>x.hidden=x.id!==v);
+const g=['matiere','niveau','methode'].includes(v)?'cours':v==='article'||v==='doc'?'bibliotheque':v;
+document.querySelectorAll('header nav a').forEach(x=>x.getAttribute('href')==='#'+g?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
+const cible=v==='methode'&&b?$('mm'+b):v==='matiere'&&c?document.querySelectorAll('#corps>*')[c-1]:null;
+if(cible){if(cible.open!=null)cible.open=true;cible.scrollIntoView()}else if(first!==true)scrollTo(0,0)}
+/* ---------- contenus ajoutes et textes modifies par le proprietaire ---------- */
+const CL='adel-site';let db=null,MO={},proprio=false,etat='Connexion…';
+const corpsAj=async id=>{if(frais[id])return frais[id];const a=AJ.find(z=>z.id===id);if(!a)throw 0;if(proprio)return frais[id]=await(await gh(`/contents/ajouts/${id}.txt`,{brut:1})).text();const x=await fetch(`ajouts/${id}.txt?v=${a.maj||0}`);if(!x.ok)throw 0;return frais[id]=await x.text()};
+const lisQ=t=>{const L=[];let c=null;for(let l of t.split('\n')){l=l.trim();const m=l.match(/^(Q|R|N)\s*:\s*(.+)$/i);if(m&&/q/i.test(m[1])){c={q:m[2],b:'',f:[],e:'',r:'',n:1};L.push(c)}else if(!c||!l)continue;else if(m&&/n/i.test(m[1]))c.n=Math.min(3,Math.max(1,parseInt(m[2])||1));else if(m)c.r=m[2];else if(/^\+/.test(l))c.b=l.slice(1).trim();else if(/^[-–]/.test(l))c.f.push(l.slice(1).trim());else if(/^=/.test(l))c.e=l.slice(1).trim();else if(c.r)c.r+=' '+l}return L};
+const NQ={},charge=()=>{for(const k of['intro','contrats']){NQ[k]??=[D[k].quiz.length,D[k].cartes.length];D[k].quiz.length=NQ[k][0];D[k].cartes.length=NQ[k][1]}const an=AJ.filter(a=>a.type==='annot').sort((a,b)=>a.maj-b.maj);if(!an.length)TA=D.expliques;else Promise.all(an.map(a=>corpsAj(a.id).catch(()=>''))).then(l=>{if(AJ.filter(a=>a.type==='annot').length!==an.length)return;const M=new Map(D.expliques.map(z=>[z.c+' '+z.n,z]));l.flatMap(lisA).filter(z=>!z.err).forEach(z=>M.set(z.c+' '+z.n,z));TA=[...M.values()];if(!location.hash.startsWith('#gestion'))rafr()});AJ.filter(a=>a.type==='quiz'||a.type==='cartes').forEach(async a=>{const k=a.niveau==='Licence 2'?'contrats':'intro',maj=a.maj;try{const L=lisQ(await corpsAj(a.id));if(!AJ.some(z=>z.id===a.id&&z.maj===maj)||D[k].quiz._v===a.id+maj)return;L.forEach(x=>{if(a.type==='quiz'){if(x.b&&x.f.length&&!D[k].quiz.some(z=>z[0]===E(x.q)))D[k].quiz.push([E(x.q),[x.b,...x.f].map(E),E(x.e),x.n])}else if(x.r&&!D[k].cartes.some(z=>z[1]===E(x.q)))D[k].cartes.push([E(a.titre),E(x.q),E(x.r),''])})}catch(e){}})};
+const riche=t=>{const o=[];let u=0;for(const l of t.split('\n')){const x=E(l.trim()).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');const li=/^[-•] /.test(l.trim());if(u&&!li){o.push('</ul>');u=0}if(!x)continue;if(li){if(!u){o.push('<ul>');u=1}o.push('<li>'+x.replace(/^[-•] /,'')+'</li>')}else if(/^## /.test(x))o.push('<h3>'+x.slice(3)+'</h3>');else if(/^# /.test(x))o.push('<h2>'+x.slice(2)+'</h2>');else o.push('<p>'+x+'</p>')}if(u)o.push('</ul>');return o.join('')};
+function docu(id){const a=AJ.find(z=>z.id===id);$('dt').textContent=a?a.titre:'Document introuvable';$('dd').textContent=a?[a.source,a.date,a.desc].filter(Boolean).join('. '):"Il a peut-être été retiré, ou la page finit de se charger.";$('dfil').innerHTML=a?.type==='decision'?'<a href="#bibliotheque-jurisprudence">La jurisprudence</a>':'<a href="#ressources">Ressources</a>';$('dcorps').innerHTML='';if(a)corpsAj(id).then(t=>$('dcorps').innerHTML=riche(t)).catch(()=>$('dcorps').textContent="Le document ne s'est pas chargé.")}
+/* remplacements de textes */
+const HORS='.ruban,script,style,textarea,input,select,svg,.tx,.edi,.outil,#gestion,#dcorps',norm=x=>x.replace(/\s+/g,' ').trim();
+const appl=r=>{if(!r||r.nodeType===1&&r.closest?.(HORS))return;const w=document.createTreeWalker(r.nodeType===3?r.parentNode||r:r,4);const L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(n=>{if(n.parentElement?.closest(HORS))return;const o=n._o??norm(n.data);if(!o)return;const g=MO[o],av=n._a??n.data.match(/^\s*/)[0],ap=n._p??n.data.match(/\s*$/)[0];if(g!=null&&norm(n.data)!==norm(g)&&(n._o||norm(n.data)===o)){n._o=o;n._a=av;n._p=ap;n.data=av+g+ap}else if(g==null&&n._o){n.data=av+n._o+ap;delete n._o}})};
+new MutationObserver(l=>{if(Object.keys(MO).length)l.forEach(m=>m.addedNodes.forEach(appl))}).observe(document.body,{childList:true,subtree:true});
+const recoit=(aj,mo)=>{if(aj){const v={};AJ.forEach(a=>v[a.id]=a);AJ=aj.filter(a=>a&&a.id&&a.titre).map(a=>v[a.id]?.maj===a.maj?v[a.id]:a).sort((a,b)=>(b.maj||0)-(a.maj||0));majCT();charge();for(const k in TX)if(k.startsWith('aj'))delete TX[k];RS0();AJ.filter(a=>!['quiz','cartes','annot'].includes(a.type)).forEach(a=>RS.push({ty:TYA[a.type]?.[0]||'Fiche de cours',t:a.titre,h:a.type==='code'?'article-aj'+a.id:'doc-'+a.id,nv:a.type==='code'||a.type==='decision'?'Bibliothèque':a.niveau||'Méthodologie',c:a.niveau==='Licence 1'?'n1':a.niveau==='Licence 2'?'n2':a.type==='methode'?'n3':'',m:a.matiere||(a.type==='code'?rayon(a.rayon||'textes')?.t:a.type==='decision'?'La jurisprudence':'Autres ressources')||'',x:plat([a.titre,a.desc,a.matiere,a.niveau,a.source,(a.texte||'').slice(0,20000)].join(' '))}))}
+if(mo)MO=mo;appl(document.body);try{localStorage.setItem(CL,JSON.stringify({m:MO}))}catch(e){}};
+const rafr=()=>{const v=(location.hash.slice(1)||'accueil').split('-')[0];if(['niveau','l1','l2','ressources','bibliotheque','doc','gestion'].includes(v)&&!(v==='gestion'&&$('gt')?.value)||/^#(article|lire)-aj/.test(location.hash))route(true)};
+try{MO=JSON.parse(localStorage.getItem(CL)||'{}').m||{}}catch(e){}
+fetch('ajouts.json?v='+Date.now()).then(x=>x.ok?x.json():null).then(j=>{if(j&&!db){recoit(j.ajouts||[],j.textes||{});rafr()}}).catch(()=>{});
+/* ---------- acces de gestion : le site est range sur GitHub, on y enregistre avec une cle personnelle ---------- */
+const AC='adel-acces';let acces=null;try{acces=JSON.parse(localStorage.getItem(AC)||'null')}catch(e){}
+const b64=t=>{const u=new TextEncoder().encode(t);let z='';for(let i=0;i<u.length;i+=30000)z+=String.fromCharCode(...u.subarray(i,i+30000));return btoa(z)};
+const gh=async(ch,o={})=>{const x=await fetch(`https://api.github.com/repos/${acces.d}${ch}`,{cache:'no-store',...o,headers:{Authorization:'Bearer '+acces.k,Accept:o.brut?'application/vnd.github.raw+json':'application/vnd.github+json'}});if(!x.ok){const e=new Error('GitHub '+x.status);e.s=x.status;throw e}return x};
+const shaDe=async p=>{const i=p.lastIndexOf('/');const l=await(await gh('/contents/'+(i<0?'':p.slice(0,i)))).json();return l.find(z=>z.path===p)?.sha};
+const ecrit=async(p,t,msg)=>{for(let n=0;;n++){try{await gh('/contents/'+p,{method:'PUT',body:JSON.stringify({message:msg,content:b64(t),sha:await shaDe(p)})});return}catch(e){if(n<2&&(e.s===409||e.s===422)){await new Promise(k=>setTimeout(k,900));continue}throw e}}};
+const lit=async()=>{try{return JSON.parse(await(await gh('/contents/ajouts.json',{brut:1})).text())}catch(e){if(e.s===404)return{textes:{},ajouts:[]};throw e}};
+const enreg=async(f,msg)=>{const j=await lit();j.ajouts||=[];j.textes||={};f(j);await ecrit('ajouts.json',JSON.stringify(j,null,1),msg);recoit(j.ajouts.map(a=>({...a,texte:frais[a.id]||''})),j.textes)};
+const frais={};
+const outils=()=>{if(!$('out'))document.body.insertAdjacentHTML('beforeend','<div class="outil" id="out"><a href="#gestion">Gérer le site</a><button id="bed">Modifier les textes</button></div>');$('bed').onclick=()=>{const on=document.body.classList.toggle('edite');$('bed').textContent=on?'Terminer':'Modifier les textes';$('out').firstChild.textContent=on?'Touchez un texte pour le changer':'Gérer le site'}};
+const entre=async()=>{const p=await(await gh('')).json();if(!p.permissions?.push){const e=new Error('droits');e.s=403;throw e}const j=await lit();db=1;proprio=true;etat='ok';recoit(j.ajouts||[],j.textes||{});outils();rafr()};
+if(acces)entre().catch(e=>{etat=e.s===401?'cle':'erreur';rafr()});else etat='absent';
+/* mode modification */
+const ouvreE=n=>{const o=n._o??norm(n.data),el=document.createElement('div');el.className='edi';el.innerHTML='<div role="dialog" aria-modal="true" aria-label="Modifier ce texte"><h2 style="font-size:24px">Modifier ce texte</h2><textarea id="edt"></textarea><p class="aide" id="edm" aria-live="polite">Le même texte sera changé partout où il apparaît sur le site.</p><div class="row"><button class="btn f" id="edo">Enregistrer</button>'+(n._o?'<button id="edr">Remettre le texte d\'origine</button>':'')+'<button id="eda">Annuler</button></div></div>';document.body.append(el);const t=$('edt');t.value=norm(n.data);t.focus();
+const fin=async g=>{const m={...MO};if(g==null||norm(g)===o)delete m[o];else m[o]=norm(g);$('edm').textContent='Enregistrement…';try{await enreg(j=>{if(m[o]==null)delete j.textes[o];else j.textes[o]=m[o]},'Texte du site modifié');el.remove()}catch(e){$('edm').textContent="L'enregistrement n'a pas fonctionné. Vérifiez votre connexion, puis réessayez."}};
+$('edo').onclick=()=>{if(norm(t.value))fin(t.value)};$('eda').onclick=()=>el.remove();if($('edr'))$('edr').onclick=()=>fin(null);el.onkeydown=e=>{if(e.key==='Escape')el.remove()}};
+document.addEventListener('click',e=>{if(!document.body.classList.contains('edite')||e.target.closest('.outil,.edi,header'))return;e.preventDefault();e.stopPropagation();if(e.target.closest(HORS))return;let n=null;const p=document.caretPositionFromPoint?.(e.clientX,e.clientY),q=p?p.offsetNode:document.caretRangeFromPoint?.(e.clientX,e.clientY)?.startContainer;if(q?.nodeType===3&&norm(q.data)&&e.target.contains(q))n=q;else{const w=document.createTreeWalker(e.target,4);while(w.nextNode())if(norm(w.currentNode.data)){n=w.currentNode;break}}if(n&&!n.parentElement.closest(HORS))ouvreE(n)},true);
+/* page de gestion */
+const lib=u=>new Promise((ok,ko)=>{const x=document.createElement('script');x.src=u;x.onload=ok;x.onerror=ko;document.head.append(x)}),CDN='https://cdnjs.cloudflare.com/ajax/libs/';
+async function lisF(f,dit){if(/\.docx$/i.test(f.name)){if(!window.mammoth)await lib(CDN+'mammoth/1.8.0/mammoth.browser.min.js');return(await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value}
+if(/\.pdf$/i.test(f.name)){if(!window.pdfjsLib){await lib(CDN+'pdf.js/3.11.174/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc=CDN+'pdf.js/3.11.174/pdf.worker.min.js'}const d=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,P=[];for(let i=1;i<=d.numPages;i++){if(i%5===1)dit(`Lecture de la page ${i} sur ${d.numPages}…`);const it=(await(await d.getPage(i)).getTextContent()).items;let y=null,l='';for(const z of it){const yy=z.transform[5];if(y!==null&&Math.abs(yy-y)>3){P.push(l);if(Math.abs(yy-y)>19)P.push('');l=''}l+=z.str;y=yy}P.push(l,'')}return P.join('\n').replace(/\n{3,}/g,'\n\n')}
+return await f.text()}
+const bilA=t=>{const l=lisA(t),f=l.filter(z=>z.err);return t.trim()?`${l.length} article${l.length>1?'s':''} reconnu${l.length>1?'s':''}. `+(f.length?'À corriger : '+f.slice(0,6).map(z=>z.r+' ('+z.err+')').join(' ; ')+(f.length>6?' ; et '+(f.length-6)+' autres':'')+'.':'Tout est en ordre.'):'Choisissez le document de relecture corrigé, ou prenez un article ci-dessous. Les passages surlignés sont entre crochets, et chaque passage a son explication, dans le même ordre.'};
+let enC=null;
+function gestion(){const el=$('gcorps');if(!proprio){const h=location.hostname.match(/^(.+)\.github\.io$/),pre=acces?.d||(h?h[1]+'/'+(location.pathname.split('/')[1]||h[1]+'.github.io'):'');
+if(acces&&etat==='Connexion…'){el.innerHTML='<p>Vérification de votre accès…</p>';return}
+el.innerHTML=`<h2>Se connecter</h2><p style="margin-top:8px">Entrez votre clé d'accès GitHub. Elle reste dans ce navigateur, sur cet appareil, et vous n'aurez plus à la redonner.</p><form id="gc"><label for="gcd">Dossier du site sur GitHub</label><input type="text" id="gcd" value="${E(pre)}" placeholder="votre-compte/adel" autocomplete="off" spellcheck="false"><label for="gck">Clé d'accès</label><input type="password" id="gck" autocomplete="off"><div class="row"><button class="btn f">Entrer</button></div></form><p class="nb" id="gcm" aria-live="polite">${etat==='cle'?'Votre clé a expiré. Créez-en une nouvelle sur GitHub.':etat==='erreur'?"La connexion n'a pas fonctionné. Réessayez.":''}</p>`;
+$('gc').onsubmit=async e=>{e.preventDefault();const d=$('gcd').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,''),k=$('gck').value.trim();if(!/^[\w.-]+\/[\w.-]+$/.test(d)||!k){$('gcm').textContent='Il faut le dossier (votre-compte/adel) et la clé.';return}acces={d,k};$('gcm').textContent='Connexion…';try{await entre();try{localStorage.setItem(AC,JSON.stringify(acces))}catch(x){}gestion()}catch(x){acces=null;$('gcm').textContent=x.s===401?"GitHub ne reconnaît pas cette clé.":x.s===404?"Ce dossier est introuvable avec cette clé. Vérifiez son nom.":x.s===403?"Cette clé ne permet pas de modifier le site. Il lui faut le droit « Contents : Read and write ».":"La connexion n'a pas fonctionné. Vérifiez votre connexion internet."}};return}
+const a=enC||{type:'code',rayon:'textes',niveau:'Licence 1'};const op=(l,v)=>l.map(z=>`<option value="${z[0]}" ${z[0]===v?'selected':''}>${z[1]}</option>`).join('');
+el.innerHTML=`<h2>${enC?'Modifier : '+E(a.titre):'Ajouter une ressource'}</h2><div class="deux"><div><label for="gk">C'est quoi ?</label><select id="gk">${op([['code','Un code, une loi ou un décret'],['decision','Une décision de justice'],['cours','Un cours'],['fiche','Une fiche'],['methode','Une fiche de méthode'],['article','Un article'],['quiz','Des questions de quiz'],['cartes','Des flashcards'],['annot','Des articles expliqués']],a.type)}</select></div><div id="gl1"><label for="gr">Où le ranger ?</label><select id="gr">${op([['textes','Les textes sénégalais'],['communautaire',"Les textes de l'OHADA"]],a.rayon)}</select></div><div id="gl2"><label for="gn">Pour qui ?</label><select id="gn">${op([['Licence 1','Licence 1'],['Licence 2','Licence 2'],['Méthodologie','Tout le monde']],a.niveau)}</select></div></div>
+<label for="gi">Titre</label><input type="text" id="gi" value="${E(a.titre)}" placeholder="Exemple : Code du travail"><label for="gd">Une phrase de présentation</label><input type="text" id="gd" value="${E(a.desc)}"><div class="deux"><div><label for="gs">Matière ou juridiction (facultatif)</label><input type="text" id="gs" value="${E(a.matiere||a.source)}"></div><div><label for="gv">Date (facultatif)</label><input type="text" id="gv" value="${E(a.date)}"></div></div>
+<label for="gf">Le contenu</label><div class="dep" id="gz"><input type="file" id="gf" accept=".pdf,.docx,.txt,.md"><p class="aide">Choisissez un fichier PDF, Word ou texte, ou collez le texte ci-dessous. Un PDF scanné (une photo de page) ne peut pas être lu ici.</p></div><div id="ge" hidden><div class="deux"><div><label for="gec">Prendre un article dans</label><select id="gec">${op(Object.entries(D.noms).filter(z=>CT[z[0]]),"cocc")}</select></div><div><label for="gen">Numéro</label><input type="text" id="gen" placeholder="Exemple : 96"></div></div><div class="row"><button type="button" class="btn" id="gep">Mettre cet article dans le cadre</button><button type="button" class="btn" id="ges">Surligner les mots sélectionnés</button></div></div><textarea id="gt" aria-label="Contenu" style="margin-top:14px"></textarea><p class="aide" id="ga"></p><div class="row"><button class="btn f" id="go">${enC?'Enregistrer les changements':'Ajouter au site'}</button>${enC?'<button id="gx">Annuler</button>':''}</div><p class="nb" id="gm" aria-live="polite"></p>
+<h2 style="margin-top:52px">Vos ajouts</h2>${AJ.length?`<ul class="liste">${AJ.map(z=>`<li><span><b>${E(z.titre)}</b><br><small>${TYA[z.type]?.[0]||''}</small></span><a href="#${z.type==='code'?'article-aj'+z.id:z.type==='annot'?'bibliotheque-expliques':z.type==='quiz'||z.type==='cartes'?(z.niveau==='Licence 2'?'contrats-':'intro-')+z.type:'doc-'+z.id}">Voir</a><button data-mo="${z.id}">Modifier</button><button data-s="${z.id}">Retirer</button></li>`).join('')}</ul>`:'<p>Rien pour le moment. Vos ajouts apparaîtront ici.</p>'}
+<h2 style="margin-top:52px">Changer les textes du site</h2><p style="margin-top:10px">Touchez le bouton « Modifier les textes » en bas de l'écran, puis le texte à changer, sur n'importe quelle page. ${Object.keys(MO).length?Object.keys(MO).length+' texte(s) modifié(s) pour le moment.':''}</p><p style="margin-top:40px"><button id="gdx">Me déconnecter de cet appareil</button></p>`;$('gdx').onclick=()=>{try{localStorage.removeItem(AC)}catch(e){}location.reload()};
+const T=$('gt'),dit=x=>$('gm').textContent=x,aide=()=>{const k=$('gk').value;$('gl1').hidden=k!=='code';$('gl2').hidden=k==='code'||k==='decision'||k==='annot';$('ge').hidden=k!=='annot';if(k==='annot'&&!$('gi').value)$('gi').value='Articles expliqués';let h=k==='annot'?bilA(T.value):k==='quiz'?'Pour chaque question : une ligne « Q: » pour la question, « + » pour la bonne réponse, « - » pour chaque mauvaise, « = » pour l\'explication, et « N: 2 » pour le niveau (1 à 3).':k==='cartes'?'Pour chaque carte : une ligne « Q: » pour la question, une ligne « R: » pour la réponse.':k==='code'?'Écrivez chaque article sous la forme « Article 12 » sur sa propre ligne.':'Mise en forme : « # » devant un grand titre, « ## » devant un petit titre, « - » devant une puce, **deux étoiles** autour des mots en gras.';if(k==='code'&&T.value){const n=decoupe(T.value).filter(z=>z[0]!=='texte').length;h+=` ${n} article${n>1?'s':''} reconnu${n>1?'s':''}.`}$('ga').textContent=h};
+$('gep').onclick=async()=>{const c=$('gec').value,n=$('gen').value.trim();if(!n){dit('Indiquez le numéro de l\'article.');return}const deja=lisA(T.value).some(z=>z.c===c&&z.n===n);if(deja){dit('Cet article est déjà dans le cadre.');return}let z=annoDe(c,n);if(!z){try{const l=await textes(c),a=l.find(y=>y[0]===n);if(!a)throw 0;z={c,n,t:a[1].replace(/[\[\]]/g,''),x:[]}}catch(e){dit('Je ne trouve pas cet article.');return}}T.value=(T.value.trim()?T.value.trim()+'\n\n':'')+ecA([z]);T.scrollTop=1e7;dit(z.x.length?'Article ajouté avec ses explications actuelles.':'Article ajouté. Sélectionnez des mots, puis cliquez sur « Surligner ».');aide()};$('ges').onclick=()=>{const v=T.value,a=T.selectionStart,b=T.selectionEnd,mot=v.slice(a,b).trim();const d=v.slice(0,a).toLowerCase().lastIndexOf('article :');if(!mot||/[\[\]\n]/.test(mot)||d<0){dit('Sélectionnez d\'abord quelques mots dans le texte de l\'article.');return}const da=a+v.slice(a,b).indexOf(mot);let f=v.slice(b).search(/\narticle\s*:/i);f=f<0?v.length:b+f;const ex=v.slice(d,f).search(/\nexplications/i);if(ex<0||d+ex<b){dit('Les mots doivent être pris dans le texte de l\'article, au-dessus de « Explications ».');return}const k=(v.slice(d,da).match(/\[/g)||[]).length,haut=v.slice(0,da)+'['+mot+']'+v.slice(da+mot.length,d+ex),L=v.slice(d+ex+1,f).trimEnd().split('\n'),li=mot[0].toUpperCase()+mot.slice(1)+' : ';L.splice(1+k,0,li);const p=haut.length+1+L.slice(0,2+k).join('\n').length;T.value=haut+'\n'+L.join('\n')+(f<v.length?'\n':'')+v.slice(f);T.focus();T.setSelectionRange(p,p);dit('Écrivez l\'explication après les deux points.');aide()};$('gk').onchange=aide;T.onchange=T.onpaste=()=>setTimeout(aide,50);aide();if(enC){T.placeholder='Chargement…';corpsAj(enC.id).then(t=>{T.value=t;aide()})}
+const pr=async f=>{if(!f)return;dit('Lecture du fichier…');try{const t=await lisF(f,dit);T.value=t.trim();if(!$('gi').value)$('gi').value=f.name.replace(/\.\w+$/,'').replace(/_/g,' ');dit(T.value.length<200?"Je n'ai presque rien trouvé dans ce fichier. C'est sans doute un PDF scanné : convertissez-le en Word dans Google Drive, puis réessayez.":'Fichier lu. Relisez le texte avant de l\'ajouter.');aide()}catch(e){dit("Ce fichier n'a pas pu être lu. Essayez de copier le texte et de le coller ici.")}};
+$('gf').onchange=e=>pr(e.target.files[0]);$('gz').ondragover=e=>e.preventDefault();$('gz').ondrop=e=>{e.preventDefault();pr(e.dataTransfer.files[0])};
+if($('gx'))$('gx').onclick=()=>{enC=null;gestion()};
+$('go').onclick=async()=>{const t=T.value.trim(),ti=$('gi').value.trim();if(!ti||!t){dit(!ti?'Donnez un titre.':'Ajoutez le contenu : un fichier ou un texte collé.');return}const k=$('gk').value;if(k==='annot'){const l=lisA(t);if(!l.length||l.some(z=>z.err)){dit(l.length?'Corrigez d\'abord les articles signalés sous le cadre.':'Aucun article reconnu. Chaque article commence par une ligne comme « Article : COCC 96 ».');aide();return}}const id=enC?.id||'r'+Date.now().toString(36),o={id,type:k,rayon:$('gr').value,niveau:k==='code'||k==='decision'?'':$('gn').value,titre:ti,desc:$('gd').value.trim(),matiere:k==='decision'?'':$('gs').value.trim(),source:k==='decision'?$('gs').value.trim():'',date:$('gv').value.trim(),maj:Date.now()};
+$('go').disabled=true;dit('Enregistrement…');try{await ecrit(`ajouts/${id}.txt`,t,'Contenu : '+ti);frais[id]=t;await enreg(j=>{j.ajouts=j.ajouts.filter(z=>z.id!==id).concat(o)},'Ajout : '+ti);enC=null;T.value='';gestion();$('gm').textContent=`« ${ti} » est enregistré. Tout le monde le verra dans une à deux minutes.`}catch(e){$('go').disabled=false;dit("L'enregistrement n'a pas fonctionné. Vérifiez votre connexion, puis réessayez.")}};
+el.onclick=async e=>{const m=e.target.closest('[data-mo]'),s=e.target.closest('[data-s]');if(m){enC=AJ.find(z=>z.id===m.dataset.mo);gestion();scrollTo(0,0)}if(s){if(!s.dataset.ok){s.dataset.ok=1;s.textContent='Confirmer le retrait';return}const z=AJ.find(q=>q.id===s.dataset.s);try{dit('Retrait…');await enreg(j=>{j.ajouts=j.ajouts.filter(q=>q.id!==z.id)},'Retrait : '+z.titre);gestion();$('gm').textContent='Retiré. Le site sera à jour dans une à deux minutes.'}catch(e){dit("Le retrait n'a pas fonctionné. Réessayez.")}}}}
+addEventListener('hashchange',route);route(true);addEventListener('load',()=>{if(!/^#(methode|\w+-fiches)-\d/.test(location.hash))scrollTo(0,0)});
+}
+</script></body></html>

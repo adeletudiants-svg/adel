@@ -235,7 +235,7 @@ html header .chl{width:44px;height:44px;flex:none;justify-content:center;padding
 .son{margin:0 0 16px}.son b{display:block;margin-bottom:6px}.son small{display:block;color:var(--soft);margin-bottom:6px}.son audio{width:100%;max-width:560px;display:block}
 #ecoute:not(:empty){padding-top:28px}
 </style>
-<main id="cours" class="v" hidden><section class="top"><div class="w av"><div><h1>Cours</h1><p class="bul">Tu es en quelle année ? La méthodologie, elle, sert à tout le monde.</p></div><span class="scn" data-sc="cours"></span></div></section><div class="pans" id="pans2"></div></main>
+<main id="cours" class="v" hidden><section class="top"><div class="w av"><div><h1>Cours</h1><p class="bul">Tu es en quelle année ? La méthodologie, elle, sert à tout le monde.</p></div><span class="scn" data-sc="cours"></span></div></section><div class="pans" id="pans2"></div></main>
 
 <style>
 .cr{padding:28px 0 34px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px clamp(24px,5vw,72px)}.cr h2{font-size:30px;margin-bottom:10px}.cr .btn{margin-top:18px}
@@ -275,14 +275,14 @@ html header .chl{width:44px;height:44px;flex:none;justify-content:center;padding
 <li><span class="pas" data-i="cle"></span><h3>Trouver les ressources</h3><p>Les textes, les cours et les exercices de droit sénégalais existent, mais ils sont dispersés. ADeL les rassemble au même endroit, rangés par année.</p></li>
 <li><span class="pas" data-i="ok"></span><h3>Pouvoir s'y fier</h3><p>Un document qui circule sans auteur ni référence ne vaut pas grand-chose le jour de l'examen. Ici, les contenus sont préparés par un juriste et renvoient aux textes, pour que chacun puisse vérifier.</p></li></ul>
 <p style="font-size:20px;margin-bottom:48px">ADeL propose donc des cours et des méthodes de révision accessibles, compréhensibles et fiables.</p>
-<div class="ab"><section><h2>Le fondateur</h2><div class="adel-instance-text" data-adel-instance="about-founder" data-adel-multiline="paragraphs"><p><b>Chimère</b> est titulaire d'une licence en droit des affaires. Il a ensuite suivi un parcours master en droit des affaires, option droit du numérique, puis un parcours MBA en fiscalité.</p><p>Il a exercé en cabinet de conseil juridique et fiscal, puis en entreprise immobilière. Il tient la chaîne YouTube « Chimère, ton prof de droit », dont ADeL est le prolongement.</p></div></section>
+<div class="ab"><section><h2>Le fondateur</h2><div class="adel-instance-text" data-adel-instance="about-founder" data-adel-multiline="paragraphs"><p><b>Chimère</b> est titulaire d'une licence en droit des affaires. Il a ensuite suivi un parcours master en droit des affaires, option droit du numérique, puis un parcours MBA en fiscalité.</p><p>Il a exercé en cabinet de conseil juridique et fiscal, puis en entreprise immobilière. Il tient la chaîne YouTube « Chimère, ton prof de droit », dont ADeL est le prolongement.</p></div></section>
 <section><h2>Le droit utilisé</h2><p>C'est le droit sénégalais : la Constitution, les codes, les lois, les décrets, les règlements, les arrêtés et la jurisprudence.</p><p>Les textes communautaires et internationaux sont cités quand ils s'appliquent au Sénégal. Les autres, dont le droit français, servent seulement de comparaison utile. Les textes se lisent dans la <a href="#bibliotheque">bibliothèque</a>.</p></section>
 <section><h2>Bon usage</h2><p>Ces ressources accompagnent le cours de l'enseignant et ne le remplacent pas. Elles ne constituent pas une consultation juridique. Les textes évoluent : il faut toujours vérifier la version en vigueur avant un examen.</p><p>La progression est enregistrée dans le navigateur seulement.</p></section>
 <section><h2>Nous écrire</h2><p>Une question, une erreur dans une fiche, un texte à nous transmettre ? Une seule adresse : <a href="mailto:adel.etudiants@gmail.com">adel.etudiants@gmail.com</a>.</p></section></div>
 </div></main>
 
 <style>footer{background:#14121f;color:#fff}footer .w{padding-block:30px;display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}footer a{color:#fff}</style>
-<footer><div class="w"><div><b>ADeL, Académie de droit en ligne</b><br><small style="font-size:14px;opacity:.85">Une initiative de : <b data-adel-instance="footer-founder">Chimère</b></small></div><span>Dakar, 2026. <a href="#apropos">À propos</a></span><a href="mailto:adel.etudiants@gmail.com">adel.etudiants@gmail.com</a><a href="#gestion" id="lges">Gestion</a></div></footer>
+<footer><div class="w"><div><b>ADeL, Académie de droit en ligne</b><br><small style="font-size:14px;opacity:.85">Une initiative de : <b data-adel-instance="footer-founder">Chimère</b></small></div><span>Dakar, 2026. <a href="#apropos">À propos</a></span><a href="mailto:adel.etudiants@gmail.com">adel.etudiants@gmail.com</a><a href="#gestion" id="lges">Gestion</a></div></footer>
 
 
 <style id="adel-list-management-styles">
@@ -294,6 +294,9 @@ html header .chl{width:44px;height:44px;flex:none;justify-content:center;padding
 .adel-fold[open]>summary::after{content:"−"}
 .adel-fold>summary small{margin-left:auto;color:var(--soft);font-weight:600}
 .adel-fold>[data-adel-fold-content]{padding:0 16px 16px}
+.adel-fold--disabled{border:1px solid var(--line);border-radius:14px;background:var(--pane);opacity:.72;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.adel-fold--disabled b{font-family:Archivo,sans-serif;font-weight:800}
+.adel-fold--disabled em{font-style:normal;color:var(--soft);font-size:15px;white-space:nowrap}
 .adel-fold-tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .adel-fold-tools button,.adel-pagination button{border:1px solid var(--line);border-radius:9px;background:var(--pane);color:var(--ink);padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}
 .adel-fold-tools button:hover,.adel-pagination button:hover:not(:disabled){border-color:var(--s)}
@@ -408,7 +411,6 @@ document.querySelectorAll('.art button').forEach(b=>b.onclick=()=>{document.quer
 const lier=el=>{const w=document.createTreeWalker(el,4),L=[];while(w.nextNode())if(/\bart\. \d/.test(w.currentNode.data))L.push(w.currentNode);L.forEach(t=>{const s=document.createElement('span');s.innerHTML=t.data.replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])).replace(/\bart\. (\d+)/g,'<a class="la" href="#article-cocc-$1">art. $1</a>');t.replaceWith(s)})};
 const annoH=x=>{let i=0;const nb=(x.t.match(/\[.+?\]/g)||[]).length,xx=Array.from({length:nb},(_,k)=>(x.x[k]||['','']).map(E));return `<figure class="anno"><small>${E(x.r)}</small><div class="art${x.t.length>230?' lon':''}">${E(x.t).replace(/\n/g,'<br>').replace(/\[(.+?)\]/g,(_,t)=>`<button aria-pressed="${!i}" data-n="${i++}">${t}</button>`)}</div><p class="note" aria-live="polite"><b>${xx[0][0]}</b>${xx[0][1]}</p><div class="pd"><span>Touche un passage surligné.</span><a href="#article-${x.c}-${x.n}">Lire l'article</a></div></figure>`};
 let TA=D.expliques;const annoDe=(c,n)=>TA.find(z=>z.c===c&&z.n===n);
-/* format du document de relecture : Article / Texte / Explications */
 const refA=(c,n)=>`${D.noms[c]||CT[c]?.t||c}, article ${n==='1'?'premier':n}`,ecA=l=>l.map(z=>`Article : ${D.noms[z.c]||z.c} ${z.n}${/extrait/.test(z.r||"")?" (extrait)":""}\nTexte : ${z.t}\nExplications\n${z.x.map(q=>q[0]+' : '+q[1]).join('\n')}`).join('\n\n');
 const lisA=t=>{const R=[];let z=null,e=0;for(let l of t.replace(/\u00a0/g,' ').split('\n')){l=l.trim();if(!l)continue;let m=l.match(/^article\s*:\s*(.+?)[ ,]+(?:article\s+)?(premier|\d+(?:-\d+)*(?:-?(?:bis|ter))?)\s*(\(extrait\))?$/i);if(m){const nm=m[1].trim(),p=plat(nm).trim();let c=Object.keys(D.noms).find(k=>plat(D.noms[k]).trim()===p||k===p);if(!c){c='p'+p.replace(/[^a-z0-9]/g,'');D.noms[c]=nm}z={c,n:m[2].toLowerCase()==='premier'?'1':m[2],t:'',x:[]};z.r=refA(z.c,z.n)+(m[3]?' (extrait)':'');R.push(z);e=0;continue}if(!z||e===2)continue;if(/^remarques?\s*:/i.test(l)||Object.values(D.noms).includes(l)){e=2;continue}if(/^explications?\s*:?$/i.test(l)){e=1;continue}if(!e){l=l.replace(/^texte\s*:\s*/i,'');if(l)z.t+=(z.t?'\n':'')+l;continue}l=l.replace(/^\d+\s*[.)]\s*/,'');m=l.match(/^(.+?)\s*:\s*(.*)$/);const nb=(z.t.match(/\[.+?\]/g)||[]).length;if(m&&(z.x.length<nb||!z.x.length))z.x.push([m[1],m[2]]);else if(z.x.length)z.x[z.x.length-1][1]+=' '+l}return R.map(q=>{const p=(q.t.match(/\[.+?\]/g)||[]).length;return{...q,err:!q.t?'pas de texte':!p?'aucun passage entre crochets':q.x.length!==p?`${p} passage(s) surligné(s) pour ${q.x.length} explication(s)`:q.x.some(y=>!y[1])?'une explication est vide':''}})};
 const ANO={k:Math.random()*TA.length|0};
@@ -420,10 +422,25 @@ const nf=k=>D[k].fiches.filter(x=>x.f).length;
 const LV={l1:['Licence 1','intro','n1',"Les premières matières de droit, à partir des textes sénégalais."],l2:['Licence 2','contrats','n2',"Les matières de deuxième année, avec le Code des obligations civiles et commerciales."]};
 const parts=k=>{const d=D[k];return [['fiches','Fiches de cours',nf(k)],['cartes','Flashcards',d.cartes.length],['quiz','Questions de quiz'+'',d.quiz.length],['cas','Cas pratique',1],['carte','Carte mentale',1]]};
 const fusN=l=>{for(const k in LV)if(LV[k][4])delete LV[k];(l||[]).forEach(z=>LV[z.k]=[E(z.t),null,'n4',E(z.d||''),z.t]);const f=$('fn');f.querySelectorAll('[data-nv]').forEach(o=>o.remove());(l||[]).forEach(z=>{const o=new Option(z.t,z.t);o.dataset.nv=1;f.add(o,f.options[f.options.length-2])})};
-const nivs=()=>Object.keys(LV).filter(k=>LV[k][4]),resN=k=>AJ.filter(a=>!['code','decision','annot'].includes(a.type)&&a.niveau===LV[k][4]),visN=()=>nivs().filter(k=>(typeof proprio!=='undefined'&&proprio)||resN(k).length),carteN=k=>{const n=resN(k).length;return `<article class="pan n4"><div class="t"><span class="pas">${ic('toque')}</span><h2>${LV[k][0]}</h2></div><p>${LV[k][3]}</p><ul>${n?`<li>${n} ressource${n>1?'s':''}</li>`:'<li>En préparation</li>'}</ul><a class="btn f" href="#${k}">Voir ${LV[k][0]}</a></article>`};
+const nivs=()=>Object.keys(LV).filter(k=>LV[k][4]),resN=k=>AJ.filter(a=>!['code','decision','annot'].includes(a.type)&&a.niveau===LV[k][4]),visN=()=>nivs().filter(k=>(typeof proprio!=='undefined'&&proprio)||resN(k).length);
 for(const k in L3)LV[k]=[L3[k][0],null,'n4',L3[k][1]];
 LV.l3=['Licence 3 et Master',null,'n4','Choisis ta spécialité.'];
-function pans(id){$(id).innerHTML=['l1','l2'].map(l=>{const v=LV[l];return `<article class="pan ${v[2]}"><div class="t"><span class="pas">${ic(l==='l1'?'un':'deux')}</span><h2>${v[0]}</h2></div><p>${v[3]}</p><ul><li><a href="#${v[1]}">${D[v[1]].titre}</a><small>${nf(v[1])} fiches, ${D[v[1]].cartes.length} flashcards, quiz et cas pratique</small></li>${matsDe(l).map(k=>`<li><a href="#${k}">${D[k].titre}</a></li>`).join('')}</ul><a class="btn f" href="#${l}">Voir les matières</a></article>`}).join('')+`<article class="pan n4"><div class="t"><span class="pas">${ic('toque')}</span><h2>Licence 3 et Master</h2></div><p>Les matières de spécialité.</p><ul>${Object.keys(L3).map(k=>`<li><a href="#${k}">${k==='l3prive'?'Droit privé':'Droit public'}</a><small>${matsDe(k).length} matières</small></li>`).join('')}</ul><a class="btn f" href="#l3">Voir les matières</a></article>`+`<article class="pan n3"><div class="t"><span class="pas">${ic('plume')}</span><h2>Méthodologie générale</h2></div><p>Les exercices demandés dans toutes les matières.</p><ul>${D.methode.map((x,i)=>`<li><a href="#methode-${i+1}">${x.t}</a></li>`).join('')}</ul><a class="btn f" href="#methode">Voir la méthodologie</a></article>`+visN().map(carteN).join('');$(id).classList.toggle('plus',visN().length>0)}
+
+function pans(id){
+  const cartesNiveaux=['l1','l2'].map(l=>{
+    const v=LV[l];
+    return `<article class="pan ${v[2]}"><div class="t"><span class="pas">${ic(l==='l1'?'un':'deux')}</span><h2>${v[0]}</h2></div><p>${v[3]}</p><a class="btn f" href="#${l}">Voir les matières</a></article>`;
+  }).join('');
+  const carteL3=`<article class="pan n4"><div class="t"><span class="pas">${ic('toque')}</span><h2>Licence 3 et Master</h2></div><p>Les matières de spécialité (droit privé et droit public).</p><a class="btn f" href="#l3">Voir les matières</a></article>`;
+  const carteMeth=`<article class="pan n3"><div class="t"><span class="pas">${ic('plume')}</span><h2>Méthodologie générale</h2></div><p>Les exercices demandés dans toutes les matières.</p><a class="btn f" href="#methode">Voir la méthodologie</a></article>`;
+  const cartesPerso=visN().map(k=>{
+    const n=resN(k).length;
+    return `<article class="pan n4"><div class="t"><span class="pas">${ic('toque')}</span><h2>${LV[k][0]}</h2></div><p>${LV[k][3]}</p>${n?`<a class="btn f" href="#${k}">Voir les matières</a>`:'<span class="pay g">En préparation</span>'}</article>`;
+  }).join('');
+  $(id).innerHTML=cartesNiveaux+carteL3+carteMeth+cartesPerso;
+  $(id).classList.toggle('plus',visN().length>0);
+}
+
 const SON={},lecteur=a=>{const src=SON[a.id]||E(a.fichier)+'?v='+a.maj;return `<div class="son adel-audio-card"><div class="adel-audio-header"><b class="adel-audio-title">${E(a.titre)}</b><span class="adel-audio-badge">Audio</span></div>${a.desc?`<small class="adel-audio-desc">${E(a.desc)}</small>`:''}<audio class="adel-audio-player" controls preload="metadata" src="${src}">Votre navigateur ne prend pas en charge la lecture audio.</audio><div class="adel-audio-controls"><button type="button" class="adel-speed-btn is-active" data-speed="1">1×</button><button type="button" class="adel-speed-btn" data-speed="1.25">1.25×</button><button type="button" class="adel-speed-btn" data-speed="1.5">1.5×</button><a href="${src}" download class="adel-audio-download">Télécharger</a></div></div>`};
 TI.Audio='casque';PL.Audio='Audios';VC.casque='#8a1c6b';IC.casque='<path d="M4 15v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="5" height="7" rx="2" fill="currentColor" fill-opacity=".28"/><rect x="16" y="14" width="5" height="7" rx="2" fill="currentColor" fill-opacity=".28"/>';
 function ecoute(){if(!D[m]||!$('corps'))return;let z=$('ecoute');if(!z){$('corps').insertAdjacentHTML('beforebegin','<div class="w" id="ecoute"></div>');z=$('ecoute')}const nv=LV[MAT[m]?.[1]||(m==='intro'?'l1':'l2')][0],l=AJ.filter(a=>a.type==='audio'&&a.niveau===nv&&(!a.matiere&&!MAT[m]||plat(a.matiere).trim()===plat(D[m].titre).trim())),h=l.map(lecteur).join(''),empty='<div class="adel-audio-card adel-audio-card--empty"><div class="adel-audio-header"><b class="adel-audio-title">Version audio &amp; podcasts</b><span class="adel-audio-badge adel-audio-badge--soon">Bientôt</span></div><small class="adel-audio-desc">Les cours lus et podcasts de cette matière apparaîtront ici, avec lecture à vitesse réglable (1×, 1.25×, 1.5×) et téléchargement hors ligne.</small></div>';const key=h||'__EMPTY__';if(z._h!==key){z._h=key;z.innerHTML='<h2 style="margin-bottom:14px">À écouter</h2>'+(h||empty)}}
@@ -432,15 +449,51 @@ const pagerHtml=(items,render,cls='liv')=>`<div class="adel-paginated"><ul class
 function initADeLPagination(root=document){root.querySelectorAll('.adel-paginated').forEach(box=>{if(box.dataset.adelPagerReady)return;box.dataset.adelPagerReady='1';const rows=[...box.querySelectorAll(':scope > ul > li[data-adel-page-row]')],nav=box.querySelector(':scope > .adel-pagination'),size=15;if(!nav||rows.length<=size){rows.forEach(x=>x.hidden=false);if(nav)nav.hidden=true;return}let page=0;const total=Math.ceil(rows.length/size);const paint=()=>{rows.forEach((x,i)=>x.hidden=Math.floor(i/size)!==page);nav.hidden=false;nav.innerHTML=`<button type="button" data-page-prev ${page===0?'disabled':''}>Précédent</button><span>Page ${page+1} sur ${total} · ${rows.length} entrées</span><button type="button" data-page-next ${page>=total-1?'disabled':''}>Suivant</button>`};nav.addEventListener('click',e=>{if(e.target.closest('[data-page-prev]'))page=Math.max(0,page-1);else if(e.target.closest('[data-page-next]'))page=Math.min(total-1,page+1);else return;paint();box.scrollIntoView({block:'nearest',behavior:'smooth'})});paint()})}
 const foldTools=()=>`<div class="adel-fold-tools"><button type="button" data-adel-fold-all="open">Tout déplier</button><button type="button" data-adel-fold-all="close">Tout replier</button></div>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-adel-fold-all]');if(!b)return;const tools=b.closest('.adel-fold-tools'),next=tools?.nextElementSibling;const zone=b.closest('[data-adel-fold-zone]')||(next?.matches('[data-adel-fold-zone]')?next:document);zone.querySelectorAll('details.adel-fold').forEach(d=>d.open=b.dataset.adelFoldAll==='open')});
-/* bloc d'une matière : le décompte s'affiche dès qu'elle a du contenu */
-function blocMat(k){const d=D[k],nc=(d.cas?1:0)+AJ.filter(a=>a.type==='cas'&&a.matiere&&plat(a.matiere)===plat(d.titre)).length,
-L=[['fiches','Fiches de cours',nf(k)],['cartes','Flashcards',d.cartes.length],['quiz','Questions de quiz',d.quiz.length],['cas','Cas pratique',nc],['carte','Carte mentale',d.carte?1:0]].filter(p=>p[2]);
-return L.length?`<article class="cr"><div><h2>${d.titre}</h2><p>${d.chapeau||''}</p><a class="btn f" href="#${k}">Ouvrir le cours</a></div><ul class="ls">${L.map(p=>`<li><a href="#${k}-${p[0]}">${pas(TB[p[0]])}<b>${p[1]}</b><span>${p[2]}</span></a></li>`).join('')}</ul></article>`:`<article class="cr"><div><h2>${d.titre}</h2></div><div><a class="btn" href="#${k}">Ouvrir</a></div></article>`}
-function niveau(l){const v=LV[l],d=D[v[1]];$('nt').innerHTML=v[0];$('nc').innerHTML=v[3];
-if(l==='l3'){$('ncorps').innerHTML=Object.keys(L3).map(k=>`<article class="cr"><div><h2>${k==='l3prive'?'Droit privé':'Droit public'}</h2><p>${L3[k][1]}</p></div><div><a class="btn" href="#${k}">Voir les matières</a></div></article>`).join('');return}
-if(L3[l]){const aj=AJ.filter(a=>!['code','decision','quiz','cartes','annot'].includes(a.type)&&a.niveau===v[0]);$('ncorps').innerHTML=matsDe(l).map(blocMat).join('')+(aj.length?`<article class="cr"><div><h2>Autres ressources</h2></div>${lisAj(aj)}</article>`:'');return}
-if(v[4]){const G=new Map();resN(l).forEach(a=>{const g=a.matiere||'Autres ressources';G.has(g)||G.set(g,[]);G.get(g).push(a)});$('ncorps').innerHTML=G.size?[...G].map(([g,a])=>`<article class="cr"><div><h2>${E(g)}</h2></div><div>${a.filter(z=>z.type==='audio').map(lecteur).join('')}${lisAj(a.filter(z=>z.type!=='audio'))}</div></article>`).join(''):'<p>Ce niveau est en préparation.</p>';return}
-const aj=AJ.filter(a=>!['code','decision','quiz','cartes','annot'].includes(a.type)&&a.niveau===v[0]);$('ncorps').innerHTML=`<article class="cr" style="padding-top:0"><div><h2>${d.titre}</h2><p>${d.chapeau}</p><a class="btn f" href="#${v[1]}">Ouvrir le cours</a></div><ul class="ls">${parts(v[1]).map(p=>`<li><a href="#${v[1]}-${p[0]}">${pas(TB[p[0]])}<b>${p[1]}</b><span>${p[2]}</span></a></li>`).join('')}</ul></article>${matsDe(l).map(blocMat).join('')}${D.bientot[l].map(b=>`<article class="cr off2"><div><h2>${b[0]}</h2></div><p>${b[1]} En préparation.</p></article>`).join('')}${aj.length?`<article class="cr"><div><h2>Autres ressources</h2><p>Ajoutées récemment.</p></div>${lisAj(aj)}</article>`:''}<article class="cr" style="border:0"><div><h2>Méthodologie générale</h2></div><div><p>Cas pratique, fiche d'arrêt, dissertation, commentaire : les règles de forme comptent dans chaque matière.</p><a class="btn" href="#methode">Voir la méthodologie</a></div></article>`}
+
+/* Matières déroulables dans "Voir les matières" + verrouillage "En préparation" */
+function statsMat(k){
+  const d=D[k];
+  if(!d)return [];
+  const nbFiches=Array.isArray(d.fiches)?d.fiches.filter(x=>x.f).length:0;
+  const nbCartes=Array.isArray(d.cartes)?d.cartes.length:0;
+  const nbQuiz=Array.isArray(d.quiz)?d.quiz.length:0;
+  const nbCas=(d.cas?1:0)+(typeof AJ!=='undefined'?AJ.filter(a=>a.type==='cas'&&a.matiere&&plat(a.matiere)===plat(d.titre)).length:0);
+  const hasCarte=d.carte?1:0;
+  return [
+    ['fiches','Fiches de cours',nbFiches,nbFiches+' fiche'+(nbFiches>1?'s':'')],
+    ['cartes','Flashcards',nbCartes,nbCartes+' flashcard'+(nbCartes>1?'s':'')],
+    ['quiz','Quiz',nbQuiz,nbQuiz+' question'+(nbQuiz>1?'s':'')],
+    ['cas','Cas pratique',nbCas,nbCas+' cas pratique'+(nbCas>1?'s':'')],
+    ['carte','Carte mentale',hasCarte,'Carte mentale']
+  ].filter(x=>x[2]>0);
+}
+function blocMat(k){
+  const d=D[k];
+  const stats=statsMat(k);
+  if(!stats.length){
+    return `<div class="adel-fold--disabled" aria-disabled="true"><b>${E(d?.titre||k)}</b><em>En préparation</em></div>`;
+  }
+  const resume=stats.map(s=>s[3]).join(' · ');
+  return `<details class="adel-fold"><summary><b>${E(d.titre)}</b><small>${E(resume)}</small></summary><div data-adel-fold-content>${d.chapeau?`<p style="margin:8px 0 14px">${d.chapeau}</p>`:''}<ul class="ls">${stats.map(([slug,label,count])=>`<li><a href="#${k}-${slug}">${pas(TB[slug])}<b>${label}</b><span>${count}</span></a></li>`).join('')}</ul><p style="margin-top:14px"><a class="btn f" href="#${k}">Ouvrir le cours</a></p></div></details>`;
+}
+
+function niveau(l){
+  const v=LV[l],d=D[v[1]];$('nt').innerHTML=v[0];$('nc').innerHTML=v[3];
+  if(l==='l3'){$('ncorps').innerHTML=Object.keys(L3).map(k=>`<article class="cr"><div><h2>${k==='l3prive'?'Droit privé':'Droit public'}</h2><p>${L3[k][1]}</p></div><div><a class="btn f" href="#${k}">Voir les matières</a></div></article>`).join('');return}
+  if(L3[l]){
+    const aj=AJ.filter(a=>!['code','decision','quiz','cartes','annot'].includes(a.type)&&a.niveau===v[0]);
+    $('ncorps').innerHTML=foldTools()+'<div class="adel-fold-zone" data-adel-fold-zone>'+matsDe(l).map(blocMat).join('')+'</div>'+(aj.length?`<article class="cr"><div><h2>Autres ressources</h2></div>${lisAj(aj)}</article>`:'');
+    return;
+  }
+  if(v[4]){
+    const G=new Map();resN(l).forEach(a=>{const g=a.matiere||'Autres ressources';G.has(g)||G.set(g,[]);G.get(g).push(a)});
+    $('ncorps').innerHTML=G.size?[...G].map(([g,a])=>`<article class="cr"><div><h2>${E(g)}</h2></div><div>${a.filter(z=>z.type==='audio').map(lecteur).join('')}${lisAj(a.filter(z=>z.type!=='audio'))}</div></article>`).join(''):'<p>Ce niveau est en préparation.</p>';
+    return;
+  }
+  const aj=AJ.filter(a=>!['code','decision','quiz','cartes','annot'].includes(a.type)&&a.niveau===v[0]);
+  $('ncorps').innerHTML=foldTools()+'<div class="adel-fold-zone" data-adel-fold-zone>'+[v[1],...matsDe(l)].map(blocMat).join('')+'</div>'+D.bientot[l].map(b=>`<div class="adel-fold--disabled" aria-disabled="true"><b>${E(b[0])}</b><em>En préparation</em></div>`).join('')+(aj.length?`<article class="cr"><div><h2>Autres ressources</h2><p>Ajoutées récemment.</p></div>${lisAj(aj)}</article>`:'')+`<article class="cr" style="border:0"><div><h2>Méthodologie générale</h2></div><div><p>Cas pratique, fiche d'arrêt, dissertation, commentaire : les règles de forme comptent dans chaque matière.</p><a class="btn" href="#methode">Voir la méthodologie</a></div></article>`;
+}
+
 const plat=x=>String(x).replace(/<[^>]+>/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ').toLowerCase();
 const RS=[];for(const l of ['l1','l2']){const k=LV[l][1],d=D[k],nv=LV[l][0],c=LV[l][2],add=(ty,t,h,tx)=>RS.push({ty,t,h,nv,c,m:d.titre,x:plat(t+' '+ty+' '+d.titre+' '+nv+' '+JSON.stringify(tx))});
 d.fiches.forEach((f,i)=>f.f&&add('Fiche de cours',f.t,`${k}-fiches-${i+1}`,f.f));add('Flashcards',`${d.cartes.length} flashcards`,k+'-cartes',d.cartes);add('Quiz',`Quiz de ${d.quiz.length} questions`,k+'-quiz',d.quiz);add('Cas pratique',d.cas.titre,k+'-cas',d.cas);add('Carte mentale',`Carte mentale : ${d.carte[0].toLowerCase()}`,k+'-carte',d.carte)}
@@ -452,7 +505,6 @@ let AJ=[];const CT={};
 const LI=(z,x)=>{const pdf=z.pdf||z.a?.pdf||z.p;const nom=pdf?pdf.split('/').pop():'document.pdf';const dl=(pdf?`<a href="${E(pdf)}" download="${E(nom)}" rel="noopener">PDF original</a>`:'')+`<a href="#article-${E(z.k)}" data-export-text="${E(z.k)}">PDF — édition ADeL</a>`;return `<li class="ln" data-adel-page-row style="--b:${x.b}"><div class="cov" aria-hidden="true">${E(z.c).replace(/Consti|Procé|commer|person|Socié/g,'$&\u00ad')}<i>${ic(x.i)}</i></div><div><b>${E(z.t)}</b><small>${E(z.d)}</small><div class="ac"><a href="#article-${E(z.k)}">Lire</a>${dl}</div></div></li>`};
 const fusR=l=>{D.biblio=D.biblio.filter(b=>!b.perso);const i=D.biblio.findIndex(b=>b.k==='communautaire')+1;D.biblio.splice(i,0,...(l||[]).map((z,j)=>({k:z.k,t:z.t,d:z.d||'',i:'monde',b:['#0b6572','#8a1c6b','#b04a0c','#4b2bbf'][j%4],l:[],perso:true})))},visR=()=>D.biblio.filter(b=>!b.perso||proprio||titres(b).length);let AR={};const remp=k=>AJ.find(a=>a.type==='code'&&a.remplace===k),rayon=k=>D.biblio.find(b=>b.k===k),titres=x=>x.l.map(z=>{const a=remp(z.k);return a?{...z,t:a.titre,d:a.desc||z.d,v:a.date?'Version : '+a.date+'.':'',p:a.pdf||null,pdf:a.pdf||null,s:'',a}:z}).concat(AJ.filter(a=>a.type==='code'&&!a.remplace&&(a.rayon||'textes')===x.k).map(a=>({k:'aj'+a.id,c:a.titre,t:a.titre,d:a.desc||'',g:'Ajoutés récemment',p:a.pdf||null,pdf:a.pdf||null,a})));
 const majCT=()=>{for(const k in CT)delete CT[k];D.biblio.forEach(x=>titres(x).forEach(z=>CT[z.k]=z))};majCT();
-/* Decoupe un texte colle ou importe en articles */
 const RT={test:l=>/^[A-ZÀ-Þ]/.test(l)&&!/\.{4}|…{2}/.test(l)&&/^(?:(?:premi[eè]re|deuxi[eè]me|troisi[eè]me|quatri[eè]me)\s+partie|(?:partie|(?:sous[- ])?(?:livre|titre|chapitre|section)|paragraphe)\s+(?:premi[eè]re?|pr[eé]liminaire|unique|deuxi[eè]me|troisi[eè]me|quatri[eè]me|cinqui[eè]me|[ivxl]+|\d+)(?:\s*(?:bis|ter))?(?![a-zà-ÿ]))/i.test(l)};
 const RA=/^[«\s]*(?:art(?:icle)?\.?)\s*(premier|1er|[LR]?\.?\s?\d+(?:[-. ]\d+)*(?:\s*(?:bis|ter|quater))?)\s*(?:[.:\-–—]+\s*|$)(.*)$/i;
 function decoupe(t){const A=[];let cur=null,H=[],P=[];const ajouter=(lignes,l)=>{const z=lignes[lignes.length-1];if(z&&!/^([-–•]|\d+[°.)])/.test(l)&&(/[a-zéèàç,'’-]$/.test(z)&&/^[a-zéèàç]/.test(l)||z.length>60&&!/[.;:!?»)]$/.test(z)))lignes[lignes.length-1]=/-$/.test(z)?z.slice(0,-1)+l:z+' '+l;else lignes.push(l)};for(let l of t.replace(/\r/g,'').split('\n')){l=l.trim();if(!l||/\.{8}/.test(l))continue;const m=l.match(RA);if(m){const contenu=P.splice(0);if(m[2])contenu.push(m[2]);cur=[m[1].toLowerCase().replace(/premier|1er/,'1').replace(/[.\s]+/g,'-').replace(/^-|-$/g,''),contenu,'',''];if(H.length)cur.push(H);H=[];A.push(cur);continue}if(RT.test(l)&&l.length<200){const w=l.toLowerCase();H.push([/partie/.test(w.slice(0,20))?0:/^livre/.test(w)?1:/titre/.test(w.slice(0,11))?2:/^(sous-)?chap/.test(w)?3:/^sous-sec/.test(w)?5:/^sec/.test(w)?4:6,l]);continue}if(H.length&&l===l.toUpperCase()&&/[A-Z]{3}/.test(l)){H[H.length-1][1]+=' '+l;continue}if(H.length)P.push(l);else if(cur)ajouter(cur[1],l);else P.push(l)}if(P.length||H.length){if(cur){if(!cur[4]&&H.length)cur.push(H);else if(H.length)cur[4]=(cur[4]||[]).concat(H);cur[1].push(...P)}else A.push(['texte',P,'','',H])}A.forEach(a=>a[1]=a[1].join('\n'));return A}
@@ -466,7 +518,6 @@ function rayons(k,ci){
 if(k==='ressources'){
  const types=['cours','fiche','revision','support','methode','article','decision','cas','audio','quiz','cartes'];
  const documents=AJ.filter(a=>types.includes(a.type)).map(a=>({...a,_href:'#doc-'+a.id,_label:TYA[a.type]?.[0]||'Document'}));
- // Les articles expliqués restent exclusivement dans leur rubrique autonome « Articles expliqués ».
  const ressources=documents;
  $('bfil').innerHTML='<nav class="fil" aria-label="Chemin"><a href="#bibliotheque">Bibliothèque</a></nav>';
  $('acorps').innerHTML='';$('btit').textContent='Cours et autres ressources';$('bbul').textContent='Un catalogue commun : cours complets, fiches, articles de doctrine, cas pratiques, décisions, quiz, flashcards et autres documents, classés par domaine juridique.';
@@ -481,7 +532,6 @@ if(k==='expliques'){$('rayons').innerHTML=`<section class="art0"><h2>Trouver un 
 const L=titres(x);if(!L.length){$('rayons').innerHTML='<p style="font-size:20px">Aucun texte dans ce rayon pour le moment.</p>';return}const gs=[...new Set(L.map(z=>z.g||''))];
 $('rayons').innerHTML=`<section class="art0" style="margin-bottom:28px"><h2>Trouver un article</h2><p>Donne un numéro ou un mot : le texte s'affiche ici.</p>${formA(L[0].k)}</section>`+foldTools()+`<div class="adel-fold-zone" data-adel-fold-zone>`+gs.map(g=>{const items=L.filter(z=>(z.g||'')===g);return `<details class="adel-fold"><summary><b>${E(g||'Autres textes')}</b><small>${items.length} texte${items.length>1?'s':''}</small></summary><div data-adel-fold-content>${pagerHtml(items,z=>LI(z,x),'liv')}</div></details>`}).join('')+`</div>`;initADeLPagination($('rayons'));brF()}
 const nomA=n=>n==='1'?'premier':n==='texte'?'':n.replace(/-(bis|ter|quater)$/,' $1'),paras=t=>t.split('\n').map(l=>`<p${/^([-–•]|\d+[°.)]|[a-z][)°])/.test(l)?' class="l"':''}>${E(typo(l))}</p>`).join(''),typo=t=>t.replace(/ ([:;?!»])/g,'\u00a0$1').replace(/« /g,'«\u00a0');
-/* Lecture suivie : articles i a j */
 function lire(c,i){const mt=++tour;const el=$('acorps'),tt=CT[c];$('rayons').innerHTML='';if(!tt)return article(c,'');el.innerHTML='<p>Ouverture du texte…</p>';textes(c).then(T=>{if(mt!==tour)return;if(!Array.isArray(T)||!T.length){el.innerHTML='<p>Ce texte ne contient aucun article lisible.</p>';return}const L=[];T.forEach((a,k)=>(a[4]||[]).forEach(h=>L.push([k,h])));const debut=Math.max(0,Math.min(T.length-1,Number.isFinite(+i)?(+i||0):0));const borne=pos=>{const actif=L.filter(z=>z[0]<=pos).slice(-1)[0]||[0,[0,'']];let fin=T.length;for(const z of L){if(z[0]>pos&&z[1][0]<=actif[1][0]){fin=z[0];break}}return Math.min(fin,pos+60)};const actif=L.filter(z=>z[0]<=debut).slice(-1)[0]||[0,[0,'']];const h=actif[1];const coupe=borne(debut);let precedent=0;if(debut>0){let curseur=0,garde=0;while(curseur<debut&&garde++<2000){const fin=borne(curseur);if(fin>=debut){precedent=curseur;break}if(fin<=curseur)break;precedent=fin;curseur=fin}}const pages=T.slice(debut,coupe).map((a,k)=>`${(a[4]||[]).filter(z=>k||z[0]>=h[0]).map(z=>`<h2 style="${z[0]>3?'font-size:21px':''}">${E(z[1])}</h2>`).join('')}<h3 class="n"><a href="#article-${c}-${a[0]}">${a[0]==='texte'?'':'Article '+nomA(a[0])}${a[3]?'. '+E(a[3]):''}</a></h3><div class="tx" data-ar="${c}|${a[0]}">${paras(a[1])}</div>${a[2]?`<p class="av">${E(a[2])}</p>`:''}`).join('');el.innerHTML=`<div class="lec"><p><a href="#article-${c}">Revenir au plan</a></p>${pages}<div class="row" style="margin-top:36px">${debut>0?`<a class="btn" href="#lire-${c}-${precedent}">Partie précédente</a>`:''}${coupe<T.length?`<a class="btn f" href="#lire-${c}-${coupe}">Continuer la lecture</a>`:''}</div></div>`;scrollTo(0,0)}).catch(()=>el.innerHTML="<p>Le texte ne s'est pas chargé. Vérifie ta connexion, puis réessaie.</p>")}
 let tour=0;async function article(c,q){const mt=++tour;if(!CT[c]){$('rayons').innerHTML='';$('acorps').innerHTML='<p>Ce texte est introuvable. Reviens à la bibliothèque et ouvre le document depuis sa fiche.</p>';return}$('rayons').innerHTML='';const tt=CT[c],el=$('acorps');q=decodeURIComponent(q||'');el.innerHTML=`<section class="art0">${formA(c,q)}</section><div id="ares"><p style="margin-top:24px">Ouverture du texte…</p></div>`;brF();
 let T;try{T=await textes(c)}catch(e){delete TX[c];$('ares').innerHTML='<p style="margin-top:24px">Le texte ne s\'est pas chargé. Vérifie ta connexion, puis relance la recherche.</p>';return}
@@ -498,7 +548,6 @@ const typs=()=>{const h='<button class="tout" data-y="">Tout</button>'+Object.ke
 $('tyb').onclick=e=>{const b=e.target.closest('[data-y]');if(!b)return;typ=b.dataset.y;chercher()};
 const mots=v=>plat(v).split(/\s+/).map(z=>/^articles?$/.test(z)?'art':z).filter(z=>z.length>1&&!['la','le','les','de','du','des','un','une','et','en'].includes(z));
 D.arrets.forEach((a,i)=>RS.push({ty:'Décision',t:a.t,h:'bibliotheque-jurisprudence-'+i,nv:'Bibliothèque',c:'',m:`Cour suprême, ${a.d}`,g:a.m,x:plat(Object.values(a).join(' ')+' decision arret jurisprudence')}));D.expliques.forEach(z=>RS.push({ty:'Article expliqué',g:D.noms[z.c],t:z.r.replace(' (extrait)',''),h:`article-${z.c}-${z.n}`,nv:'Bibliothèque',c:'',m:'Les articles expliqués',x:plat(z.r+' explique '+z.x.flat().join(' ')+' '+z.t)}));RSN=RS.length;
-/* ---------- recherche : une phrase, plusieurs mots, le genre de ressource, une petite faute ---------- */
 const VIDE=new Set('la le les l de du des d un une et en au aux a ou sur pour par dans avec sans ce ces cet cette que qui quoi quel quelle quels quelles est sont etre c s j n m t y il elle on je tu nous vous me moi mon ma mes ton ta tes son sa ses leur cherche chercher trouver trouve veux voudrais besoin avoir ai as donne donner montre voir lire faire fait comment pourquoi quand svp stp merci bonjour chose quelque truc concernant propos selon entre plus tout tous toute toutes'.split(' ')),FAIBLE=new Set('droit droits senegalais senegalaise senegal matiere notion definition explication explique expliquer revision reviser ressource ressources document documents pdf licence annee semestre art article articles difference exemple exemples regle regles base bases important examen'.split(' ')),
 GENRE={fiche:['Fiche de cours'],cour:['Fiche de cours'],lecon:['Fiche de cours'],resume:['Fiche de cours'],flashcard:['Flashcards'],carte:['Flashcards','Carte mentale'],mentale:['Carte mentale'],schema:['Carte mentale'],quiz:['Quiz'],qcm:['Quiz'],question:['Quiz'],exercice:['Quiz','Cas pratique'],cas:['Cas pratique'],pratique:['Cas pratique'],methode:['Méthode'],methodologie:['Méthode'],loi:['Texte de loi'],texte:['Texte de loi'],code:['Texte de loi'],decret:['Texte de loi'],arret:['Décision'],decision:['Décision'],jurisprudence:['Décision'],jugement:['Décision'],doctrine:['Article de doctrine']},
 SYN={bail:['loyer'],loyer:['bail'],mariage:['epou','divorce'],epoux:['mariage','conjoint'],heritage:['succession'],heritier:['succession'],enfant:['filiation','paternite'],vendre:['vente'],achat:['vente'],acheter:['vente'],licenciement:['travail'],employe:['travail'],emploi:['travail'],societe:['commercia'],entreprise:['societe'],dommage:['responsabilite'],accident:['responsabilite'],tromperie:['dol'],menace:['violence'],crime:['penal'],vol:['penal'],terrain:['immeuble'],maison:['immeuble'],dette:['obligation'],argent:['paiement'],source:['norme']};
@@ -506,7 +555,6 @@ const rac=z=>/\d/.test(z)||z.length<4?z:z.replace(/(aux)$/,'al').replace(/(s|x)$
 const proche=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;const x=a.slice(i),y=b.slice(i);return x.slice(1)===y.slice(1)||x===y.slice(1)||x.slice(1)===y||(x.length>1&&x[0]===y[1]&&x[1]===y[0]&&x.slice(2)===y.slice(2))};
 const analyse=q=>{const W=lisse(q).trim().split(' ').filter(z=>z&&!VIDE.has(z)),g=new Set(),f=[],faib=[];W.forEach(z=>{const y=rac(z);if(GENRE[y]){GENRE[y].forEach(t=>g.add(t));faib.push(y)}else if(FAIBLE.has(z)||FAIBLE.has(y))faib.push(y);else if(y.length>1||/\d/.test(y))f.push(y)});return{f:[...new Set(f)],faib:[...new Set(faib)],g,ph:W.join(' ')}};
 const a1=(x,z)=>/^\d+$/.test(z)?x.includes(' '+z+' '):x.includes(' '+z);
-/* note : 1 pour le mot, un peu moins pour un synonyme ou une faute de frappe */
 const touche=(x,z)=>a1(x,z)?1:(SYN[z]||[]).some(y=>a1(x,y))?.6:z.length>4&&!/\d/.test(z)&&x.split(' ').some(y=>y.length>3&&(proche(z,y)||proche(z,rac(y))))?.7:0;
 const trouve=(L,q,tx,ti)=>{const A=analyse(q),mt=A.f.length?A.f:A.faib;if(!mt.length)return{l:L.slice(),A,tous:true};const N=L.map((o,i)=>{const x=tx(o),t=ti(o);let n=0,v=0,h=0;for(const z of mt){const k=touche(x,z);if(k){n++;const d=a1(t,z);h+=d;v+=k*2+(d?5:0)}}if(!h&&/^(Quiz|Flashcards|Carte mentale)$/.test(o.ty))v-=1.5;if(h&&o.ty==='Texte de loi')v+=3;if(A.f.length)o._h=h;if(A.f.length)for(const z of A.faib)if(a1(t,z))v+=.5;if(A.ph.length>4&&t.includes(' '+A.ph))v+=6;return{o,i,n,v}}).filter(z=>z.n);const mx=Math.max(0,...N.map(z=>z.n));return{l:N.filter(z=>z.n>=(mt.length>2&&mx>1?mx-1:mx)).sort((a,b)=>b.n*3+b.v-a.n*3-a.v||a.i-b.i).map(z=>z.o),A,tous:mx===mt.length}};
 const xRS=o=>o._x||=lisse(o.x+' '+o.m+' '+(o.g||'')),tRS=o=>o._t||=lisse(o.t+' '+(o.nv==='Bibliothèque'?'':o.m)+' '+(o.g||''));
@@ -535,7 +583,6 @@ $('corps').innerHTML=`<div class="fc">${ch}<div class="bar"><span>Carte ${fc.i+1
 
 const COU=['#2456e6','#d9048e','#00804a','#d14b00','#7b2ff2','#0a7690'];
 function fete(n){const b=document.createElement('div');b.className='cfb';b.innerHTML=Array.from({length:n},()=>`<i style="left:${Math.random()*100}%;background:${['#ffe600','#db1420','#2456e6','#00a35c','#d9048e','#ff8a00'][Math.random()*6|0]};--x:${(Math.random()*240-120)|0}px;--r:${(Math.random()*1400-700)|0}deg;animation-duration:${(1.8+Math.random()*2).toFixed(2)}s;animation-delay:${(Math.random()*.7).toFixed(2)}s"></i>`).join('');document.body.append(b);setTimeout(()=>b.remove(),4800)}
-/* Carte mentale : racine au centre, branches a droite et a gauche */
 let ferme=new Set(),cle='',vueC=null,finC=null;
 function carteM(R){if(cle!==R[0]){cle=R[0];ferme=new Set(['r',...R[1].flatMap((b,i)=>[''+i,...b[1].map((_,j)=>i+'.'+j)])]);vueC=null}
 $('corps').innerHTML=`<div class="cml"><div class="cm" id="cm"><div class="cmb"><button data-z="1.25" aria-label="Agrandir">+</button><button data-z=".8" aria-label="Réduire">−</button><button class="lg" data-z="d">Tout déplier</button><button class="lg" data-z="p">Plein écran</button></div><div class="toile" id="toile"></div></div></div><p class="cma">Touche le titre du cours pour commencer, puis chaque bulle pour développer ou replier. Fais glisser la carte pour te déplacer.</p>`;
@@ -597,20 +644,18 @@ document.body.dataset.m=v==='niveau'&&LV[a][4]?'cours':v==='niveau'&&(L3[a]||a==
 document.querySelectorAll('.v').forEach(x=>x.hidden=x.id!==v);sceneDe(v);document.querySelectorAll('.v[hidden] audio').forEach(x=>x.pause());
 const g=['matiere','niveau','methode'].includes(v)?'cours':v==='article'||v==='doc'?'bibliotheque':v;
 document.querySelectorAll('header nav a').forEach(x=>x.getAttribute('href')==='#'+g?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
+window.adelApplBlocs?.();window.adelApplMasques?.();
 const cible=v==='methode'&&b?$('mm'+b):v==='matiere'&&c?document.querySelectorAll('#corps>*')[c-1]:null;
 if(cible){if(cible.open!=null)cible.open=true;cible.scrollIntoView()}else if(first!==true)scrollTo(0,0)}
-/* ---------- contenus ajoutes et textes modifies par le proprietaire ---------- */
 const CL='adel-site';let db=null,MO={},MOI={},proprio=false,etat='Connexion…';
 const corpsAj=async id=>{if(frais[id])return frais[id];const a=AJ.find(z=>z.id===id);if(!a)throw 0;if(a.texteDisponible===false)return frais[id]='';if(proprio)return frais[id]=await(await gh(`/contents/ajouts/${id}.txt`,{brut:1})).text();const x=await fetch(`ajouts/${id}.txt?v=${a.maj||0}`);if(!x.ok)throw 0;return frais[id]=await x.text()};
 const lisQ=t=>{const L=[];let c=null;for(let l of t.split('\n')){l=l.trim();const m=l.match(/^(Q|R|N)\s*:\s*(.+)$/i);if(m&&/q/i.test(m[1])){c={q:m[2],b:'',f:[],e:'',r:'',n:1};L.push(c)}else if(!c||!l)continue;else if(m&&/n/i.test(m[1]))c.n=Math.min(3,Math.max(1,parseInt(m[2])||1));else if(m)c.r=m[2];else if(/^\+/.test(l))c.b=l.slice(1).trim();else if(/^[-–]/.test(l))c.f.push(l.slice(1).trim());else if(/^=/.test(l))c.e=l.slice(1).trim();else if(c.r)c.r+=' '+l}return L};
 const NQ={},charge=()=>{const allKeys=new Set(['intro','contrats',...Object.keys(MAT).filter(k=>D[k])]);for(const k of allKeys){if(!D[k])continue;D[k].quiz||=[];D[k].cartes||=[];NQ[k]??=[D[k].quiz.length,D[k].cartes.length];D[k].quiz.length=NQ[k][0];D[k].cartes.length=NQ[k][1]}const an=AJ.filter(a=>a.type==='annot').sort((a,b)=>a.maj-b.maj);if(!an.length)TA=D.expliques;else Promise.all(an.map(a=>corpsAj(a.id).catch(()=>''))).then(l=>{if(AJ.filter(a=>a.type==='annot').length!==an.length)return;const M=new Map(D.expliques.map(z=>[z.c+' '+z.n,z]));l.flatMap(lisA).filter(z=>!z.err).forEach(z=>M.set(z.c+' '+z.n,z));TA=[...M.values()];if(!location.hash.startsWith('#gestion'))rafr()});AJ.filter(a=>a.type==='quiz'||a.type==='cartes').forEach(async a=>{const mt=(a.matiere||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');let k=Object.keys(MAT).find(key=>D[key]&&((D[key].titre||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')===mt||(MAT[key][0]||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')===mt||(MAT[key][2]||'').toLowerCase()===mt));if(!k)k=a.niveau==='Licence 2'?'contrats':'intro';if(!D[k])return;D[k].quiz||=[];D[k].cartes||=[];const maj=a.maj;try{const L=lisQ(await corpsAj(a.id));if(!AJ.some(z=>z.id===a.id&&z.maj===maj)||D[k].quiz._v===a.id+maj)return;L.forEach(x=>{if(a.type==='quiz'){if(x.b&&x.f.length&&!D[k].quiz.some(z=>z[0]===E(x.q)))D[k].quiz.push([E(x.q),[x.b,...x.f].map(E),E(x.e),x.n])}else if(x.r&&!D[k].cartes.some(z=>z[1]===E(x.q)))D[k].cartes.push([E(a.titre),E(x.q),E(x.r),''])})}catch(e){}})};
 const riche=t=>{const o=[];let u=0;for(const l of t.split('\n')){const x=E(l.trim()).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');const li=/^[-•] /.test(l.trim());if(u&&!li){o.push('</ul>');u=0}if(!x)continue;if(li){if(!u){o.push('<ul>');u=1}o.push('<li>'+x.replace(/^[-•] /,'')+'</li>')}else if(/^###\s/.test(x))o.push('<h4>'+x.slice(4)+'</h4>');else if(/^##\s/.test(x))o.push('<h3>'+x.slice(3)+'</h3>');else if(/^#\s/.test(x))o.push('<h2>'+x.slice(2)+'</h2>');else o.push('<p>'+x+'</p>')}if(u)o.push('</ul>');return o.join('')};
-/* Cas pratiques ajoutables depuis Gestion : ## Énoncé / ## Question juridique / ## Corrigé. */
 function parseCas(t){const S={enonce:[],question:[],corrige:[],intro:[]};let cur='intro';for(const line of String(t||'').replace(/\r/g,'').split('\n')){const h=line.trim().replace(/^#{1,2}\s*/,'').replace(/:$/,'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');if(/^(enonce|faits|situation)$/.test(h)){cur='enonce';continue}if(/^(question|question juridique|probleme de droit)$/.test(h)){cur='question';continue}if(/^(corrige|correction|solution)$/.test(h)){cur='corrige';continue}S[cur].push(line)}const clean=k=>S[k].join('\n').trim();const c={enonce:clean('enonce'),question:clean('question'),corrige:clean('corrige')};c.valid=!!(c.enonce&&c.question&&c.corrige);return c}
 function renduCas(t){const c=parseCas(t);if(!c.valid)return `<div class="st"><p>Le cas pratique n'utilise pas encore le plan structuré. Voici son contenu :</p>${riche(t)}</div>`;return `<section class="st"><h2>Énoncé</h2>${riche(c.enonce)}</section><section class="st"><h2>Question juridique</h2>${riche(c.question)}</section><details class="fiche" style="margin-top:24px"><summary><span>Afficher le corrigé détaillé</span><span aria-hidden="true">+</span></summary><div class="in">${riche(c.corrige)}</div></details>`}
 
 function docu(id){const a=AJ.find(z=>z.id===id);$('dt').textContent=a?a.titre:'Document introuvable';$('dd').textContent=a?[a.source,a.date,a.desc,a.domaine,a.niveau].filter(Boolean).join(' · '):"Il a peut-être été retiré, ou la page finit de se charger.";const retour=a?.type==='decision'?'<a href="#bibliotheque-jurisprudence">La jurisprudence</a>':'<a href="#bibliotheque-ressources">Bibliothèque des ressources</a>';const src=a?.pdf||a?.fichierOriginal||'';const original=src?`<a href="${E(src)}" download="${E(a.originalNom||src.split('/').pop())}" rel="noopener">Télécharger le fichier original</a>`:'';const pdfTexte=a&&a.type!=='audio'&&a.texteDisponible!==false?` <button type="button" class="btn" data-export-doc="${E(id)}">PDF — édition ADeL</button>`:'';$('dfil').innerHTML=[retour,original,pdfTexte].filter(Boolean).join(' · ');$('dcorps').innerHTML='';if(a?.type==='audio'){$('dcorps').innerHTML=lecteur(a);return}if(!a)return;if(src&&/\.pdf(?:$|[?#])/i.test(src)){$('dcorps').innerHTML=`<section class="st"><p><b>Document original</b> — ${E(a.originalNom||a.titre)}</p><iframe title="${E(a.titre)}" src="${E(src)}#toolbar=1&navpanes=0&view=FitH" style="width:100%;height:min(82vh,1000px);min-height:520px;border:1px solid var(--line);border-radius:12px;background:#fff" loading="lazy"></iframe></section>`;return}if(a.texteDisponible===false){$('dcorps').innerHTML='<p>Le fichier original est disponible au téléchargement. Son format ne permet pas encore une lecture intégrée dans le navigateur.</p>';return}corpsAj(id).then(t=>{if(location.hash==='#doc-'+id){$('dcorps').innerHTML=a.type==='cas'?renduCas(t):riche(t)}}).catch(()=>$('dcorps').textContent="Le document ne s'est pas chargé.")}
-/* remplacements de textes */
 const HORS='script,style,textarea,input,select,svg,.tx,.edi,.outil,#gestion,#dcorps,[data-adel-instance]',norm=x=>x.replace(/\s+/g,' ').trim();
 const appl=r=>{if(!r||r.nodeType===1&&r.closest?.(HORS))return;const w=document.createTreeWalker(r.nodeType===3?r.parentNode||r:r,4);const L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(n=>{if(n.parentElement?.closest(HORS))return;const o=n._o??norm(n.data);if(!o)return;const g=MO[o],av=n._a??n.data.match(/^\s*/)[0],ap=n._p??n.data.match(/\s*$/)[0];if(g!=null&&norm(n.data)!==norm(g)&&(n._o||norm(n.data)===o)){n._o=o;n._a=av;n._p=ap;n.data=av+g+ap}else if(g==null&&n._o){n.data=av+n._o+ap;delete n._o}})};
 new MutationObserver(l=>{if(Object.keys(MO).length)l.forEach(m=>m.addedNodes.forEach(appl))}).observe(document.body,{childList:true,subtree:true});
@@ -619,8 +664,7 @@ const recoit=(aj,mo,moi)=>{if(aj){const v={};AJ.forEach(a=>v[a.id]=a);AJ=aj.filt
 if(mo)MO=mo;if(moi)MOI=moi;appliqueTextesIndependants();appl(document.body);if(location.hash.match(/^#(intro|contrats|matiere)/)||MAT[location.hash.slice(1).split('-')[0]])ecoute();try{localStorage.setItem(CL,JSON.stringify({m:MO}))}catch(e){}};
 const rafr=()=>{const v=(location.hash.slice(1)||'accueil').split('-')[0];if(['niveau','l1','l2',...nivs(),'accueil','cours','ressources','bibliotheque','doc','gestion'].includes(v)&&!(v==='gestion'&&$('gt')?.value)||/^#niv/.test(location.hash)||/^#(article|lire)-/.test(location.hash)&&(proprio||Object.keys(AR).length||AJ.some(a=>a.type==='code')))route(true)};
 try{MO=JSON.parse(localStorage.getItem(CL)||'{}').m||{}}catch(e){}
-fetch('ajouts.json?v='+Date.now()).then(x=>x.ok?x.json():null).then(j=>{if(j&&!db){AR=j.articles||{};fusR(j.rayons);fusN(j.niveaux);window.ADEL_MASQUES=j.masques||[];window.ADEL_CM=j.cartesMentales||{};recoit(j.ajouts||[],j.textes||{},j.textesIndependants||{});window.adelApplMasques?.();window.adelApplCM?.();rafr()}}).catch(()=>{});
-/* ---------- acces de gestion : le site est range sur GitHub, on y enregistre avec une cle personnelle ---------- */
+fetch('ajouts.json?v='+Date.now()).then(x=>x.ok?x.json():null).then(j=>{if(j&&!db){AR=j.articles||{};fusR(j.rayons);fusN(j.niveaux);window.ADEL_MASQUES=j.masques||[];window.ADEL_CM=j.cartesMentales||{};window.ADEL_BLOCS=j.blocsPerso||[];recoit(j.ajouts||[],j.textes||{},j.textesIndependants||{});window.adelApplBlocs?.();window.adelApplMasques?.();window.adelApplCM?.();rafr()}}).catch(()=>{});
 const AC='adel-acces';let acces=null;try{localStorage.removeItem(AC);acces=JSON.parse(sessionStorage.getItem(AC)||'null')}catch(e){}
 const b64=t=>{const u=new TextEncoder().encode(t);let z='';for(let i=0;i<u.length;i+=30000)z+=String.fromCharCode(...u.subarray(i,i+30000));return btoa(z)};
 const gh=async(ch,o={})=>{const x=await fetch(`https://api.github.com/repos/${acces.d}${ch}`,{cache:'no-store',...o,headers:{Authorization:'Bearer '+acces.k,Accept:o.brut?'application/vnd.github.raw+json':'application/vnd.github+json'}});if(!x.ok){const e=new Error('GitHub '+x.status);e.s=x.status;throw e}return x};
@@ -628,26 +672,21 @@ const shaDe=async p=>{const i=p.lastIndexOf('/');const l=await(await gh('/conten
 const ecrit=async(p,t,msg)=>{for(let n=0;;n++){try{await gh('/contents/'+p,{method:'PUT',body:JSON.stringify({message:msg,content:b64(t),sha:await shaDe(p)})});return}catch(e){if(n<2&&(e.s===409||e.s===422)){await new Promise(k=>setTimeout(k,900));continue}throw e}}};
 const ecritB=async(p,c,msg)=>{await gh('/contents/'+p,{method:'PUT',body:JSON.stringify({message:msg,content:c,sha:await shaDe(p).catch(()=>undefined)})})},lit64=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=ko;r.readAsDataURL(f)}),efface=async p=>{const sha=await shaDe(p);if(sha)await gh('/contents/'+p,{method:'DELETE',body:JSON.stringify({message:'Retrait : '+p,sha})})};
 const lit=async()=>{try{return JSON.parse(await(await gh('/contents/ajouts.json',{brut:1})).text())}catch(e){if(e.s===404)return{textes:{},ajouts:[]};throw e}};
-const enreg=async(f,msg)=>{const j=await lit();j.ajouts||=[];j.textes||={};f(j);await ecrit('ajouts.json',JSON.stringify(j,null,1),msg);AR=j.articles||{};fusR(j.rayons);fusN(j.niveaux);recoit(j.ajouts.map(a=>({...a,texte:frais[a.id]||''})),j.textes,j.textesIndependants)};
+const enreg=async(f,msg)=>{const j=await lit();j.ajouts||=[];j.textes||={};f(j);await ecrit('ajouts.json',JSON.stringify(j,null,1),msg);AR=j.articles||{};fusR(j.rayons);fusN(j.niveaux);window.ADEL_MASQUES=j.masques||[];window.ADEL_CM=j.cartesMentales||{};window.ADEL_BLOCS=j.blocsPerso||[];recoit(j.ajouts.map(a=>({...a,texte:frais[a.id]||''})),j.textes,j.textesIndependants);window.adelApplBlocs?.();window.adelApplMasques?.();window.adelApplCM?.()};
 const frais={};
 const outils=()=>{if(!$('out'))document.body.insertAdjacentHTML('beforeend','<div class="outil" id="out"><a href="#gestion">Gérer le site</a><button id="bed">Modifier les textes</button></div>');$('bed').onclick=()=>{const on=document.body.classList.toggle('edite');$('bed').textContent=on?'Terminer':'Modifier les textes';$('out').firstChild.textContent=on?'Touche un texte pour le changer':'Gérer le site'}};
-const entre=async()=>{const p=await(await gh('')).json();if(!p.permissions?.push){const e=new Error('droits');e.s=403;throw e}const j=await lit();db=1;proprio=true;etat='ok';AR=j.articles||{};fusR(j.rayons);fusN(j.niveaux);window.ADEL_MASQUES=j.masques||[];window.ADEL_CM=j.cartesMentales||{};recoit(j.ajouts||[],j.textes||{},j.textesIndependants||{});window.adelApplMasques?.();window.adelApplCM?.();outils();rafr()};
+const entre=async()=>{const p=await(await gh('')).json();if(!p.permissions?.push){const e=new Error('droits');e.s=403;throw e}const j=await lit();db=1;proprio=true;etat='ok';AR=j.articles||{};fusR(j.rayons);fusN(j.niveaux);window.ADEL_MASQUES=j.masques||[];window.ADEL_CM=j.cartesMentales||{};window.ADEL_BLOCS=j.blocsPerso||[];recoit(j.ajouts||[],j.textes||{},j.textesIndependants||{});window.adelApplBlocs?.();window.adelApplMasques?.();window.adelApplCM?.();outils();rafr()};
 if(acces)entre().catch(e=>{etat=e.s===401?'cle':'erreur';rafr()});else etat='absent';
-/* modifier un article d'un code */
 const ouvreA=async(c,n)=>{const T=await brut(c),o=T.find(a=>a[0]===n),m=AR[c]?.[n];if(!o)return;const el=document.createElement('div');el.className='edi';el.innerHTML=`<div role="dialog" aria-modal="true" aria-label="Modifier cet article"><h2 style="font-size:24px">${E(CT[c].t)}${n==='texte'?'':', article '+nomA(n)}</h2><label for="eat">Titre de l'article (facultatif)</label><input type="text" id="eat" value="${E(m?.t??o[3])}"><label for="eax">Texte</label><textarea id="eax" style="min-height:240px"></textarea><label for="ean">Note sous l'article (facultatif)</label><input type="text" id="ean" value="${E(m?.n??o[2])}" placeholder="Exemple : modifié par la loi du…"><p class="aide" id="eam" aria-live="polite">Le PDF à télécharger et l'article expliqué gardent leur propre texte.</p><div class="row"><button class="btn f" id="eao">Enregistrer</button>${m?'<button id="ear">Remettre le texte d\'origine</button>':''}<button id="eaa">Annuler</button></div></div>`;document.body.append(el);$('eax').value=m?.x??o[1];$('eax').focus();
 const fin=async v=>{$('eam').textContent='Enregistrement…';try{await enreg(j=>{j.articles||={};const q=j.articles[c]||={};if(v)q[n]=v;else delete q[n];if(!Object.keys(q).length)delete j.articles[c]},`${CT[c].c}, article ${n}`);el.remove();route(true)}catch(e){$('eam').textContent="L'enregistrement n'a pas fonctionné. Vérifie ta connexion, puis réessaie."}};
 $('eao').onclick=()=>{const x=$('eax').value.trim();if(x)fin({x,t:$('eat').value.trim(),n:$('ean').value.trim()});else $('eam').textContent='Le texte est vide.'};$('eaa').onclick=()=>el.remove();if($('ear'))$('ear').onclick=()=>fin(null);el.onkeydown=e=>{if(e.key==='Escape')el.remove()}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ma]');if(b&&!document.body.classList.contains('edite'))ouvreA(...b.dataset.ma.split('|'))});
-/* Textes de présentation indépendants : la bio du fondateur et le crédit du pied de page ne partagent plus le même remplacement. */
 const ouvreInstance=el=>{const key=el.dataset.adelInstance,initial=MOI[key]??el.innerText.replace(/\n{3,}/g,'\n\n').trim(),dlg=document.createElement('div');dlg.className='edi';dlg.innerHTML='<div role="dialog" aria-modal="true" aria-label="Modifier ce texte"><h2 style="font-size:24px">Modifier ce texte indépendamment</h2><textarea id="edi-instance" style="min-height:190px"></textarea><p class="aide" id="edi-instance-msg">Cette modification ne changera pas les autres mentions du fondateur.</p><div class="row"><button class="btn f" id="edi-instance-save">Enregistrer</button><button id="edi-instance-reset">Rétablir le texte d’origine</button><button id="edi-instance-cancel">Annuler</button></div></div>';document.body.append(dlg);const ta=dlg.querySelector('#edi-instance');ta.value=initial;ta.focus();const close=()=>dlg.remove();const save=async value=>{const next={...MOI};if(value==null)delete next[key];else next[key]=value.trim();dlg.querySelector('#edi-instance-msg').textContent='Enregistrement…';try{await enreg(j=>{j.textesIndependants||={};if(value==null)delete j.textesIndependants[key];else j.textesIndependants[key]=value.trim()},'Texte indépendant : '+key);MOI=next;appliqueTextesIndependants();close()}catch(e){dlg.querySelector('#edi-instance-msg').textContent="L’enregistrement n’a pas fonctionné. Réessaie."}};dlg.querySelector('#edi-instance-save').onclick=()=>{if(ta.value.trim())save(ta.value);else dlg.querySelector('#edi-instance-msg').textContent='Le texte ne peut pas être vide.'};dlg.querySelector('#edi-instance-reset').onclick=()=>save(null);dlg.querySelector('#edi-instance-cancel').onclick=close;dlg.onkeydown=e=>{if(e.key==='Escape')close()}};
-/* mode modification */
 const ouvreE=n=>{const o=n._o??norm(n.data),el=document.createElement('div');el.className='edi';el.innerHTML='<div role="dialog" aria-modal="true" aria-label="Modifier ce texte"><h2 style="font-size:24px">Modifier ce texte</h2><textarea id="edt"></textarea><p class="aide" id="edm" aria-live="polite">Le même texte sera changé partout où il apparaît sur le site.</p><div class="row"><button class="btn f" id="edo">Enregistrer</button>'+(n._o?'<button id="edr">Remettre le texte d\'origine</button>':'')+'<button id="edm-hide" style="color:#a12622;border-color:#d99a98">Masquer / Supprimer ce bloc</button><button id="eda">Annuler</button></div></div>';document.body.append(el);const t=$('edt');t.value=norm(n.data);t.focus();
 const fin=async g=>{const m={...MO};if(g==null||norm(g)===o)delete m[o];else m[o]=norm(g);$('edm').textContent='Enregistrement…';try{await enreg(j=>{if(m[o]==null)delete j.textes[o];else j.textes[o]=m[o]},'Texte du site modifié');el.remove()}catch(e){$('edm').textContent="L'enregistrement n'a pas fonctionné. Vérifie ta connexion, puis réessaie."}};
 $('edo').onclick=()=>{if(norm(t.value))fin(t.value)};const _bh=$('edm-hide');if(_bh)_bh.onclick=async()=>{if(!confirm('Masquer ce bloc sur le site ? (Tu pourras le réafficher à tout moment depuis #gestion.)'))return;$('edm').textContent='Masquage en cours…';const key=norm(n._o??n.data).slice(0,220);window.ADEL_MASQUES=window.ADEL_MASQUES||[];if(!window.ADEL_MASQUES.includes(key))window.ADEL_MASQUES.push(key);try{await enreg(j=>{j.masques=j.masques||[];if(!j.masques.includes(key))j.masques.push(key)},'Bloc masqué');window.adelApplMasques?.();el.remove()}catch(e){window.adelApplMasques?.();el.remove();alert('Masqué localement (enregistre ta clé GitHub dans #gestion pour sauvegarder en ligne).')}}; $('eda').onclick=()=>el.remove();if($('edr'))$('edr').onclick=()=>fin(null);el.onkeydown=e=>{if(e.key==='Escape')el.remove()}};
 document.addEventListener('click',e=>{if(!document.body.classList.contains('edite')||e.target.closest('.outil,.edi,header')&&!e.target.closest('.ruban'))return;const tx=e.target.closest('[data-ar]');if(tx){e.preventDefault();e.stopPropagation();ouvreA(...tx.dataset.ar.split('|'));return}const instance=e.target.closest('[data-adel-instance]');if(instance){e.preventDefault();e.stopPropagation();ouvreInstance(instance);return}e.preventDefault();e.stopPropagation();if(e.target.closest(HORS))return;let n=null;const p=document.caretPositionFromPoint?.(e.clientX,e.clientY),q=p?p.offsetNode:document.caretRangeFromPoint?.(e.clientX,e.clientY)?.startContainer;if(q?.nodeType===3&&norm(q.data)&&e.target.contains(q))n=q;else{const w=document.createTreeWalker(e.target,4);while(w.nextNode())if(norm(w.currentNode.data)){n=w.currentNode;break}}if(n&&!n.parentElement.closest(HORS))ouvreE(n)},true);
-/* page de gestion */
 const lib=u=>new Promise((ok,ko)=>{const x=document.createElement('script');x.src=u;x.onload=ok;x.onerror=ko;document.head.append(x)}),CDN='https://cdnjs.cloudflare.com/ajax/libs/';
-/* PDF à la demande : reconstitue un document téléchargeable depuis le texte déjà stocké. */
 let jsPDFPromise=null;
 async function jsPDFClass(){if(window.jspdf?.jsPDF)return window.jspdf.jsPDF;if(!jsPDFPromise)jsPDFPromise=lib(CDN+'jspdf/2.5.1/jspdf.umd.min.js').then(()=>{if(!window.jspdf?.jsPDF)throw new Error('jsPDF indisponible');return window.jspdf.jsPDF}).catch(e=>{jsPDFPromise=null;throw e});return jsPDFPromise}
 const pdfNettoie=s=>String(s??'').replace(/\u00ad/g,'').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/\u2026/g,'...').replace(/\u00a0/g,' ').replace(/[\u2022]/g,'-').replace(/\t/g,'    ');
@@ -675,7 +714,6 @@ function telechargerPDF(titre,meta,blocks,filename){return jsPDFClass().then(JsP
  const C={ink:[29,31,38],muted:[99,103,112],green:[24,76,59],greenLight:[235,243,237],yellow:[255,230,0],yellowLight:[255,249,204],blue:[32,83,137],blueLight:[232,241,250],red:[150,54,47],redLight:[252,237,234],purple:[89,63,129],purpleLight:[243,238,250],line:[218,220,221],paper:[255,255,255]};
  let y=0,first=true;
  const clean=v=>pdfNettoie(v).replace(/\*\*(.*?)\*\*/g,'$1').replace(/__(.*?)__/g,'$1').replace(/\*(.*?)\*/g,'$1');
- const footer=()=>{};
  const pageHeader=()=>{doc.setFillColor(...C.green);doc.rect(0,0,W,5,'F');doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(...C.green);doc.text('ADeL',M,13);doc.setFont('helvetica','normal');doc.setTextColor(...C.muted);doc.text('ACADÉMIE DE DROIT EN LIGNE',M+13,13);doc.setDrawColor(...C.line);doc.line(M,17,W-M,17)};
  const addPage=()=>{doc.addPage();pageHeader();y=26;first=false};
  const ensure=h=>{if(y+h>H-22)addPage()};
@@ -702,7 +740,6 @@ function telechargerPDF(titre,meta,blocks,filename){return jsPDFClass().then(JsP
   doc.setFont('helvetica','normal');doc.setFontSize(9.6);doc.setTextColor(...C.ink);let yy=y+12;
   for(const line of textLines){doc.text(line,M+6,yy);yy+=lh}y+=total+5;
  };
- // Première page : bandeau de couverture compact, afin de ne pas gaspiller une page entière.
  doc.setFillColor(...C.green);doc.rect(0,0,W,7,'F');
  doc.setFillColor(...C.yellow);doc.rect(M,19,3,28,'F');
  doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(...C.green);doc.text('ADeL  /  ACADÉMIE DE DROIT EN LIGNE',M+8,23);
@@ -711,833 +748,185 @@ function telechargerPDF(titre,meta,blocks,filename){return jsPDFClass().then(JsP
  y=Math.max(54,ty+3);
  if(meta){const ml=doc.splitTextToSize(clean(meta),usable-10);doc.setFont('helvetica','normal');doc.setFontSize(8.7);doc.setTextColor(...C.muted);for(const line of ml){doc.text(line,M+8,y);y+=4.1}}
  y+=5;doc.setDrawColor(...C.yellow);doc.setLineWidth(1.2);doc.line(M,y,W-M,y);y+=9;
- // Corps : titres hiérarchisés, paragraphes et encadrés de repérage.
  for(const b of (blocks||[])){
   if(b.callout){callout(b.callout,b.text);continue}
   const v=clean(b.text||'');if(!v){y+=2;continue}
-  if(b.level===1){ensure(17);y+=2;doc.setFillColor(...C.greenLight);doc.roundedRect(M,y,usable,10,1.5,1.5,'F');doc.setFillColor(...C.green);doc.rect(M,y,2,10,'F');doc.setFont('helvetica','bold');doc.setFontSize(13.2);doc.setTextColor(...C.green);const ls=doc.splitTextToSize(v,usable-12);let yy=y+6.8;for(const line of ls){ensure(8);doc.text(line,M+6,yy);yy+=6.2}y=yy+4;
-  }else if(b.level===2){ensure(14);y+=3;doc.setFont('helvetica','bold');doc.setFontSize(11.3);doc.setTextColor(...C.green);const ls=doc.splitTextToSize(v,usable-2);let yy=y+4.2;for(const line of ls){ensure(7);doc.text(line,M+1,yy);yy+=5.4}doc.setDrawColor(...C.line);doc.setLineWidth(.35);doc.line(M,y+6,W-M,y+6);y=yy+3;
-  }else if(b.level===3){ensure(11);y+=1;doc.setFillColor(...C.yellowLight);doc.roundedRect(M,y,usable,7.5,1,1,'F');doc.setFont('helvetica','bold');doc.setFontSize(9.6);doc.setTextColor(...C.ink);const ls=doc.splitTextToSize(v,usable-8);let yy=y+5.1;for(const line of ls){ensure(6);doc.text(line,M+4,yy);yy+=4.7}y=yy+3;
-  }else if(b.list){const txt=v.replace(/^•\s*/, '');const bullet=/^•/.test(v);para((bullet?'•  ':'')+txt,{size:9.8,indent:bullet?2:0,after:2,leading:1.38});
-  }else para(v,{size:9.8,after:3,leading:1.42});
+  if(b.level===1){ensure(17);y+=2;doc.setFillColor(...C.greenLight);doc.roundedRect(M,y,usable,10,1.5,1.5,'F');doc.setFillColor(...C.green);doc.rect(M,y,2,10,'F');doc.setFont('helvetica','bold');doc.setFontSize(13.2);doc.setTextColor(...C.green);const ls=doc.splitTextToSize(v,usable-12);let yy=y+6.8;for(const line of ls){ensure(8);doc.text(line,M+6,yy);yy+=6.5}y=yy+4}
+  else if(b.level===2){ensure(14);y+=2;doc.setFont('helvetica','bold');doc.setFontSize(11.6);doc.setTextColor(...C.ink);const ls=doc.splitTextToSize(v,usable);for(const line of ls){ensure(7);doc.text(line,M,y);y+=5.8}doc.setDrawColor(...C.yellow);doc.setLineWidth(0.9);doc.line(M,y-1.5,M+20,y-1.5);y+=4.5}
+  else if(b.level===3){ensure(11);doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.setTextColor(...C.green);const ls=doc.splitTextToSize(v,usable);for(const line of ls){ensure(6);doc.text(line,M,y);y+=5.1}y+=2.5}
+  else if(b.list)para(v,{size:10.1,indent:4,after:2.5,leading:1.42});
+  else para(v,{size:10.2,after:3.2,leading:1.44});
  }
- // En-têtes des pages supplémentaires et pieds de page cohérents.
- const n=doc.internal.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);if(i>1){/* header already drawn when the page was created */}doc.setDrawColor(...C.line);doc.setLineWidth(.3);doc.line(M,H-16,W-M,H-16);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(...C.muted);doc.text('ADeL · Édition documentaire reconstituée',M,H-10);doc.text(`Page ${i} / ${n}`,W-M,H-10,{align:'right'})}
- doc.setProperties({title:clean(titre),subject:'Document reconstitué par ADeL',author:'ADeL - Académie de droit en ligne',creator:'ADeL'});
- doc.save(filename)
- })}
-async function exporterTextePDF(k){const z=CT[k];if(!z)throw new Error('Texte introuvable');const T=await textes(k);if(!Array.isArray(T)||!T.length)throw new Error('Aucun texte disponible pour ce document');const blocks=[];T.forEach(a=>{(a[4]||[]).forEach(h=>blocks.push({text:h[1],level:2}));if(a[0]==='texte'){if(a[3])blocks.push({text:a[3],level:1})}else blocks.push({text:'Article '+nomA(a[0])+(a[3]?'. '+a[3]:''),level:3});blocks.push(...blocksTexte(a[1]));if(a[2])blocks.push({text:'Note : '+a[2]})});const nom=(z.t||'texte-juridique').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');await telechargerPDF(z.t,[z.v||z.d||'', 'Édition ADeL reconstituée à partir du texte numérique disponible ; la mise en page, les tableaux et les images du document source peuvent différer.'].filter(Boolean).join(' - '),blocks,(nom||'texte-adel')+'.pdf')}
-async function exporterDocumentPDF(id){const a=AJ.find(z=>z.id===id);if(!a)throw new Error('Document introuvable');const t=await corpsAj(id),blocks=blocksTexte(t);const meta=[a.source,a.date,a.desc,'Édition ADeL reconstituée à partir du texte disponible ; la mise en page et les images du fichier original peuvent différer.'].filter(Boolean).join(' - ')||'Ressource pédagogique ADeL';const nom=(a.titre||'document').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');await telechargerPDF(a.titre,meta,blocks,(nom||'document-adel')+'.pdf')}
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-export-text],[data-export-doc]');if(!b)return;e.preventDefault();const old=b.textContent;b.textContent='Préparation du PDF…';b.setAttribute('aria-busy','true');if('disabled'in b)b.disabled=true;try{if(b.dataset.exportText)await exporterTextePDF(b.dataset.exportText);else await exporterDocumentPDF(b.dataset.exportDoc)}catch(err){console.error('ADeL PDF:',err);alert('Le PDF n’a pas pu être préparé. Vérifie ta connexion et réessaie.')}finally{b.textContent=old;b.removeAttribute('aria-busy');if('disabled'in b)b.disabled=false}});
+ const totalPages=doc.getNumberOfPages();
+ for(let p=1;p<=totalPages;p++){doc.setPage(p);doc.setDrawColor(...C.line);doc.setLineWidth(0.4);doc.line(M,H-13,W-M,H-13);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...C.muted);doc.text('ADeL - Académie de droit en ligne - Droit sénégalais',M,H-8.5);doc.text('Page '+p+' / '+totalPages,W-M,H-8.5,{align:'right'})}
+ doc.save(filename);return true;
+})}
+async function exporterTextePDF(code){
+ const tt=CT[code];if(!tt)return;
+ const T=await textes(code);if(!Array.isArray(T)||!T.length)return;
+ const blocks=[];
+ for(const a of T){
+  if(Array.isArray(a[4]))for(const h of a[4])blocks.push({text:h[1],level:h[0]<=1?1:h[0]<=2?2:3});
+  const label=a[0]==='texte'?'Texte':('Article '+nomA(a[0])+(a[3]?'. '+a[3]:''));
+  blocks.push({text:label,level:3});
+  for(const line of String(a[1]||'').split('\n')){const x=line.trim();if(x)blocks.push({text:x,list:/^([-•]|\d+[°.)])/.test(x)})}
+  if(a[2])blocks.push({text:a[2],callout:'Note'});
+ }
+ await telechargerPDF(tt.t,[tt.v,tt.s,T.length+' articles'].filter(Boolean).join(' · '),blocks,(code||'texte')+'.pdf');
+}
+async function exporterDocPDF(id){
+ const a=AJ.find(z=>z.id===id);if(!a)return;
+ const t=await corpsAj(id);
+ await telechargerPDF(a.titre,[a.source,a.date,a.domaine,a.niveau].filter(Boolean).join(' · '),blocksTexte(t),'adel-'+(a.id||'document')+'.pdf');
+}
+document.addEventListener('click',e=>{
+ const bt=e.target.closest('[data-export-text]');
+ if(bt){e.preventDefault();exporterTextePDF(bt.dataset.exportText).catch(()=>alert("L'export PDF n'a pas pu démarrer. Vérifie ta connexion puis réessaie."));return}
+ const bd=e.target.closest('[data-export-doc]');
+ if(bd){e.preventDefault();exporterDocPDF(bd.dataset.exportDoc).catch(()=>alert("L'export PDF n'a pas pu démarrer. Vérifie ta connexion puis réessaie."));return}
+});
 
-async function lisF(f,dit){if(/\.(txt|md)$/i.test(f.name))return await f.text();if(/\.docx$/i.test(f.name)){if(!window.mammoth)await lib(CDN+'mammoth/1.8.0/mammoth.browser.min.js');return(await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value}
-if(/\.pdf$/i.test(f.name)){if(!window.pdfjsLib){await lib(CDN+'pdf.js/3.11.174/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc=CDN+'pdf.js/3.11.174/pdf.worker.min.js'}const d=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,P=[];for(let i=1;i<=d.numPages;i++){if(i%5===1)dit(`Lecture de la page ${i} sur ${d.numPages}…`);const it=(await(await d.getPage(i)).getTextContent()).items;let y=null,l='';for(const z of it){const yy=z.transform[5];if(y!==null&&Math.abs(yy-y)>3){P.push(l);if(Math.abs(yy-y)>19)P.push('');l=''}l+=z.str;y=yy}P.push(l,'')}return P.join('\n').replace(/\n{3,}/g,'\n\n')}
-return await f.text()}
-const bilA=t=>{const l=lisA(t),f=l.filter(z=>z.err);return t.trim()?`${l.length} article${l.length>1?'s':''} reconnu${l.length>1?'s':''}. `+(f.length?'À corriger : '+f.slice(0,6).map(z=>z.r+' ('+z.err+')').join(' ; ')+(f.length>6?' ; et '+(f.length-6)+' autres':'')+'.':'Tout est en ordre.'):'Choisis le document de relecture corrigé, ou prends un article ci-dessous. Les passages surlignés sont entre crochets, et chaque passage a son explication, dans le même ordre.'};
-let enC=null,fichierSource=null;
-function gestion(){fichierSource=null;const el=$('gcorps');if(!proprio){const h=location.hostname.match(/^(.+)\.github\.io$/),pre=acces?.d||(h?h[1]+'/'+(location.pathname.split('/')[1]||h[1]+'.github.io'):'');
-if(acces&&etat==='Connexion…'){el.innerHTML='<p>Vérification de ton accès…</p>';return}
-el.innerHTML=`<h2>Se connecter</h2><p style="margin-top:8px">Entre ta clé d'accès GitHub pour gérer les ajouts. Dans cette version, les fichiers sont déposés dans le dépôt du site ; utilise une clé à permissions minimales et ne la partage pas. Une migration vers un stockage privé R2 nécessitera la configuration des services Cloudflare.</p><form id="gc"><label for="gcd">Dossier du site sur GitHub</label><input type="text" id="gcd" value="${E(pre)}" placeholder="ton-compte/adel" autocomplete="off" spellcheck="false"><label for="gck">Clé d'accès</label><input type="password" id="gck" autocomplete="off"><div class="row"><button class="btn f">Entrer</button></div></form><p class="nb" id="gcm" aria-live="polite">${etat==='cle'?'Ta clé a expiré. Crées-en une nouvelle sur GitHub.':etat==='erreur'?"La connexion n'a pas fonctionné. Réessaie.":''}</p>`;
-$('gc').onsubmit=async e=>{e.preventDefault();const d=$('gcd').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,''),k=$('gck').value.trim();if(!/^[\w.-]+\/[\w.-]+$/.test(d)||!k){$('gcm').textContent='Il faut le dossier (ton-compte/adel) et la clé.';return}acces={d,k};$('gcm').textContent='Connexion…';try{await entre();try{sessionStorage.setItem(AC,JSON.stringify(acces))}catch(x){}gestion()}catch(x){acces=null;$('gcm').textContent=x.s===401?"GitHub ne reconnaît pas cette clé.":x.s===404?"Ce dossier est introuvable avec cette clé. Vérifie son nom.":x.s===403?"Cette clé ne permet pas de modifier le site. Il lui faut le droit « Contents : Read and write ».":"La connexion n'a pas fonctionné. Vérifie ta connexion internet."}};return}
-const a=enC||{type:'code',rayon:'textes',niveau:'Licence 1'};const op=(l,v)=>l.map(z=>`<option value="${z[0]}" ${z[0]===v?'selected':''}>${z[1]}</option>`).join('');
-el.innerHTML=`<h2>${enC?'Modifier : '+E(a.titre):'Ajouter une ressource'}</h2><div class="deux"><div><label for="gk">C'est quoi ?</label><select id="gk">${op([['code','Un code, une loi ou un décret'],['decision','Une décision de justice'],['cours','Un cours complet (document intégral)'],['fiche','Une fiche de cours'],['revision','Une fiche de révision'],['methode','Une fiche de méthode'],['article','Un article de doctrine'],['support','Un autre document pédagogique'],['cas','Un cas pratique corrigé'],['quiz','Des questions de quiz'],['cartes','Des flashcards'],['annot','Un ou plusieurs articles expliqués'],['audio','Un audio (podcast, cours lu)']],a.type)}</select></div><div id="gl3"><label for="gx0">Nouveau ou remplacement ?</label><select id="gx0">${op([["","Un nouveau texte"],...D.biblio.flatMap(x=>x.l).filter(z=>!remp(z.k)||a.remplace===z.k).map(z=>[z.k,"Remplace : "+E(z.t)])],a.remplace||"")}</select></div><div id="gl1"><label for="gr">Où le ranger ?</label><select id="gr">${op(D.biblio.filter(b=>b.perso||b.k==='textes'||b.k==='communautaire').map(b=>[b.k,E(b.t)]),a.rayon||'textes')}</select></div><div id="gl2"><label for="gn">Pour qui ?</label><select id="gn">${op([['Licence 1','Licence 1'],['Licence 2','Licence 2'],['Méthodologie','Tout le monde'],...Object.values(L3).map(x=>[x[0],x[0]]),...nivs().map(k=>[E(LV[k][4]),LV[k][0]])],a.niveau)}</select></div></div>
-<label for="gi">Titre</label><input type="text" id="gi" value="${E(a.titre)}" placeholder="Exemple : Code du travail"><label for="gd">Une phrase de présentation</label><input type="text" id="gd" value="${E(a.desc)}"><div class="deux"><div><label for="gs">Matière ou juridiction (facultatif)</label><input type="text" id="gs" list="gmatieres" value="${E(a.type==="decision"?a.source:a.matiere||a.source)}" placeholder="Exemple : Droit des sociétés"><datalist id="gmatieres">${[...new Set(Object.values(D).filter(z=>z&&z.titre).map(z=>z.titre))].map(z=>`<option value="${E(z)}">`).join('')}</datalist></div><div><label for="gv">Date (facultatif)</label><input type="text" id="gv" value="${E(a.date)}"></div></div>
-<div><label for="gdom">Domaine juridique / classement</label><input type="text" id="gdom" list="gdomaines" value="${E(a.domaine||'')}" placeholder="Exemple : Droit pénal"><datalist id="gdomaines">${['Droit civil','Droit des obligations','Droit de la famille','Droit pénal','Procédure pénale','Procédure civile','Droit commercial','Droit des sociétés','Droit des sûretés','Droit du numérique','Droit administratif','Droit constitutionnel','Droit du travail','Droit fiscal','Droit international','Droit communautaire / OHADA','Méthodologie'].map(z=>`<option value="${E(z)}">`).join('')}</datalist></div>
-<div id="gl4"><label for="gmt">Matière de la décision</label><input type="text" id="gmt" list="gml" value="${E(a.type==="decision"?a.matiere:"")}" placeholder="Exemple : Droit de la famille"><datalist id="gml">${[...new Set(D.arrets.map(z=>z.m))].map(z=>`<option value="${E(z)}">`).join("")}</datalist></div><div id="gau" hidden><label for="gson">Le fichier audio</label><input type="file" id="gson" accept=".mp3,.m4a,.wav,.ogg,audio/*"><p class="aide">MP3 ou M4A, 25 Mo au maximum. Écoute-le en entier avant de l'ajouter.</p></div><label for="gf" id="glc">Le contenu</label><div class="dep" id="gz"><input type="file" id="gf" accept=".pdf,.docx,.doc,.pptx,.ppt,.xlsx,.xls,.odt,.rtf,.txt,.md"><p class="aide">PDF, Word, PowerPoint, Excel, OpenDocument ou texte. Le fichier original est conservé pour téléchargement. PDF et DOCX peuvent aussi être indexés en texte ; les autres formats restent téléchargeables même sans extraction.</p></div><div id="ge" hidden><div class="deux"><div><label for="gec">Prendre un article dans</label><select id="gec">${op(Object.entries(D.noms).filter(z=>CT[z[0]]),"cocc")}</select></div><div><label for="gen">Numéro</label><input type="text" id="gen" placeholder="Exemple : 96"></div></div><div class="row"><button type="button" class="btn" id="gep">Mettre cet article dans le cadre</button><button type="button" class="btn" id="ges">Surligner les mots sélectionnés</button></div></div><textarea id="gt" aria-label="Contenu" style="margin-top:14px"></textarea><p class="aide" id="ga"></p><div class="row"><button class="btn f" id="go">${enC?'Enregistrer les changements':'Ajouter au site'}</button>${enC?'<button id="gx">Annuler</button>':''}</div><p class="nb" id="gm" aria-live="polite"></p>
-<h2 style="margin-top:52px">Tes ajouts</h2><p style="margin-top:8px">Les textes juridiques et les autres ressources sont affichés dans deux listes indépendantes. Chaque liste comporte au maximum 15 entrées par page.</p><div class="adel-fold-zone" data-adel-fold-zone>${foldTools()}<details class="adel-fold"><summary><b>Textes juridiques ajoutés</b><small>${AJ.filter(z=>z.type==='code').length} texte(s)</small></summary><div data-adel-fold-content>${AJ.some(z=>z.type==='code')?pagerHtml(AJ.filter(z=>z.type==='code'),z=>`<li data-adel-page-row><span><b>${E(z.titre)}</b><br><small>${TYA[z.type]?.[0]||'Texte juridique'} · ${E(z.domaine||'')}</small></span><a href="#article-${E(z.remplace||'aj'+z.id)}">Voir</a><button data-mo="${z.id}">Modifier</button><button data-s="${z.id}">Retirer</button></li>`,'liste'):'<p>Aucun texte ajouté.</p>'}</div></details><details class="adel-fold"><summary><b>Autres ressources ajoutées</b><small>${AJ.filter(z=>z.type!=='code').length} ressource(s)</small></summary><div data-adel-fold-content>${AJ.some(z=>z.type!=='code')?pagerHtml(AJ.filter(z=>z.type!=='code'),z=>`<li data-adel-page-row><span><b>${E(z.titre)}</b><br><small>${TYA[z.type]?.[0]||''}</small></span><a href="#${z.type==='annot'?'bibliotheque-expliques':z.type==='quiz'||z.type==='cartes'?(z.niveau==='Licence 2'?'contrats-':'intro-')+z.type:'doc-'+z.id}">Voir</a><button data-mo="${z.id}">Modifier</button><button data-s="${z.id}">Retirer</button></li>`,'liste'):'<p>Aucune autre ressource ajoutée.</p>'}</div></details>
-<details class="adel-fold"><summary><b>Les rayons de la bibliothèque</b><small>${D.biblio.filter(b=>b.perso).length} rayon(s)</small></summary><div data-adel-fold-content><p style="margin:10px 0">Pour ranger l'UEMOA, la CEDEAO ou une autre organisation à part. Un rayon vide n'est visible que par toi.</p><ul class="liste">${D.biblio.filter(b=>b.perso).map(b=>`<li><span><b>${E(b.t)}</b><br><small>${titres(b).length} texte${titres(b).length>1?'s':''}</small></span><button data-rm="${b.k}">Modifier</button><button data-rs="${b.k}">Retirer</button></li>`).join('')}</ul><form id="fr"><div class="deux"><div><label for="rt">Nom du rayon</label><input type="text" id="rt" placeholder="Exemple : Les textes de l'UEMOA"></div><div><label for="rd">Une phrase de présentation</label><input type="text" id="rd" placeholder="Exemple : Le Traité, les règlements et les directives."></div></div><div class="row"><button class="btn f" id="rgo">Ajouter ce rayon</button></div></form><p class="nb" id="rm" aria-live="polite"></p></div></details><details class="adel-fold"><summary><b>Les niveaux</b><small>${nivs().length} niveau(x)</small></summary><div data-adel-fold-content><p style="margin:10px 0">Pour créer une Licence 3, un Master ou un autre niveau. Un niveau vide n'est visible que par toi.</p><ul class="liste">${nivs().map(k=>`<li><span><b>${LV[k][0]}</b><br><small>${resN(k).length} ressource(s)</small></span><button data-nm="${k}">Modifier</button><button data-ns="${k}">Retirer</button></li>`).join('')}</ul><form id="fnv"><div class="deux"><div><label for="nvt">Nom du niveau</label><input type="text" id="nvt" placeholder="Exemple : Licence 3"></div><div><label for="nvd">Une phrase de présentation</label><input type="text" id="nvd" placeholder="Exemple : Les matières de troisième année."></div></div><div class="row"><button class="btn f" id="nvgo">Ajouter ce niveau</button></div></form><p class="nb" id="nvm" aria-live="polite"></p></div></details></div><h2 style="margin-top:52px">Changer les textes du site</h2><p style="margin-top:10px">Pour un article de loi, ouvre-le dans la Bibliothèque et clique sur « Modifier cet article ». Pour tout le reste, touche le bouton « Modifier les textes » en bas de l'écran, puis le texte à changer, sur n'importe quelle page. ${Object.keys(MO).length?Object.keys(MO).length+' texte(s) modifié(s) pour le moment.':''}</p><p style="margin-top:40px"><button id="gdx">Me déconnecter de cet appareil</button></p>`;$('gdx').onclick=()=>{try{sessionStorage.removeItem(AC);localStorage.removeItem(AC)}catch(e){}location.reload()};
-initADeLPagination(el);const T=$('gt'),dit=x=>$('gm').textContent=x,aide=()=>{const k=$('gk').value;$('gl3').hidden=k!=='code';$('gl4').hidden=k!=='decision';$('gl1').hidden=k!=='code'||!!$('gx0').value;$('gl2').hidden=k==='code'||k==='decision'||k==='annot';$('ge').hidden=k!=='annot';const au=k==='audio';$('gau').hidden=!au;['glc','gz','gt','ga'].forEach(i=>$(i).hidden=au);if(k==='annot'&&!$('gi').value)$('gi').value='Articles expliqués';let h=k==='cours'?'Cours complet : ajoute le PDF ou le document intégral. Le fichier d’origine est conservé et consultable dans la bibliothèque. Tu peux aussi laisser le texte extrait pour permettre la recherche. Limite actuelle : 20 Mo par fichier.':k==='revision'?'Fiche de révision : support court et synthétique, à distinguer du cours complet.':k==='support'?'Autre document : support pédagogique, présentation, tableau, document Word ou fichier utile à la matière. Le fichier original sera conservé.':k==='annot'?(bilA(T.value)+' Tu peux regrouper plusieurs articles expliqués dans un même ajout : chaque bloc commence par « Article : COCC 96 » (ou le code et le numéro).'):k==='cas'?'Utilise exactement ces rubriques : « ## Énoncé », « ## Question juridique », « ## Corrigé ». Dans le corrigé, ajoute des sous-titres « ### Qualification des faits », « ### Problème de droit », « ### Règle applicable », « ### Application » et « ### Conclusion ». Le corrigé sera masqué jusqu’à ce que l’étudiant choisisse de l’afficher.':k==='quiz'?'Pour chaque question : une ligne « Q: » pour la question, « + » pour la bonne réponse, « - » pour chaque mauvaise, « = » pour l\'explication, et « N: 2 » pour le niveau (1 à 3).':k==='cartes'?'Pour chaque carte : une ligne « Q: » pour la question, une ligne « R: » pour la réponse.':k==='code'?'Écris chaque article sous la forme « Article 12 » sur sa propre ligne.':'Mise en forme : « # » devant un grand titre, « ## » devant un petit titre, « - » devant une puce, **deux étoiles** autour des mots en gras.';if(k==='code'&&T.value){const n=decoupe(T.value).filter(z=>z[0]!=='texte').length;h+=` ${n} article${n>1?'s':''} reconnu${n>1?'s':''}.`}$('ga').textContent=h};
-$('gep').onclick=async()=>{const c=$('gec').value,n=$('gen').value.trim();if(!n){dit('Indique le numéro de l\'article.');return}const deja=lisA(T.value).some(z=>z.c===c&&z.n===n);if(deja){dit('Cet article est déjà dans le cadre.');return}let z=annoDe(c,n);if(!z){try{const l=await textes(c),a=l.find(y=>y[0]===n);if(!a)throw 0;z={c,n,t:a[1].replace(/[\[\]]/g,''),x:[]}}catch(e){dit('Je ne trouve pas cet article.');return}}T.value=(T.value.trim()?T.value.trim()+'\n\n':'')+ecA([z]);T.scrollTop=1e7;dit(z.x.length?'Article ajouté avec ses explications actuelles.':'Article ajouté. Sélectionne des mots, puis clique sur « Surligner ».');aide()};$('ges').onclick=()=>{const v=T.value,a=T.selectionStart,b=T.selectionEnd,mot=v.slice(a,b).trim();const d=v.slice(0,a).toLowerCase().lastIndexOf('article :');if(!mot||/[\[\]\n]/.test(mot)||d<0){dit('Sélectionne d\'abord quelques mots dans le texte de l\'article.');return}const da=a+v.slice(a,b).indexOf(mot);let f=v.slice(b).search(/\narticle\s*:/i);f=f<0?v.length:b+f;const ex=v.slice(d,f).search(/\nexplications/i);if(ex<0||d+ex<b){dit('Les mots doivent être pris dans le texte de l\'article, au-dessus de « Explications ».');return}const k=(v.slice(d,da).match(/\[/g)||[]).length,haut=v.slice(0,da)+'['+mot+']'+v.slice(da+mot.length,d+ex),L=v.slice(d+ex+1,f).trimEnd().split('\n'),li=mot[0].toUpperCase()+mot.slice(1)+' : ';L.splice(1+k,0,li);const p=haut.length+1+L.slice(0,2+k).join('\n').length;T.value=haut+'\n'+L.join('\n')+(f<v.length?'\n':'')+v.slice(f);T.focus();T.setSelectionRange(p,p);dit('Écris l\'explication après les deux points.');aide()};$('gk').onchange=aide;$('gx0').onchange=()=>{const z=D.biblio.flatMap(x=>x.l).find(y=>y.k===$('gx0').value);if(z&&!$('gi').value)$('gi').value=z.t;aide()};T.onchange=T.onpaste=()=>setTimeout(aide,50);aide();if(enC&&enC.type!=='audio'){T.placeholder='Chargement…';corpsAj(enC.id).then(t=>{T.value=t;aide()})}
-const pr=async f=>{if(!f)return;const ex=(f.name.match(/\.([^.]+)$/)||[])[1]?.toLowerCase()||'';if(f.size>20*1024*1024){fichierSource=null;dit('Le fichier dépasse 20 Mo. Pour ce dépôt GitHub/Pages, utilise un fichier plus léger ou attends la migration vers le stockage R2.');return}dit('Lecture du fichier…');try{if(['pdf','docx','txt','md'].includes(ex)){const t=await lisF(f,dit);T.value=t.trim();dit(T.value.length<200?'Le fichier original sera conservé, mais peu de texte a été extrait. S’il s’agit d’un PDF scanné, le texte ne sera pas indexable.':'Texte extrait. Le fichier original sera également conservé. Relis le texte avant l\'ajout.')}else{T.value='';dit('Format conservé comme fichier original. Le contenu sera téléchargeable ; l’extraction de texte n’est pas prise en charge pour ce format.')}if(!$('gi').value)$('gi').value=f.name.replace(/\.\w+$/,'').replace(/_/g,' ');aide()}catch(e){T.value='';dit('Le fichier original sera conservé, mais son texte n\'a pas pu être extrait. Tu peux ajouter une description ou coller le texte manuellement.')}};
-$('gf').onchange=e=>{fichierSource=e.target.files[0]||null;pr(fichierSource)};$('gz').ondragover=e=>e.preventDefault();$('gz').ondrop=e=>{e.preventDefault();fichierSource=e.dataTransfer.files[0]||null;pr(fichierSource)};
-if($('gx'))$('gx').onclick=()=>{enC=null;gestion()};
-$('go').onclick=async()=>{const t=T.value.trim(),ti=$('gi').value.trim();const son=$('gk').value==='audio',fs=son?$('gson').files[0]:null;if(son){const ex=fs&&(fs.name.match(/\.(mp3|m4a|wav|ogg)$/i)||[])[1];if(!ti){dit('Donne un titre.');return}if(!fs&&!enC?.fichier){dit('Choisis le fichier audio.');return}if(fs&&!ex){dit('Il faut un fichier MP3, M4A, WAV ou OGG.');return}if(fs&&fs.size>25*1024*1024){dit('Ce fichier dépasse 25 Mo. Convertis-le en MP3 ou coupe-le en deux.');return}}else if(!ti||(!t&&!fichierSource&&!enC?.fichierOriginal&&!enC?.pdf)){dit(!ti?'Donne un titre.':'Ajoute un fichier ou colle du texte.');return}const k=$('gk').value;if((k==='quiz'||k==='cartes')&&nivs().some(z=>LV[z][4]===$('gn').value)){dit('Le quiz et les flashcards ne marchent que pour la L1 et la L2. Pour ce niveau, ajoute un cours, une fiche ou un audio.');return}if(['code','annot','cas','quiz','cartes'].includes(k)&&!t){dit('Ce type de ressource nécessite un contenu textuel.');return}if(k==='annot'){const l=lisA(t);if(!l.length||l.some(z=>z.err)){dit(l.length?'Corrige d\'abord les articles signalés sous le cadre.':'Aucun article reconnu. Chaque article commence par une ligne comme « Article : COCC 96 ».');aide();return}}if(k==='cas'&&!parseCas(t).valid){dit('Le cas pratique doit contenir les trois rubriques : ## Énoncé, ## Question juridique et ## Corrigé.');return}const id=enC?.id||'r'+Date.now().toString(36),rp=k==='code'?$('gx0').value:'',o={id,type:k,remplace:rp,rayon:$('gr').value,niveau:k==='code'||k==='decision'?'':$('gn').value,titre:ti,desc:$('gd').value.trim(),matiere:k==='decision'?$('gmt').value.trim():$('gs').value.trim(),domaine:$('gdom').value.trim(),source:k==='decision'?$('gs').value.trim():'',date:$('gv').value.trim(),pdf:enC?.pdf||null,fichierOriginal:enC?.fichierOriginal||null,originalNom:enC?.originalNom||null,mimeOriginal:enC?.mimeOriginal||null,texteDisponible:enC?.texteDisponible!==false,maj:Date.now()};
-$('go').disabled=true;dit(son?'Envoi de l\'audio… Ne ferme pas la page.':'Enregistrement…');try{if(son){if(fs){o.fichier=`ajouts/${id}.${fs.name.split('.').pop().toLowerCase()}`;await ecritB(o.fichier,await lit64(fs),'Audio : '+ti);SON[id]=URL.createObjectURL(fs);if(enC?.fichier&&enC.fichier!==o.fichier)await efface(enC.fichier).catch(()=>{})}else o.fichier=enC.fichier}else{
- if(t){await ecrit(`ajouts/${id}.txt`,t,'Contenu : '+ti);frais[id]=t;o.texteDisponible=true}else{o.texteDisponible=false;delete frais[id]}
- if(fichierSource){const ext=(fichierSource.name.match(/\.([^.]+)$/)||[])[1]?.toLowerCase()||'bin';if(fichierSource.size>20*1024*1024)throw new Error('Fichier trop volumineux : limite temporaire 20 Mo.');const chemin=`ajouts/${id}-original.${ext}`;await ecritB(chemin,await lit64(fichierSource),'Fichier original : '+ti);o.fichierOriginal=chemin;o.originalNom=fichierSource.name;o.mimeOriginal=fichierSource.type||'';o.pdf=ext==='pdf'?chemin:null;const ancien=enC?.fichierOriginal||enC?.pdf;if(ancien&&ancien!==chemin)await efface(ancien).catch(()=>{})}
- }await enreg(j=>{j.ajouts=j.ajouts.filter(z=>z.id!==id).concat(o);if(rp&&j.articles&&enC?.remplace!==rp)delete j.articles[rp]},'Ajout : '+ti);enC=null;T.value='';gestion();$('gm').textContent=`« ${ti} » est enregistré. Tout le monde le verra dans une à deux minutes.`}catch(e){$('go').disabled=false;dit("L'enregistrement n'a pas fonctionné. Vérifie ta connexion, puis réessaie.")}};
-let nk='';$('fnv').onsubmit=async e=>{e.preventDefault();const t=$('nvt').value.trim(),d=$('nvd').value.trim(),k=nk||'niv'+Date.now().toString(36),dis=x=>$('nvm').textContent=x;if(!t){dis('Donne un nom au niveau.');return}if(['Licence 1','Licence 2','Méthodologie','Bibliothèque',...nivs().filter(z=>z!==k).map(z=>LV[z][4])].some(z=>plat(z)===plat(t))){dis('Ce niveau existe déjà.');return}const av=nk?LV[k][4]:'';$('nvgo').disabled=true;dis('Enregistrement…');try{await enreg(j=>{j.niveaux||=[];const x=j.niveaux.find(z=>z.k===k);if(x)Object.assign(x,{t,d});else j.niveaux.push({k,t,d});if(av&&av!==t)j.ajouts.forEach(a=>{if(a.niveau===av){a.niveau=t;a.maj=Date.now()}})},'Niveau : '+t);if(!$('gt').value){gestion();$('nvm').textContent=`« ${t} » est enregistré.`}else{$('gn').add(new Option(t,t));dis(`« ${t} » est enregistré.`);$('nvgo').disabled=false}}catch(x){$('nvgo').disabled=false;dis("L'enregistrement n'a pas fonctionné. Vérifie ta connexion, puis réessaie.")}};
-let rk='';$('fr').onsubmit=async e=>{e.preventDefault();const t=$('rt').value.trim(),d=$('rd').value.trim(),k=rk||'z'+Date.now().toString(36);if(!t){$('rm').textContent='Donne un nom au rayon.';return}$('rgo').disabled=true;$('rm').textContent='Enregistrement…';try{await enreg(j=>{j.rayons||=[];const x=j.rayons.find(z=>z.k===k);if(x)Object.assign(x,{t,d});else j.rayons.push({k,t,d})},'Rayon : '+t);const g=$('gt').value;if(!g)gestion();else $('gr').innerHTML=D.biblio.filter(b=>b.perso||b.k==='textes'||b.k==='communautaire').map(b=>`<option value="${b.k}">${E(b.t)}</option>`).join('');$('rm').textContent=`« ${t} » est enregistré. Tu peux y ranger des textes.`;$('rgo').disabled=false}catch(x){$('rgo').disabled=false;$('rm').textContent="L'enregistrement n'a pas fonctionné. Vérifie ta connexion, puis réessaie."}};el.onclick=async e=>{const n1=e.target.closest('[data-nm]'),n2=e.target.closest('[data-ns]');if(n1){nk=n1.dataset.nm;$('nvt').value=LV[nk][4];const h=document.createElement('textarea');h.innerHTML=LV[nk][3];$('nvd').value=h.value;$('nvgo').textContent='Enregistrer ce niveau';$('nvt').focus();return}if(n2){const k=n2.dataset.ns,t=LV[k][4];if(resN(k).length){$('nvm').textContent='Ce niveau contient des ressources. Retire-les ou change leur niveau d\'abord.';return}if(!n2.dataset.ok){n2.dataset.ok=1;n2.textContent='Confirmer le retrait';return}try{await enreg(j=>{j.niveaux=(j.niveaux||[]).filter(z=>z.k!==k)},'Niveau retiré : '+t);gestion()}catch(x){$('nvm').textContent="Le retrait n'a pas fonctionné. Réessaie."}return}const q1=e.target.closest('[data-rm]'),q2=e.target.closest('[data-rs]');if(q1){const b=rayon(q1.dataset.rm);rk=b.k;$('rt').value=b.t;$('rd').value=b.d;$('rgo').textContent='Enregistrer ce rayon';$('rt').focus();return}if(q2){const b=rayon(q2.dataset.rs);if(titres(b).length){$('rm').textContent='Ce rayon contient des textes. Range-les ailleurs ou retire-les d\'abord.';return}if(!q2.dataset.ok){q2.dataset.ok=1;q2.textContent='Confirmer le retrait';return}try{await enreg(j=>{j.rayons=(j.rayons||[]).filter(z=>z.k!==b.k)},'Rayon retiré : '+b.t);gestion()}catch(x){$('rm').textContent="Le retrait n'a pas fonctionné. Réessaie."}return}const m=e.target.closest('[data-mo]'),s=e.target.closest('[data-s]');if(m){enC=AJ.find(z=>z.id===m.dataset.mo);gestion();scrollTo(0,0)}if(s){if(!s.dataset.ok){s.dataset.ok=1;s.textContent='Confirmer le retrait';return}const z=AJ.find(q=>q.id===s.dataset.s);try{dit('Retrait…');await enreg(j=>{j.ajouts=j.ajouts.filter(q=>q.id!==z.id)},'Retrait : '+z.titre);if(z.fichier)await efface(z.fichier).catch(()=>{});if(z.fichierOriginal)await efface(z.fichierOriginal).catch(()=>{});if(z.pdf&&z.pdf!==z.fichierOriginal)await efface(z.pdf).catch(()=>{});gestion();$('gm').textContent='Retiré. Le site sera à jour dans une à deux minutes.'}catch(e){dit("Le retrait n'a pas fonctionné. Réessaie.")}}}}
-addEventListener('hashchange',route);route(true);addEventListener('load',()=>{if(!/^#(methode|\w+-fiches)-\d/.test(location.hash))scrollTo(0,0)});
+let gNiv=null,gMat=null,gTyp=null,gRay=null,gEdit=null,gAj=null,gCas=null,gTexte=null,gExpl=null;
+function gestion(){
+const el=$('gcorps');
+if(!proprio){
+ el.innerHTML=`<p>${etat==='cle'?'La clé enregistrée a été révoquée ou refusée.':etat==='erreur'?'La vérification n\'a pas abouti. Vérifie ta connexion, puis réessaie.':'Connecte-toi avec ton identifiant et ta clé GitHub pour ajouter des documents, modifier les textes ou gérer les niveaux.'}</p><label for="gd">Dépôt (propriétaire/nom)</label><input type="text" id="gd" value="${acces?.d||'adel-etudiants/adel-etudiants.github.io'}"><label for="gk">Clé (fine-grained token, lecture et écriture sur Contents)</label><input type="password" id="gk" autocomplete="off"><div class="row"><button class="btn f" id="go">Connexion</button></div><p class="aide" id="gm" aria-live="polite"></p>`;
+ $('go').onclick=async()=>{const d=$('gd').value.trim(),k=$('gk').value.trim();if(!d||!k)return;$('gm').textContent='Vérification…';acces={d,k};try{await entre();sessionStorage.setItem(AC,JSON.stringify(acces))}catch(e){acces=null;$('gm').textContent=e.s===403?'Cette clé n\'a pas le droit d\'écrire sur le dépôt.':'Identifiant ou clé refusé.'}};
+ return;
+}
+const types=['audio','cours','fiche','revision','support','methode','article','decision','cas','quiz','cartes','annot','code'];
+const rayOptions=D.biblio.filter(b=>!b.perso&&b.k!=='jurisprudence'&&b.k!=='expliques').concat(D.biblio.filter(b=>b.perso));
+const nivOpts=Object.values(LV).map(v=>`<option value="${E(v[0])}">${E(v[0])}</option>`).join('');
+const matOpts=Object.values(MAT).map(v=>`<option value="${E(v[0])}">${E(v[0])}</option>`).join('');
+el.innerHTML=`
+<div class="row" style="margin-bottom:24px"><button class="btn" id="gdeco">Se déconnecter</button><button class="btn" id="gpub">Publier / actualiser</button><span class="aide" id="gmsg" aria-live="polite"></span></div>
+<section class="st" id="adel-add-block-panel">
+  <h2>Ajouter un bloc de texte</h2>
+  <p class="aide">Ajoute un paragraphe, un sous-titre ou un encadré directement dans une zone du site.</p>
+  <div class="deux">
+    <div><label for="adel-blk-key">Clé (facultatif)</label><input type="text" id="adel-blk-key" placeholder="Ex. l1-note-exam"></div>
+    <div><label for="adel-blk-tag">Type de bloc</label><select id="adel-blk-tag"><option value="p">Paragraphe (&lt;p&gt;)</option><option value="h3">Sous-titre (&lt;h3&gt;)</option><option value="blockquote">Encadré (&lt;blockquote&gt;)</option></select></div>
+  </div>
+  <label for="adel-blk-target">Sélecteur cible</label>
+  <input type="text" id="adel-blk-target" value="#ncorps" placeholder="Ex. #ncorps ou #apropos .ab">
+  <label for="adel-blk-text">Contenu du bloc</label>
+  <textarea id="adel-blk-text" style="min-height:110px" placeholder="Texte du bloc à ajouter…"></textarea>
+  <div class="row"><button type="button" class="btn f" id="adel-blk-save">Ajouter et enregistrer</button></div>
+  <p class="aide" id="adel-blk-msg" aria-live="polite"></p>
+</section>
+<section class="st">
+  <h2>Ajouter une ressource</h2>
+  <div class="deux">
+    <div><label for="gtype">Type</label><select id="gtype">${types.map(t=>`<option value="${t}">${TYA[t]?.[0]||t}</option>`).join('')}</select></div>
+    <div><label for="gniv">Niveau</label><select id="gniv"><option value="">—</option>${nivOpts}</select></div>
+  </div>
+  <div class="deux">
+    <div><label for="gmat">Matière</label><input type="text" id="gmat" list="gmat-list" placeholder="Ex. Droit des contrats"><datalist id="gmat-list">${matOpts}</datalist></div>
+    <div><label for="gdom">Domaine (bibliothèque)</label><input type="text" id="gdom" placeholder="Ex. Droit civil"></div>
+  </div>
+  <label for="gt">Titre</label><input type="text" id="gt">
+  <label for="gdesc">Description courte</label><input type="text" id="gdesc">
+  <div class="deux">
+    <div><label for="gsource">Source / Juridiction</label><input type="text" id="gsource"></div>
+    <div><label for="gdate">Date</label><input type="text" id="gdate"></div>
+  </div>
+  <div class="deux">
+    <div><label for="gray">Rayon (si texte de loi)</label><select id="gray">${rayOptions.map(r=>`<option value="${E(r.k)}">${E(r.t)}</option>`).join('')}</select></div>
+    <div><label for="gremp">Remplace un texte existant (clé)</label><input type="text" id="gremp" placeholder="Ex. cocc"></div>
+  </div>
+  <label for="gfich">Fichier (PDF, audio ou texte)</label><input type="file" id="gfich">
+  <label for="gtxt">Texte / contenu</label><textarea id="gtxt"></textarea>
+  <div class="row"><button class="btn f" id="gaj">Enregistrer la ressource</button></div>
+  <p class="aide" id="gajm" aria-live="polite"></p>
+</section>
+<section class="st" id="adel-masques-panel">
+  <h2>Blocs masqués</h2>
+  <ul class="liste" id="adel-masques-list"></ul>
+</section>
+<section class="st">
+  <h2>Ressources enregistrées (${AJ.length})</h2>
+  <ul class="liste" id="gliste">${AJ.map(a=>`<li><span><b>${E(a.titre)}</b> <small>${E(TYA[a.type]?.[0]||a.type)} · ${E(a.matiere||a.niveau||'')}</small></span><button data-supp="${E(a.id)}">Supprimer</button></li>`).join('')}</ul>
+</section>`;
+$('gdeco').onclick=()=>{sessionStorage.removeItem(AC);acces=null;proprio=false;db=null;location.hash='accueil';location.reload()};
+$('gpub').onclick=async()=>{$('gmsg').textContent='Actualisation…';try{await entre();$('gmsg').textContent='À jour.'}catch(e){$('gmsg').textContent='Erreur.'}};
+const paintMasques=()=>{const ul=$('adel-masques-list');if(!ul)return;const L=window.ADEL_MASQUES||[];ul.innerHTML=L.length?L.map((k,i)=>`<li><span>${E(k)}</span><button data-unmask="${i}">Réafficher</button></li>`).join(''):'<li><span>Aucun bloc masqué.</span></li>'};
+paintMasques();
+$('adel-masques-list').onclick=async e=>{const b=e.target.closest('[data-unmask]');if(!b)return;const idx=+b.dataset.unmask;window.ADEL_MASQUES.splice(idx,1);try{await enreg(j=>{j.masques=window.ADEL_MASQUES},'Bloc réaffiché')}catch(err){}window.adelApplMasques?.();paintMasques()};
+$('adel-blk-save').onclick=async()=>{
+  const key=($('adel-blk-key').value||'').trim()||('blk-'+Date.now());
+  const tag=$('adel-blk-tag').value||'p';
+  const target=($('adel-blk-target').value||'').trim()||'#ncorps';
+  const text=($('adel-blk-text').value||'').trim();
+  if(!text){$('adel-blk-msg').textContent='Le contenu du bloc est vide.';return}
+  window.ADEL_BLOCS=window.ADEL_BLOCS||[];
+  window.ADEL_BLOCS.push({key,tag,target,text});
+  window.adelApplBlocs?.();
+  $('adel-blk-msg').textContent='Enregistrement…';
+  try{
+    await enreg(j=>{j.blocsPerso=window.ADEL_BLOCS},'Ajout bloc '+key);
+    $('adel-blk-text').value='';
+    $('adel-blk-msg').textContent='Bloc ajouté et enregistré.';
+  }catch(err){
+    $('adel-blk-msg').textContent='Ajouté localement (erreur GitHub).';
+  }
+};
+$('gaj').onclick=async()=>{
+  const titre=$('gt').value.trim();if(!titre){$('gajm').textContent='Titre requis.';return}
+  const type=$('gtype').value,niveau=$('gniv').value,matiere=$('gmat').value.trim(),domaine=$('gdom').value.trim(),desc=$('gdesc').value.trim(),source=$('gsource').value.trim(),date=$('gdate').value.trim(),rayonK=$('gray').value,remplace=$('gremp').value.trim();
+  const f=$('gfich').files[0];let texte=$('gtxt').value;
+  const id='r'+Date.now().toString(36),maj=Date.now();
+  const item={id,type,titre,niveau,matiere,domaine,desc,source,date,rayon:rayonK,remplace,maj,texteDisponible:!!texte.trim()};
+  $('gajm').textContent='Enregistrement…';
+  try{
+    if(f){
+      const b64f=await lit64(f);
+      const ext=(f.name.split('.').pop()||'bin').toLowerCase();
+      const path=`ajouts/${id}.${ext}`;
+      await ecritB(path,b64f,'Fichier '+titre);
+      item.pdf=path;item.fichierOriginal=path;item.originalNom=f.name;
+      if(type==='audio')item.fichier=path;
+    }
+    if(texte.trim()){await ecrit(`ajouts/${id}.txt`,texte,'Texte '+titre);frais[id]=texte}
+    await enreg(j=>{j.ajouts.unshift(item)},'Ajout '+titre);
+    $('gajm').textContent='Ressource enregistrée.';
+    gestion();
+  }catch(e){$('gajm').textContent="Erreur lors de l'enregistrement."}
+};
+$('gliste').onclick=async e=>{const b=e.target.closest('[data-supp]');if(!b)return;const id=b.dataset.supp;const a=AJ.find(z=>z.id===id);if(!confirm('Supprimer « '+(a?.titre||id)+' » ?'))return;try{await enreg(j=>{j.ajouts=j.ajouts.filter(z=>z.id!==id)},'Suppression '+id);if(a?.texteDisponible)await efface(`ajouts/${id}.txt`).catch(()=>{});if(a?.fichierOriginal)await efface(a.fichierOriginal).catch(()=>{});gestion()}catch(err){alert('Erreur suppression.')}};
+}
+
+window.ADEL_BLOCS=window.ADEL_BLOCS||[];
+window.adelApplBlocs=function(){
+  document.querySelectorAll('[data-adel-custom-block]').forEach(n=>n.remove());
+  (window.ADEL_BLOCS||[]).forEach(b=>{
+    const host=document.querySelector(b.target||'#ncorps');
+    if(!host)return;
+    const tag=['p','h3','blockquote'].includes(b.tag)?b.tag:'p';
+    const el=document.createElement(tag);
+    el.dataset.adelCustomBlock=b.key||'blk';
+    el.style.margin='14px 0';
+    el.textContent=b.text||'';
+    host.appendChild(el);
+  });
+};
+window.ADEL_MASQUES=window.ADEL_MASQUES||[];
+window.adelApplMasques=function(){
+  document.querySelectorAll('[data-adel-masked]').forEach(el=>{el.removeAttribute('data-adel-masked');el.style.display=''});
+  const L=window.ADEL_MASQUES||[];if(!L.length)return;
+  const w=document.createTreeWalker(document.body,4),nodes=[];
+  while(w.nextNode())nodes.push(w.currentNode);
+  for(const n of nodes){
+    if(n.parentElement?.closest('script,style,textarea,input,select,#gestion,.outil,.edi'))continue;
+    const txt=norm(n.data);if(!txt)continue;
+    if(L.some(k=>txt===k||txt.startsWith(k)&&k.length>=36)){
+      const target=n.parentElement?.closest('p,li,h1,h2,h3,h4,blockquote,article,section,figure')||n.parentElement;
+      if(target&&!target.closest('#gestion,.outil,.edi')){target.dataset.adelMasked='1';target.style.display='none'}
+    }
+  }
+};
+
+addEventListener('hashchange',route);
+route(true);
 }
 </script>
-<style id="adel-theme-system">
-/* ADeL : thèmes visuels. Le thème Classique ne modifie aucune couleur d'origine. */
-html[data-adel-theme="ocean"] {
-  color-scheme: light;
-  --bg:#f1f7fb; --ink:#172d40; --soft:#526c80; --line:#cadce8;
-  --pane:#e2edf5; --link:#075d83; --red:#a92738;
-  --adel-card:#e0edf5; --adel-card-text:#172d40; --adel-accent:#176b91; --adel-accent-contrast:#ffffff;
-  --adel-hero:#dcebf4; --adel-section:#eaf2f7; --adel-leaf:#ffffff;
-  --adel-header:#ffe600; --adel-header-ink:#14121f;
-}
-html[data-adel-theme="academique"] {
-  color-scheme: light;
-  --bg:#f7f5f3; --ink:#292633; --soft:#625d69; --line:#ddd5d8;
-  --pane:#eee8eb; --link:#77384f; --red:#a1263e;
-  --adel-card:#eee5e9; --adel-card-text:#302631; --adel-accent:#75364e; --adel-accent-contrast:#ffffff;
-  --adel-hero:#eee8e8; --adel-section:#f0e9eb; --adel-leaf:#fffdfc;
-  --adel-header:#ffe600; --adel-header-ink:#14121f;
-}
-html[data-adel-theme="nuit"] {
-  color-scheme: dark;
-  --bg:#171a23; --ink:#f2f0f7; --soft:#c0bfd0; --line:#414657;
-  --pane:#252a38; --link:#c2b6ff; --red:#ff9298;
-  --adel-card:#2c3242; --adel-card-text:#f2f0f7; --adel-accent:#b7a8f5; --adel-accent-contrast:#171a23;
-  --adel-hero:#252b3a; --adel-section:#202533; --adel-leaf:#292f3e;
-  --adel-header:#ffe600; --adel-header-ink:#14121f;
-}
-
-/* Les variables générales sont raccordées aux variables natives du site. */
-html[data-adel-theme="ocean"] body,
-html[data-adel-theme="academique"] body,
-html[data-adel-theme="nuit"] body {
-  background:var(--bg); color:var(--ink);
-  --c:var(--adel-card); --ct:var(--adel-card-text);
-  --s:var(--adel-accent); --st:var(--adel-accent-contrast);
-}
-html[data-adel-theme="ocean"] body :is([data-m],.n1,.n2,.n3,.n4),
-html[data-adel-theme="academique"] body :is([data-m],.n1,.n2,.n3,.n4),
-html[data-adel-theme="nuit"] body :is([data-m],.n1,.n2,.n3,.n4) {
-  --c:var(--adel-card); --ct:var(--adel-card-text);
-  --s:var(--adel-accent); --st:var(--adel-accent-contrast);
-}
-
-/* Surfaces principales : les dimensions, polices et dispositions d'origine restent intactes. */
-html[data-adel-theme="ocean"] .hero,
-html[data-adel-theme="academique"] .hero,
-html[data-adel-theme="nuit"] .hero {background:var(--adel-hero); color:var(--ink);}
-html[data-adel-theme="ocean"] .leaf,
-html[data-adel-theme="academique"] .leaf,
-html[data-adel-theme="nuit"] .leaf {background:var(--adel-leaf); color:var(--ink);}
-html[data-adel-theme="ocean"] .leaf small,
-html[data-adel-theme="academique"] .leaf small,
-html[data-adel-theme="nuit"] .leaf small {color:var(--soft);}
-html[data-adel-theme="ocean"] .note,
-html[data-adel-theme="academique"] .note,
-html[data-adel-theme="nuit"] .note {color:var(--ink);}
-html[data-adel-theme="ocean"] .note b,
-html[data-adel-theme="academique"] .note b,
-html[data-adel-theme="nuit"] .note b {color:var(--red);}
-html[data-adel-theme="ocean"] .acc.t1,
-html[data-adel-theme="ocean"] .acc.t2,
-html[data-adel-theme="academique"] .acc.t1,
-html[data-adel-theme="academique"] .acc.t2,
-html[data-adel-theme="nuit"] .acc.t1,
-html[data-adel-theme="nuit"] .acc.t2 {background:var(--adel-section); color:var(--ink);}
-html[data-adel-theme="ocean"] .top,
-html[data-adel-theme="academique"] .top,
-html[data-adel-theme="nuit"] .top {background:var(--adel-card); color:var(--adel-card-text);}
-html[data-adel-theme="ocean"] .top .bul,
-html[data-adel-theme="academique"] .top .bul,
-html[data-adel-theme="nuit"] .top .bul {background:var(--adel-leaf); color:var(--ink);}
-html[data-adel-theme="ocean"] .top .bul::after,
-html[data-adel-theme="academique"] .top .bul::after,
-html[data-adel-theme="nuit"] .top .bul::after {border-left-color:var(--adel-leaf);}
-
-/* Les surlignages pédagogiques restent jaunes avec du texte sombre, quel que soit le thème. */
-html[data-adel-theme="ocean"] mark,
-html[data-adel-theme="academique"] mark,
-html[data-adel-theme="nuit"] mark {background:linear-gradient(179.4deg,transparent 12%,#ffee75 14%,#ffee75 90%,transparent 92%); color:#14121f;}
-html[data-adel-theme="ocean"] .top h1,
-html[data-adel-theme="academique"] .top h1,
-html[data-adel-theme="nuit"] .top h1,
-html[data-adel-theme="ocean"] .hero h1,
-html[data-adel-theme="academique"] .hero h1,
-html[data-adel-theme="nuit"] .hero h1 {color:#14121f;}
-html[data-adel-theme="ocean"] .art button,
-html[data-adel-theme="academique"] .art button,
-html[data-adel-theme="nuit"] .art button {color:#14121f;}
-html[data-adel-theme="ocean"] .card.b,
-html[data-adel-theme="academique"] .card.b,
-html[data-adel-theme="nuit"] .card.b,
-html[data-adel-theme="ocean"] .q .ok,
-html[data-adel-theme="academique"] .q .ok,
-html[data-adel-theme="nuit"] .q .ok {background:#ffee75!important; border-color:#e0c94d!important; color:#14121f!important;}
-
-/* Zones qui étaient blanches/noires en dur : adaptation sans toucher aux annotations ni au balisage. */
-html[data-adel-theme="ocean"] .top .bul,
-html[data-adel-theme="academique"] .top .bul {box-shadow:0 1px 0 #172d4018;}
-html[data-adel-theme="nuit"] .hero .btn.f {background:#ffe600; border-color:#ffe600; color:#14121f;}
-html[data-adel-theme="nuit"] .anno {background:#fdfdfd; color:#14121f;}
-html[data-adel-theme="nuit"] .anno>small,
-html[data-adel-theme="nuit"] .anno .pd {color:#51515e;}
-html[data-adel-theme="nuit"] .anno .pd a {color:#14121f;}
-html[data-adel-theme="nuit"] .txa .av {background:#393348; color:#f2f0f7;}
-html[data-adel-theme="nuit"] .cm {background:radial-gradient(#ffffff20 1.2px,transparent 1.3px) 0 0/26px 26px,#202533;}
-html[data-adel-theme="nuit"] .cmb button {background:#303647; color:#f2f0f7;}
-html[data-adel-theme="nuit"] .nd.n0 {background:#ffe600; color:#14121f;}
-html[data-adel-theme="nuit"] .nd {color:#f2f0f7;}
-
-/* Les formulaires suivent aussi la palette active. */
-html[data-adel-theme="ocean"] input,
-html[data-adel-theme="ocean"] select,
-html[data-adel-theme="ocean"] textarea,
-html[data-adel-theme="academique"] input,
-html[data-adel-theme="academique"] select,
-html[data-adel-theme="academique"] textarea,
-html[data-adel-theme="nuit"] input,
-html[data-adel-theme="nuit"] select,
-html[data-adel-theme="nuit"] textarea {background:var(--bg); color:var(--ink); border-color:var(--line);}
-html[data-adel-theme="ocean"] input::placeholder,
-html[data-adel-theme="academique"] input::placeholder,
-html[data-adel-theme="nuit"] input::placeholder {color:var(--soft); opacity:1;}
-
-/* Bouton Paramètres, juste à côté de la loupe existante. */
-html header .adel-settings-trigger {
-  align-self:center; order:4; flex:none; width:44px; height:44px; min-height:44px;
-  margin-left:8px; padding:0; border:2px solid #14121f; border-radius:50%;
-  background:#fff; color:#14121f; display:flex; align-items:center; justify-content:center;
-}
-html header .adel-settings-trigger svg {width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
-html header .adel-settings-trigger:hover {background:#f4f1df;}
-html header .adel-settings-trigger:focus-visible {outline:3px solid #14121f; outline-offset:3px;}
-@media(max-width:900px) {
-  html header .adel-settings-trigger {position:absolute; right:62px; top:14px; width:40px; height:40px; min-height:40px; margin:0;}
-}
-
-/* Fenêtre des paramètres : elle ne prend aucune place dans la page tant qu'elle est fermée. */
-.adel-settings-dialog {
-  width:min(620px,calc(100vw - 28px)); max-width:none; max-height:min(780px,calc(100dvh - 28px));
-  margin:auto; padding:clamp(18px,3.5vw,30px); overflow:auto;
-  border:1px solid var(--line); border-radius:20px; background:var(--bg); color:var(--ink);
-  box-shadow:0 24px 80px #0005;
-}
-.adel-settings-dialog::backdrop {background:#10121a99; backdrop-filter:blur(3px);}
-.adel-settings-head {display:flex; align-items:flex-start; gap:18px; justify-content:space-between;}
-.adel-settings-eyebrow {margin:0 0 7px; color:var(--soft); font:700 12px/1.2 Archivo,sans-serif; letter-spacing:.1em; text-transform:uppercase;}
-.adel-settings-head h2 {font-size:clamp(24px,4vw,32px); margin:0;}
-.adel-settings-intro {margin-top:10px; color:var(--soft); font-size:16px;}
-.adel-settings-close {flex:none; width:42px; min-height:42px; height:42px; padding:0; border:1px solid var(--line); border-radius:50%; background:var(--pane); color:var(--ink); font:400 28px/1 Arial,sans-serif;}
-.adel-theme-choices {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:24px;}
-.adel-theme-choice {width:100%; min-height:94px; display:grid; grid-template-columns:54px minmax(0,1fr) 18px; align-items:center; gap:12px; padding:12px; border:2px solid var(--line); border-radius:14px; background:var(--pane); color:var(--ink); text-align:left; font:inherit;}
-.adel-theme-choice:hover {border-color:var(--adel-choice-accent,var(--link));}
-.adel-theme-choice[aria-pressed="true"] {border-color:var(--adel-choice-accent,var(--link)); box-shadow:inset 0 0 0 1px var(--adel-choice-accent,var(--link));}
-.adel-theme-copy {display:grid; gap:4px;}
-.adel-theme-copy strong {font:800 15px/1.2 Archivo,sans-serif;}
-.adel-theme-copy small {font-size:13px; line-height:1.35; color:var(--soft);}
-.adel-theme-check {opacity:0; display:grid; place-items:center; width:19px; height:19px; border-radius:50%; background:var(--adel-choice-accent,var(--link)); color:#fff; font:700 12px/1 Arial,sans-serif;}
-.adel-theme-choice[aria-pressed="true"] .adel-theme-check {opacity:1;}
-.adel-theme-preview {width:54px; height:54px; position:relative; display:block; overflow:hidden; border:1px solid #0002; border-radius:11px; background:var(--preview-bg);}
-.adel-theme-preview i {position:absolute; left:0; right:0; top:0; height:13px; background:var(--preview-head);}
-.adel-theme-preview b {position:absolute; left:7px; right:7px; top:21px; height:7px; border-radius:4px; background:var(--preview-accent);}
-.adel-theme-preview em {position:absolute; left:7px; right:18px; top:34px; height:5px; border-radius:4px; background:var(--preview-line);}
-.adel-preview-classique {--preview-bg:#fbfaf5;--preview-head:#ffe600;--preview-accent:#14121f;--preview-line:#d9d5c7;}
-.adel-preview-ocean {--preview-bg:#f1f7fb;--preview-head:#ffe600;--preview-accent:#176b91;--preview-line:#cadce8;}
-.adel-preview-academique {--preview-bg:#f7f5f3;--preview-head:#ffe600;--preview-accent:#75364e;--preview-line:#ddd5d8;}
-.adel-preview-nuit {--preview-bg:#171a23;--preview-head:#ffe600;--preview-accent:#b7a8f5;--preview-line:#414657;}
-.adel-settings-foot {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 16px; margin-top:20px; padding-top:16px; border-top:1px solid var(--line);}
-.adel-settings-foot p {color:var(--soft); font-size:13px;}
-.adel-theme-reset {min-height:40px; padding:8px 12px; border:1px solid var(--line); border-radius:9px; background:transparent; color:var(--ink); font:700 13px/1.25 "Atkinson Hyperlegible",sans-serif;}
-@media(max-width:560px) {
-  .adel-theme-choices {grid-template-columns:minmax(0,1fr); gap:9px; margin-top:18px;}
-  .adel-theme-choice {min-height:78px;}
-  .adel-settings-foot {align-items:flex-start; flex-direction:column;}
-}
-@media(prefers-reduced-motion:no-preference) {
-  .adel-theme-choice,.adel-settings-close,.adel-theme-reset {transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease;}
-}
-</style>
-
-
-<script id="adel-theme-controller">
-(() => {
-  'use strict';
-  const KEY = 'adel-apparence-v1';
-  const names = {
-    classique: 'Classique ADeL',
-    ocean: 'Océan',
-    academique: 'Académique',
-    nuit: 'Nuit'
-  };
-  const root = document.documentElement;
-  const dialog = document.getElementById('adel-settings-dialog');
-  const openButton = document.getElementById('adel-settings-open');
-  const status = document.getElementById('adel-theme-status');
-  const choices = [...document.querySelectorAll('.adel-theme-choice[data-adel-theme-choice]')];
-
-  function readTheme() {
-    try {
-      const value = localStorage.getItem(KEY);
-      return Object.prototype.hasOwnProperty.call(names, value) ? value : 'classique';
-    } catch (_) {
-      return 'classique';
-    }
-  }
-
-  function applyTheme(theme, save = true) {
-    if (!Object.prototype.hasOwnProperty.call(names, theme)) theme = 'classique';
-    root.dataset.adelTheme = theme;
-    choices.forEach(button => {
-      const selected = button.dataset.adelThemeChoice === theme;
-      button.setAttribute('aria-pressed', selected ? 'true' : 'false');
-    });
-    if (status) status.textContent = `Thème « ${names[theme]} » sélectionné.`;
-    if (save) {
-      try { localStorage.setItem(KEY, theme); } catch (_) { /* Le thème reste actif pour cette visite. */ }
-    }
-  }
-
-  // Le thème initial reprend exactement les couleurs et le comportement existants.
-  applyTheme(readTheme(), false);
-
-  openButton?.addEventListener('click', () => {
-    if (!dialog) return;
-    if (typeof dialog.showModal === 'function') dialog.showModal();
-    else dialog.setAttribute('open', '');
-    dialog.querySelector('[aria-pressed="true"]')?.focus();
-  });
-
-  choices.forEach(button => {
-    button.addEventListener('click', () => applyTheme(button.dataset.adelThemeChoice));
-  });
-  dialog?.querySelector('[data-adel-theme-reset]')?.addEventListener('click', () => applyTheme('classique'));
-
-  dialog?.querySelectorAll('[data-adel-close]').forEach(button => {
-    button.addEventListener('click', () => {
-      if (typeof dialog.close === 'function') dialog.close();
-      else dialog.removeAttribute('open');
-      openButton?.focus();
-    });
-  });
-
-  dialog?.addEventListener('click', event => {
-    if (event.target === dialog) {
-      if (typeof dialog.close === 'function') dialog.close();
-      else dialog.removeAttribute('open');
-      openButton?.focus();
-    }
-  });
-})();
-</script>
-
-
-<style id="adel-mobile-tabs-audio-fixes">
-/* Utilitaire pour masquer la mascotte sur mobile si nécessaire */
-@media(max-width:768px){
-  .hide-on-mobile{display:none!important}
-}
-
-/* 3. Onglets du cours : flèches gauche/droite dynamiques et dégradés selon le défilement */
-.adel-tabs-wrapper{
-  position:relative;
-  display:block;
-  width:100%;
-}
-.adel-tabs-wrapper .tabs{
-  overflow-x:auto;
-  -webkit-overflow-scrolling:touch;
-  scrollbar-width:none;
-  scroll-behavior:smooth;
-  padding-inline:0;
-}
-.adel-tabs-wrapper .tabs::-webkit-scrollbar{display:none}
-
-/* Dégradés d'indication (gauche et droite) */
-.adel-tabs-wrapper::before,
-.adel-tabs-wrapper::after{
-  content:"";
-  position:absolute;
-  top:0;
-  bottom:0;
-  width:3.2rem;
-  pointer-events:none;
-  opacity:0;
-  transition:opacity .2s ease;
-  z-index:2;
-}
-.adel-tabs-wrapper::before{
-  left:0;
-  background:linear-gradient(to left,transparent,var(--v,#1f4fd0) 85%);
-}
-.adel-tabs-wrapper::after{
-  right:0;
-  background:linear-gradient(to right,transparent,var(--v,#1f4fd0) 85%);
-}
-html[data-adel-theme="ocean"] .adel-tabs-wrapper::before,
-html[data-adel-theme="academique"] .adel-tabs-wrapper::before,
-html[data-adel-theme="nuit"] .adel-tabs-wrapper::before{
-  background:linear-gradient(to left,transparent,var(--adel-card) 85%);
-}
-html[data-adel-theme="ocean"] .adel-tabs-wrapper::after,
-html[data-adel-theme="academique"] .adel-tabs-wrapper::after,
-html[data-adel-theme="nuit"] .adel-tabs-wrapper::after{
-  background:linear-gradient(to right,transparent,var(--adel-card) 85%);
-}
-.adel-tabs-wrapper.has-overflow-left::before{opacity:1}
-.adel-tabs-wrapper.has-overflow-right::after{opacity:1}
-
-/* Boutons fléchés gauche / droite */
-.adel-tabs-scroll-hint{
-  position:absolute;
-  top:50%;
-  transform:translateY(-50%);
-  z-index:3;
-  width:32px;
-  height:32px;
-  min-height:32px;
-  padding:0;
-  border-radius:999px;
-  border:1px solid rgba(0,0,0,.12);
-  background:#fff;
-  color:#14121f;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  font:800 22px/1 Archivo,sans-serif;
-  box-shadow:0 2px 10px rgba(0,0,0,.22);
-  cursor:pointer;
-}
-.adel-tabs-scroll-hint--left{left:6px}
-.adel-tabs-scroll-hint--right{right:6px}
-
-.adel-tabs-wrapper.has-overflow-left .adel-tabs-scroll-hint--left{
-  display:inline-flex;
-  animation:adelNudgeLeft 2s ease-in-out infinite;
-}
-.adel-tabs-wrapper.has-overflow-right .adel-tabs-scroll-hint--right{
-  display:inline-flex;
-  animation:adelNudgeRight 2s ease-in-out infinite;
-}
-
-@keyframes adelNudgeRight{
-  0%,100%{transform:translate(0,-50%)}
-  50%{transform:translate(3px,-50%)}
-}
-@keyframes adelNudgeLeft{
-  0%,100%{transform:translate(0,-50%)}
-  50%{transform:translate(-3px,-50%)}
-}
-@media(prefers-reduced-motion:reduce){
-  .adel-tabs-wrapper.has-overflow-left .adel-tabs-scroll-hint--left,
-  .adel-tabs-wrapper.has-overflow-right .adel-tabs-scroll-hint--right{
-    animation:none;
-  }
-}
-
-/* Sur grand écran (PC), quand tout tient dans la barre, on cache les flèches */
-@media(min-width:901px){
-  .adel-tabs-wrapper:not(.has-overflow-left):not(.has-overflow-right) .adel-tabs-scroll-hint{
-    display:none!important;
-  }
-}
-
-/* 4. Lecteur audio amélioré (carte, vitesses 1×/1.25×/1.5× et téléchargement) */
-.adel-audio-card--empty{
-  border-style:dashed;
-  border-left-style:solid;
-  border-left-color:var(--soft);
-  opacity:.92;
-}
-.adel-audio-badge--soon{
-  background:var(--bg);
-  color:var(--soft);
-  border:1px solid var(--line);
-}
-.adel-audio-card{
-  background:var(--pane);
-  border:1px solid var(--line);
-  border-left:4px solid var(--s);
-  border-radius:12px;
-  padding:16px 18px;
-  margin:0 0 16px;
-}
-.adel-audio-header{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  margin-bottom:6px;
-}
-.adel-audio-title{
-  margin:0;
-  font:800 17px/1.3 Archivo,sans-serif;
-  color:var(--ink);
-}
-.adel-audio-badge{
-  font:700 12px/1 Archivo,sans-serif;
-  color:var(--st);
-  background:var(--s);
-  padding:4px 9px;
-  border-radius:999px;
-}
-.adel-audio-desc{
-  display:block;
-  color:var(--soft);
-  font-size:15px;
-  margin-bottom:10px;
-}
-.adel-audio-player{
-  width:100%;
-  max-width:640px;
-  display:block;
-  margin:6px 0 8px;
-}
-.adel-audio-controls{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:8px;
-  margin-top:8px;
-}
-.adel-speed-btn{
-  min-height:34px;
-  padding:5px 11px;
-  font:700 13px/1 Archivo,sans-serif;
-  color:var(--ink);
-  background:var(--bg);
-  border:1.5px solid var(--line);
-  border-radius:7px;
-  cursor:pointer;
-}
-.adel-speed-btn:hover{border-color:var(--s)}
-.adel-speed-btn.is-active{
-  background:var(--s);
-  color:var(--st);
-  border-color:var(--s);
-}
-.adel-audio-download{
-  margin-left:auto;
-  font:700 14px/1.2 Archivo,sans-serif;
-  color:var(--link);
-  text-decoration:underline;
-  text-underline-offset:3px;
-}
-</style>
-<script id="adel-mobile-tabs-audio-controller">
-(() => {
-  'use strict';
-  // Flèches gauche / droite dynamiques sur les onglets du cours
-  const wrapper = document.getElementById('adelTabsWrapper');
-  const nav = document.getElementById('tabs');
-  const btnLeft = document.getElementById('adelTabsScrollLeft');
-  const btnRight = document.getElementById('adelTabsScrollRight');
-
-  function updateTabsOverflow() {
-    if (!wrapper || !nav) return;
-    const maxScroll = Math.max(0, nav.scrollWidth - nav.clientWidth);
-    const hasOverflow = maxScroll > 6;
-    const canScrollLeft = hasOverflow && nav.scrollLeft > 4;
-    const canScrollRight = hasOverflow && (maxScroll - nav.scrollLeft) > 4;
-    wrapper.classList.toggle('has-overflow-left', canScrollLeft);
-    wrapper.classList.toggle('has-overflow-right', canScrollRight);
-  }
-  window.adelUpdateTabsOverflow = updateTabsOverflow;
-
-  if (btnLeft && nav) {
-    btnLeft.addEventListener('click', () => {
-      nav.scrollBy({ left: -160, behavior: 'smooth' });
-    });
-  }
-  if (btnRight && nav) {
-    btnRight.addEventListener('click', () => {
-      nav.scrollBy({ left: 160, behavior: 'smooth' });
-    });
-  }
-  if (nav) {
-    nav.addEventListener('scroll', updateTabsOverflow, { passive: true });
-    if (typeof ResizeObserver === 'function') {
-      new ResizeObserver(updateTabsOverflow).observe(nav);
-    }
-  }
-  window.addEventListener('resize', updateTabsOverflow);
-  window.addEventListener('load', updateTabsOverflow);
-  window.addEventListener('hashchange', () => setTimeout(updateTabsOverflow, 80));
-  updateTabsOverflow();
-
-  // Contrôle de la vitesse audio sur toutes les cartes .adel-audio-card
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('.adel-speed-btn');
-    if (!btn) return;
-    const card = btn.closest('.adel-audio-card');
-    const audio = card?.querySelector('audio');
-    if (!audio) return;
-    const speed = parseFloat(btn.dataset.speed);
-    if (Number.isFinite(speed)) {
-      audio.playbackRate = speed;
-      card.querySelectorAll('.adel-speed-btn').forEach((b) => {
-        b.classList.toggle('is-active', b === btn);
-      });
-    }
-  });
-})();
-</script>
-
-
-<style id="adel-v5-styles">
-.adel-v5-panel{margin:22px 0;padding:18px;border:1px solid rgba(0,0,0,.12);border-radius:14px;background:rgba(255,255,255,.72)}
-.adel-v5-panel h3{margin:0 0 8px;font-size:18px}
-.adel-v5-panel .adel-v5-sub{font-size:13px;opacity:.75;margin:0 0 12px}
-.adel-v5-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
-.adel-v5-row select,.adel-v5-row input[type=text],.adel-v5-panel textarea{padding:8px 10px;border:1px solid rgba(0,0,0,.2);border-radius:8px;font-family:inherit;font-size:14px;background:#fff}
-.adel-v5-panel textarea{width:100%;min-height:90px;box-sizing:border-box}
-.adel-v5-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#f3f4f6;border:1px solid rgba(0,0,0,.12);font-size:13px;margin:3px}
-.adel-v5-chip button{border:0;background:none;color:#a12622;font-weight:700;cursor:pointer;padding:0 2px}
-.adel-v5-branch{border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:10px;margin:8px 0;background:#fff}
-.adel-v5-hidden{display:none!important}
-.adel-v5-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:#e6f4ea;color:#137333;margin-left:6px}
-</style>
-<script id="adel-v5-backoffice">
-(function(){
-  window.ADEL_MASQUES = window.ADEL_MASQUES || [];
-  window.ADEL_CM = window.ADEL_CM || {};
-
-  // 1) Application des blocs masqués
-  window.adelApplMasques = function(){
-    document.querySelectorAll('.adel-v5-hidden').forEach(el => el.classList.remove('adel-v5-hidden'));
-    const list = window.ADEL_MASQUES || [];
-    if(!list.length) return;
-    const set = new Set(list.map(s => String(s).trim()).filter(Boolean));
-    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    const hits = [];
-    while(w.nextNode()){
-      const n = w.currentNode;
-      if(!n.data || !n.data.trim()) continue;
-      if(n.parentElement && n.parentElement.closest('#gestion,#out,.edi,.adel-v5-panel')) continue;
-      const t = n.data.replace(/\s+/g,' ').trim().slice(0,220);
-      if(set.has(t)) hits.push(n.parentElement);
-    }
-    hits.forEach(el => {
-      if(!el) return;
-      const blk = el.closest('li,p,h3,h4,article,details,.card,.adel-audio-card') || el;
-      blk.classList.add('adel-v5-hidden');
-    });
-  };
-
-  // 2) Application des cartes mentales personnalisées
-  window.adelApplCM = function(){
-    const cm = window.ADEL_CM || {};
-    Object.keys(cm).forEach(k => {
-      if(typeof D !== 'undefined' && D[k] && Array.isArray(cm[k])){
-        D[k].carte = cm[k];
-      }
-    });
-  };
-
-  // Helper liste des matières disponibles
-  function getMatList(){
-    const res = [];
-    if(typeof D !== 'undefined'){
-      if(D.intro) res.push(['intro', D.intro.titre || 'Introduction au droit (L1)']);
-      if(D.contrats) res.push(['contrats', D.contrats.titre || 'Droit des contrats (L2)']);
-    }
-    if(typeof MAT !== 'undefined'){
-      Object.keys(MAT).forEach(k => {
-        if(!res.some(x => x[0] === k)){
-          res.push([k, (typeof D !== 'undefined' && D[k]?.titre) || MAT[k][0] || k]);
-        }
-      });
-    }
-    return res;
-  }
-
-  // 3) Injection des 3 nouveaux modules dans #gestion
-  function mountGestionPanels(){
-    const g = document.getElementById('gestion');
-    if(!g || document.getElementById('adel-v5-root')) return;
-    const root = document.createElement('div');
-    root.id = 'adel-v5-root';
-    root.innerHTML = `
-      <div class="adel-v5-panel" id="adel-masques-panel">
-        <h3>Blocs masqués / supprimés <span class="adel-v5-badge">Réversible</span></h3>
-        <p class="adel-v5-sub">Les blocs masqués via « Modifier les textes » apparaissent ici. Clique sur <b>×</b> pour les réafficher.</p>
-        <div id="adel-masques-list"></div>
-      </div>
-
-      <div class="adel-v5-panel" id="adel-mm-editor">
-        <h3>Éditeur visuel de carte mentale</h3>
-        <p class="adel-v5-sub">Sélectionne une matière, ajoute/modifie ses branches sans écrire de code, puis enregistre dans <code>ajouts.json</code>.</p>
-        <div class="adel-v5-row">
-          <select id="adel-mm-mat"></select>
-          <button type="button" class="btn" id="adel-mm-add">+ Ajouter une branche</button>
-          <button type="button" class="btn f" id="adel-mm-save">Enregistrer la carte mentale</button>
-        </div>
-        <div id="adel-mm-branches"></div>
-        <p class="aide" id="adel-mm-msg" aria-live="polite"></p>
-      </div>
-
-      <div class="adel-v5-panel" id="adel-io-panel">
-        <h3>Import / Export rapide (JSON)</h3>
-        <p class="adel-v5-sub">Sauvegarde ou importe tes contenus (<code>ajouts</code>, <code>masques</code>, <code>cartesMentales</code>) en un clic.</p>
-        <div class="adel-v5-row">
-          <button type="button" class="btn" id="adel-io-export">Exporter ajouts.json</button>
-          <label class="btn" style="cursor:pointer">Importer un fichier .json<input type="file" id="adel-io-file" accept=".json,application/json" hidden></label>
-        </div>
-        <textarea id="adel-io-text" placeholder='Colle ici un JSON { "ajouts": [...], "masques": [...], "cartesMentales": {...} }'></textarea>
-        <div class="adel-v5-row">
-          <button type="button" class="btn f" id="adel-io-import">Appliquer le JSON collé</button>
-        </div>
-        <p class="aide" id="adel-io-msg" aria-live="polite"></p>
-      </div>
-    `;
-    g.appendChild(root);
-
-    renderMasques();
-    initMMEditor();
-    initIOPanel();
-  }
-
-  function renderMasques(){
-    const box = document.getElementById('adel-masques-list');
-    if(!box) return;
-    const list = window.ADEL_MASQUES || [];
-    if(!list.length){
-      box.innerHTML = '<small style="opacity:.7">Aucun bloc masqué pour l’instant.</small>';
-      return;
-    }
-    box.innerHTML = list.map((txt, idx) =>
-      `<span class="adel-v5-chip"><span>${String(txt).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])).slice(0,70)}${txt.length>70?'…':''}</span><button type="button" data-unhide="${idx}" title="Réafficher ce bloc">×</button></span>`
-    ).join('');
-    box.querySelectorAll('[data-unhide]').forEach(btn => {
-      btn.onclick = async () => {
-        const i = Number(btn.dataset.unhide);
-        const removed = list[i];
-        window.ADEL_MASQUES = list.filter((_, k) => k !== i);
-        renderMasques();
-        window.adelApplMasques();
-        if(typeof enreg === 'function'){
-          try{ await enreg(j => { j.masques = (j.masques||[]).filter(x => x !== removed); }, 'Bloc réaffiché'); }catch(e){}
-        }
-      };
-    });
-  }
-
-  function initMMEditor(){
-    const sel = document.getElementById('adel-mm-mat');
-    const brBox = document.getElementById('adel-mm-branches');
-    const msg = document.getElementById('adel-mm-msg');
-    if(!sel || !brBox) return;
-
-    const mats = getMatList();
-    sel.innerHTML = mats.map(([k,t]) => `<option value="${k}">${t}</option>`).join('');
-
-    let working = [];
-    function loadMat(k){
-      const existing = (window.ADEL_CM && window.ADEL_CM[k]) || (typeof D !== 'undefined' && D[k]?.carte) || [];
-      working = JSON.parse(JSON.stringify(Array.isArray(existing) ? existing : []));
-      draw();
-    }
-
-    function draw(){
-      if(!working.length){
-        brBox.innerHTML = '<small style="opacity:.7">Aucune branche définie. Clique sur « + Ajouter une branche ».</small>';
-        return;
-      }
-      brBox.innerHTML = working.map((b, i) => {
-        const title = typeof b === 'string' ? b : (b.t || b.titre || (Array.isArray(b) ? b[0] : ''));
-        const leaves = Array.isArray(b?.s || b?.sous) ? (b.s || b.sous) : (Array.isArray(b) && Array.isArray(b[1]) ? b[1] : []);
-        const leafTxt = leaves.map(x => typeof x === 'string' ? x : (x.t || x.titre || JSON.stringify(x))).join('\n');
-        return `<div class="adel-v5-branch" data-bi="${i}">
-          <div class="adel-v5-row">
-            <input type="text" class="mm-title" value="${String(title).replace(/"/g,'&quot;')}" placeholder="Titre de la branche" style="flex:1">
-            <button type="button" class="mm-del" style="color:#a12622">Supprimer</button>
-          </div>
-          <textarea class="mm-leaves" placeholder="Sous-branches / feuilles (une par ligne)" style="min-height:64px">${String(leafTxt).replace(/</g,'&lt;')}</textarea>
-        </div>`;
-      }).join('');
-      brBox.querySelectorAll('.mm-del').forEach(btn => {
-        btn.onclick = () => {
-          const idx = Number(btn.closest('.adel-v5-branch').dataset.bi);
-          syncFromDOM();
-          working.splice(idx, 1);
-          draw();
-        };
-      });
-    }
-
-    function syncFromDOM(){
-      const cards = brBox.querySelectorAll('.adel-v5-branch');
-      working = Array.from(cards).map(c => ({
-        t: c.querySelector('.mm-title').value.trim(),
-        s: c.querySelector('.mm-leaves').value.split('\n').map(l => l.trim()).filter(Boolean)
-      })).filter(b => b.t);
-    }
-
-    sel.onchange = () => loadMat(sel.value);
-    document.getElementById('adel-mm-add').onclick = () => {
-      syncFromDOM();
-      working.push({t: 'Nouvelle branche', s: ['Point clé 1', 'Point clé 2']});
-      draw();
-    };
-    document.getElementById('adel-mm-save').onclick = async () => {
-      syncFromDOM();
-      const k = sel.value;
-      window.ADEL_CM[k] = working;
-      window.adelApplCM();
-      msg.textContent = 'Enregistrement…';
-      if(typeof enreg === 'function' && typeof proprio !== 'undefined' && proprio){
-        try{
-          await enreg(j => { j.cartesMentales = j.cartesMentales || {}; j.cartesMentales[k] = working; }, 'Carte mentale : ' + k);
-          msg.textContent = 'Carte mentale enregistrée sur GitHub.';
-        }catch(e){
-          msg.textContent = 'Erreur GitHub : modifications gardées localement pour cette session.';
-        }
-      } else {
-        msg.textContent = 'Appliqué localement. Connecte ta clé GitHub dans #gestion pour publier.';
-      }
-    };
-    if(mats.length) loadMat(sel.value);
-  }
-
-  function initIOPanel(){
-    const txt = document.getElementById('adel-io-text');
-    const msg = document.getElementById('adel-io-msg');
-    document.getElementById('adel-io-export').onclick = () => {
-      const data = {
-        ajouts: (typeof AJ !== 'undefined' ? AJ : []),
-        masques: window.ADEL_MASQUES || [],
-        cartesMentales: window.ADEL_CM || {}
-      };
-      const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'ajouts-export.json';
-      a.click();
-      msg.textContent = 'Export téléchargé (ajouts-export.json).';
-    };
-    document.getElementById('adel-io-file').onchange = e => {
-      const f = e.target.files?.[0];
-      if(!f) return;
-      const r = new FileReader();
-      r.onload = () => { txt.value = r.result; msg.textContent = 'Fichier chargé. Clique sur « Appliquer le JSON collé ».'; };
-      r.readAsText(f);
-    };
-    document.getElementById('adel-io-import').onclick = async () => {
-      try{
-        const j = JSON.parse(txt.value);
-        if(Array.isArray(j.masques)) window.ADEL_MASQUES = j.masques;
-        if(j.cartesMentales && typeof j.cartesMentales === 'object') window.ADEL_CM = j.cartesMentales;
-        if(typeof recoit === 'function') recoit(j.ajouts || null, j.textes || null, j.textesIndependants || null);
-        window.adelApplMasques();
-        window.adelApplCM();
-        renderMasques();
-        if(typeof enreg === 'function' && typeof proprio !== 'undefined' && proprio){
-          await enreg(d => {
-            if(Array.isArray(j.ajouts)) d.ajouts = j.ajouts;
-            if(Array.isArray(j.masques)) d.masques = j.masques;
-            if(j.cartesMentales) d.cartesMentales = j.cartesMentales;
-            if(j.textes) d.textes = j.textes;
-          }, 'Import JSON');
-          msg.textContent = 'JSON importé et publié sur GitHub.';
-        } else {
-          msg.textContent = 'JSON appliqué localement (prévisualisation).';
-        }
-      }catch(err){
-        msg.textContent = 'JSON invalide : ' + err.message;
-      }
-    };
-  }
-
-  // Montage automatique à l'ouverture de #gestion et au chargement
-  const check = () => {
-    window.adelApplMasques();
-    if(location.hash.startsWith('#gestion')) mountGestionPanels();
-  };
-  window.addEventListener('hashchange', () => setTimeout(check, 60));
-  document.addEventListener('DOMContentLoaded', () => setTimeout(check, 120));
-  setTimeout(check, 200);
-})();
-</script>
-
 </body></html>

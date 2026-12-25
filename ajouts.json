@@ -4,5 +4,19 @@
   "Le fondateur": "Origine et valeurs",
   "est titulaire d'une licence en droit des affaires. Il a ensuite suivi un parcours master en droit des affaires, option droit du numérique, puis un parcours MBA en fiscalité.": "est un éternel apprenti-juriste soucieux d'aider ses confrères. Cette plateforme vise à servir tous les étudiants en droit au Sénégal sans distinction d'origines ni de spécialités. Elle accueille la contribution de doctorants, de praticiens et autres spécialistes du Droit afin de produire la ressource la plus fiable et la plus accessible possible."
  },
- "ajouts": []
+ "ajouts": [
+  {
+   "id": "rmy29o1k7",
+   "type": "code",
+   "remplace": "constitution",
+   "rayon": "textes",
+   "niveau": "",
+   "titre": "Constitution de la République du Sénégal",
+   "desc": "",
+   "matiere": "",
+   "source": "",
+   "date": "",
+   "maj": 1798159380199
+  }
+ ]
 }

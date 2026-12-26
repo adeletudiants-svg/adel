@@ -712,7 +712,7 @@ const ecritB=async(p,c,msg)=>{await gh('/contents/'+p,{method:'PUT',body:JSON.st
 const lit=async()=>{try{return JSON.parse(await(await gh('/contents/ajouts.json',{brut:1})).text())}catch(e){if(e.s===404)return{textes:{},ajouts:[]};throw e}};
 const enreg=async(f,msg)=>{const j=await lit();j.ajouts||=[];j.textes||={};f(j);await ecrit('ajouts.json',JSON.stringify(j,null,1),msg);AR=j.articles||{};fusR(j.rayons);fusN(j.niveaux);window.ADEL_MASQUES=j.masques||[];window.ADEL_CM=j.cartesMentales||{};window.ADEL_BLOCS=j.blocsPerso||[];recoit(j.ajouts.map(a=>({...a,texte:frais[a.id]||''})),j.textes,j.textesIndependants);window.adelApplBlocs?.();window.adelApplMasques?.();window.adelApplCM?.()};
 const frais={};
-const outils=()=>{if(!$('out'))document.body.insertAdjacentHTML('beforeend','<div class="outil" id="out"><a href="#gestion">Gérer le site</a><button id="bed">Modifier les textes</button></div>');$('bed').onclick=()=>{const on=document.body.classList.toggle('edite');$('bed').textContent=on?'Terminer':'Modifier les textes';$('out').firstChild.textContent=on?'Touche un texte pour le changer':'Gérer le site'}};
+const outils=()=>{if(!$('out'))document.body.insertAdjacentHTML('beforeend','<div class="outil" id="out"><a href="#gestion">Gérer le site</a><button id="bed">Modifier les textes</button><button id="bblk" hidden>+ Ajouter un bloc</button></div>');$('bed').onclick=()=>{const on=document.body.classList.toggle('edite');$('bed').textContent=on?'Terminer':'Modifier les textes';$('bblk').hidden=!on;$('bblk').onclick=()=>ouvreBloc();$('out').firstChild.textContent=on?'Touche un texte pour le changer':'Gérer le site'}};
 const entre=async()=>{const p=await(await gh('')).json();if(!p.permissions?.push){const e=new Error('droits');e.s=403;throw e}const j=await lit();db=1;proprio=true;etat='ok';AR=j.articles||{};fusR(j.rayons);fusN(j.niveaux);window.ADEL_MASQUES=j.masques||[];window.ADEL_CM=j.cartesMentales||{};window.ADEL_BLOCS=j.blocsPerso||[];recoit(j.ajouts||[],j.textes||{},j.textesIndependants||{});window.adelApplBlocs?.();window.adelApplMasques?.();window.adelApplCM?.();outils();rafr()};
 if(acces)entre().catch(e=>{etat=e.s===401?'cle':'erreur';rafr()});else etat='absent';
 const ouvreA=async(c,n)=>{const T=await brut(c),o=T.find(a=>a[0]===n),m=AR[c]?.[n];if(!o)return;const el=document.createElement('div');el.className='edi';el.innerHTML=`<div role="dialog" aria-modal="true" aria-label="Modifier cet article"><h2 style="font-size:24px">${E(CT[c].t)}${n==='texte'?'':', article '+nomA(n)}</h2><label for="eat">Titre de l'article (facultatif)</label><input type="text" id="eat" value="${E(m?.t??o[3])}"><label for="eax">Texte</label><textarea id="eax" style="min-height:240px"></textarea><label for="ean">Note sous l'article (facultatif)</label><input type="text" id="ean" value="${E(m?.n??o[2])}" placeholder="Exemple : modifié par la loi du…"><p class="aide" id="eam" aria-live="polite">Le PDF à télécharger et l'article expliqué gardent leur propre texte.</p><div class="row"><button class="btn f" id="eao">Enregistrer</button>${m?'<button id="ear">Remettre le texte d\'origine</button>':''}<button id="eaa">Annuler</button></div></div>`;document.body.append(el);$('eax').value=m?.x??o[1];$('eax').focus();
@@ -723,7 +723,11 @@ const ouvreInstance=el=>{const key=el.dataset.adelInstance,initial=MOI[key]??el.
 const ouvreE=n=>{const o=n._o??norm(n.data),el=document.createElement('div');el.className='edi';el.innerHTML='<div role="dialog" aria-modal="true" aria-label="Modifier ce texte"><h2 style="font-size:24px">Modifier ce texte</h2><textarea id="edt"></textarea><p class="aide" id="edm" aria-live="polite">Le même texte sera changé partout où il apparaît sur le site.</p><div class="row"><button class="btn f" id="edo">Enregistrer</button>'+(n._o?'<button id="edr">Remettre le texte d\'origine</button>':'')+'<button id="edm-hide" style="color:#a12622;border-color:#d99a98">Masquer / Supprimer ce bloc</button><button id="eda">Annuler</button></div></div>';document.body.append(el);const t=$('edt');t.value=norm(n.data);t.focus();
 const fin=async g=>{const m={...MO};if(g==null||norm(g)===o)delete m[o];else m[o]=norm(g);$('edm').textContent='Enregistrement…';try{await enreg(j=>{if(m[o]==null)delete j.textes[o];else j.textes[o]=m[o]},'Texte du site modifié');el.remove()}catch(e){$('edm').textContent="L'enregistrement n'a pas fonctionné. Vérifie ta connexion, puis réessaie."}};
 $('edo').onclick=()=>{if(norm(t.value))fin(t.value)};const _bh=$('edm-hide');if(_bh)_bh.onclick=async()=>{if(!confirm('Masquer ce bloc sur le site ? (Tu pourras le réafficher à tout moment depuis #gestion.)'))return;$('edm').textContent='Masquage en cours…';const key=norm(n._o??n.data).slice(0,220);window.ADEL_MASQUES=window.ADEL_MASQUES||[];if(!window.ADEL_MASQUES.includes(key))window.ADEL_MASQUES.push(key);try{await enreg(j=>{j.masques=j.masques||[];if(!j.masques.includes(key))j.masques.push(key)},'Bloc masqué');window.adelApplMasques?.();el.remove()}catch(e){window.adelApplMasques?.();el.remove();alert('Masqué localement (enregistre ta clé GitHub dans #gestion pour sauvegarder en ligne).')}}; $('eda').onclick=()=>el.remove();if($('edr'))$('edr').onclick=()=>fin(null);el.onkeydown=e=>{if(e.key==='Escape')el.remove()}};
-document.addEventListener('click',e=>{if(!document.body.classList.contains('edite')||e.target.closest('.outil,.edi,header')&&!e.target.closest('.ruban'))return;const tx=e.target.closest('[data-ar]');if(tx){e.preventDefault();e.stopPropagation();ouvreA(...tx.dataset.ar.split('|'));return}const instance=e.target.closest('[data-adel-instance]');if(instance){e.preventDefault();e.stopPropagation();ouvreInstance(instance);return}e.preventDefault();e.stopPropagation();if(e.target.closest(HORS))return;let n=null;const p=document.caretPositionFromPoint?.(e.clientX,e.clientY),q=p?p.offsetNode:document.caretRangeFromPoint?.(e.clientX,e.clientY)?.startContainer;if(q?.nodeType===3&&norm(q.data)&&e.target.contains(q))n=q;else{const w=document.createTreeWalker(e.target,4);while(w.nextNode())if(norm(w.currentNode.data)){n=w.currentNode;break}}if(n&&!n.parentElement.closest(HORS))ouvreE(n)},true);
+document.addEventListener('click',e=>{if(!document.body.classList.contains('edite')||e.target.closest('.outil,.edi,header')&&!e.target.closest('.ruban'))return;const bl=e.target.closest('[data-adel-custom-block]');if(bl){e.preventDefault();e.stopPropagation();ouvreBloc(bl.dataset.adelCustomBlock);return}const tx=e.target.closest('[data-ar]');if(tx){e.preventDefault();e.stopPropagation();ouvreA(...tx.dataset.ar.split('|'));return}const instance=e.target.closest('[data-adel-instance]');if(instance){e.preventDefault();e.stopPropagation();ouvreInstance(instance);return}e.preventDefault();e.stopPropagation();if(e.target.closest(HORS))return;let n=null;const p=document.caretPositionFromPoint?.(e.clientX,e.clientY),q=p?p.offsetNode:document.caretRangeFromPoint?.(e.clientX,e.clientY)?.startContainer;if(q?.nodeType===3&&norm(q.data)&&e.target.contains(q))n=q;else{const w=document.createTreeWalker(e.target,4);while(w.nextNode())if(norm(w.currentNode.data)){n=w.currentNode;break}}if(n&&!n.parentElement.closest(HORS))ouvreE(n)},true);
+const ouvreBloc=cle=>{const b=(window.ADEL_BLOCS||[]).find(z=>z.key===cle),page=location.hash||'#accueil';if(!b&&page.startsWith('#gestion')){alert('Ouvre d’abord la page où ajouter le bloc.');return}const el=document.createElement('div');el.className='edi';el.innerHTML=`<div role="dialog" aria-modal="true" aria-label="Bloc de texte"><h2 style="font-size:24px">${b?'Modifier ce bloc':'Nouveau bloc sur cette page'}</h2><p><label for="bk-t">Type</label> <select id="bk-t"><option value="p">Paragraphe</option><option value="h3">Sous-titre</option><option value="blockquote">Encadré</option></select> <label for="bk-p">Place</label> <select id="bk-p"><option value="fin">En bas de la page</option><option value="debut">En haut de la page</option></select></p><label for="bk-x">Texte</label><textarea id="bk-x" style="min-height:160px"></textarea><p class="aide" id="bk-m" aria-live="polite"></p><div class="row"><button class="btn f" id="bk-ok">Enregistrer</button>${b?'<button id="bk-del">Supprimer</button>':''}<button id="bk-non">Annuler</button></div></div>`;document.body.append(el);$('bk-t').value=b?.tag||'p';$('bk-p').value=b?.pos||'fin';$('bk-x').value=b?.text||'';$('bk-x').focus();
+const envoie=async f=>{$('bk-m').textContent='Enregistrement…';$('bk-ok').disabled=true;try{await enreg(j=>{j.blocsPerso=f(j.blocsPerso||[])},'Bloc de texte');el.remove()}catch(e){$('bk-ok').disabled=false;$('bk-m').textContent='L’enregistrement n’a pas fonctionné. Ton texte est toujours là : réessaie.'}};
+$('bk-ok').onclick=()=>{const text=$('bk-x').value.trim();if(!text){$('bk-m').textContent='Le texte est vide.';return}const n={...(b||{key:'blk-'+Date.now(),page}),tag:$('bk-t').value,pos:$('bk-p').value,text};envoie(L=>b?L.map(z=>z.key===b.key?n:z):[...L,n])};
+if(b)$('bk-del').onclick=()=>{if(confirm('Supprimer définitivement ce bloc ?'))envoie(L=>L.filter(z=>z.key!==b.key))};$('bk-non').onclick=()=>el.remove();el.onkeydown=e=>{if(e.key==='Escape')el.remove()}};
 const lib=u=>new Promise((ok,ko)=>{const x=document.createElement('script');x.src=u;x.onload=ok;x.onerror=ko;document.head.append(x)}),CDN='https://cdnjs.cloudflare.com/ajax/libs/';
 let jsPDFPromise=null;
 async function jsPDFClass(){if(window.jspdf?.jsPDF)return window.jspdf.jsPDF;if(!jsPDFPromise)jsPDFPromise=lib(CDN+'jspdf/2.5.1/jspdf.umd.min.js').then(()=>{if(!window.jspdf?.jsPDF)throw new Error('jsPDF indisponible');return window.jspdf.jsPDF}).catch(e=>{jsPDFPromise=null;throw e});return jsPDFPromise}
@@ -838,20 +842,7 @@ const nivOpts=Object.values(LV).map(v=>`<option value="${E(v[0])}">${E(v[0])}</o
 const matOpts=Object.values(MAT).map(v=>`<option value="${E(v[0])}">${E(v[0])}</option>`).join('');
 el.innerHTML=`
 <div class="row" style="margin-bottom:24px"><button class="btn" id="gdeco">Se déconnecter</button><button class="btn" id="gpub">Publier / actualiser</button><span class="aide" id="gmsg" aria-live="polite"></span></div>
-<section class="st" id="adel-add-block-panel">
-  <h2>Ajouter un bloc de texte</h2>
-  <p class="aide">Ajoute un paragraphe, un sous-titre ou un encadré directement dans une zone du site.</p>
-  <div class="deux">
-    <div><label for="adel-blk-key">Clé (facultatif)</label><input type="text" id="adel-blk-key" placeholder="Ex. l1-note-exam"></div>
-    <div><label for="adel-blk-tag">Type de bloc</label><select id="adel-blk-tag"><option value="p">Paragraphe (&lt;p&gt;)</option><option value="h3">Sous-titre (&lt;h3&gt;)</option><option value="blockquote">Encadré (&lt;blockquote&gt;)</option></select></div>
-  </div>
-  <label for="adel-blk-target">Sélecteur cible</label>
-  <input type="text" id="adel-blk-target" value="#ncorps" placeholder="Ex. #ncorps ou #apropos .ab">
-  <label for="adel-blk-text">Contenu du bloc</label>
-  <textarea id="adel-blk-text" style="min-height:110px" placeholder="Texte du bloc à ajouter…"></textarea>
-  <div class="row"><button type="button" class="btn f" id="adel-blk-save">Ajouter et enregistrer</button></div>
-  <p class="aide" id="adel-blk-msg" aria-live="polite"></p>
-</section>
+<section class="st"><h2>Ajouter un bloc de texte</h2><p class="aide">Ouvre la page voulue, touche « Modifier les textes » puis « + Ajouter un bloc ». Touche un bloc ajouté pour le modifier ou le supprimer.</p></section>
 <section class="st">
   <h2>Ajouter une ressource</h2>
   <div class="deux">
@@ -889,29 +880,12 @@ $('gdeco').onclick=()=>{sessionStorage.removeItem(AC);acces=null;proprio=false;d
 $('gpub').onclick=async()=>{$('gmsg').textContent='Actualisation…';try{await entre();$('gmsg').textContent='À jour.'}catch(e){$('gmsg').textContent='Erreur.'}};
 const paintMasques=()=>{const ul=$('adel-masques-list');if(!ul)return;const L=window.ADEL_MASQUES||[];ul.innerHTML=L.length?L.map((k,i)=>`<li><span>${E(k)}</span><button data-unmask="${i}">Réafficher</button></li>`).join(''):'<li><span>Aucun bloc masqué.</span></li>'};
 paintMasques();
-$('adel-masques-list').onclick=async e=>{const b=e.target.closest('[data-unmask]');if(!b)return;const idx=+b.dataset.unmask;window.ADEL_MASQUES.splice(idx,1);try{await enreg(j=>{j.masques=window.ADEL_MASQUES},'Bloc réaffiché')}catch(err){}window.adelApplMasques?.();paintMasques()};
-$('adel-blk-save').onclick=async()=>{
-  const key=($('adel-blk-key').value||'').trim()||('blk-'+Date.now());
-  const tag=$('adel-blk-tag').value||'p';
-  const target=($('adel-blk-target').value||'').trim()||'#ncorps';
-  const text=($('adel-blk-text').value||'').trim();
-  if(!text){$('adel-blk-msg').textContent='Le contenu du bloc est vide.';return}
-  window.ADEL_BLOCS=window.ADEL_BLOCS||[];
-  window.ADEL_BLOCS.push({key,tag,target,text});
-  window.adelApplBlocs?.();
-  $('adel-blk-msg').textContent='Enregistrement…';
-  try{
-    await enreg(j=>{j.blocsPerso=window.ADEL_BLOCS},'Ajout bloc '+key);
-    $('adel-blk-text').value='';
-    $('adel-blk-msg').textContent='Bloc ajouté et enregistré.';
-  }catch(err){
-    $('adel-blk-msg').textContent='Ajouté localement (erreur GitHub).';
-  }
-};
+$('adel-masques-list').onclick=async e=>{const b=e.target.closest('[data-unmask]');if(!b)return;const idx=+b.dataset.unmask;window.ADEL_MASQUES.splice(idx,1);try{await enreg(j=>{j.masques=window.ADEL_MASQUES},'Bloc réaffiché')}catch(err){alert('Le bloc n’a pas pu être réaffiché en ligne. Recharge la page et réessaie.')}window.adelApplMasques?.();paintMasques()};
 $('gaj').onclick=async()=>{
   const titre=$('gt').value.trim();if(!titre){$('gajm').textContent='Titre requis.';return}
   const type=$('gtype').value,niveau=$('gniv').value,matiere=$('gmat').value.trim(),domaine=$('gdom').value.trim(),desc=$('gdesc').value.trim(),source=$('gsource').value.trim(),date=$('gdate').value.trim(),rayonK=$('gray').value,remplace=$('gremp').value.trim();
   const f=$('gfich').files[0];let texte=$('gtxt').value;
+  if(f&&!/\.(pdf|mp3|m4a|wav|ogg|aac|txt|md|docx)$/i.test(f.name)){$('gajm').textContent='Type de fichier refusé (PDF, audio, texte ou Word).';return}
   const id='r'+Date.now().toString(36),maj=Date.now();
   const item={id,type,titre,niveau,matiere,domaine,desc,source,date,rayon:rayonK,remplace,maj,texteDisponible:!!texte.trim()};
   $('gajm').textContent='Enregistrement…';
@@ -937,14 +911,19 @@ window.ADEL_BLOCS=window.ADEL_BLOCS||[];
 window.adelApplBlocs=function(){
   document.querySelectorAll('[data-adel-custom-block]').forEach(n=>n.remove());
   (window.ADEL_BLOCS||[]).forEach(b=>{
-    const host=document.querySelector(b.target||'#ncorps');
+    let host;
+    if(b.page){
+      if((location.hash||'#accueil')!==b.page)return;
+      host=document.querySelector('.v:not([hidden])');
+    }else host=document.querySelector(b.target||'#ncorps');
     if(!host)return;
     const tag=['p','h3','blockquote'].includes(b.tag)?b.tag:'p';
     const el=document.createElement(tag);
     el.dataset.adelCustomBlock=b.key||'blk';
-    el.style.margin='14px 0';
+    if(b.page)el.className='w';
+    el.style.cssText='margin-block:18px;white-space:pre-wrap;overflow-wrap:anywhere'+(tag==='blockquote'?';border-left:5px solid currentColor;padding-left:14px':'');
     el.textContent=b.text||'';
-    host.appendChild(el);
+    if(b.pos==='debut'){const t=host.querySelector(':scope>.top');t?t.after(el):host.prepend(el)}else host.appendChild(el);
   });
 };
 window.ADEL_MASQUES=window.ADEL_MASQUES||[];
@@ -963,6 +942,63 @@ window.adelApplMasques=function(){
   }
 };
 
+/* ADeL : favoris, progression, à revoir, minuteur */
+S.fav||={};S.rev||={};
+let tic=null,ticId='';
+const arret=()=>{clearInterval(tic);tic=null;ticId=''};
+const cleC=i=>m+'|c|'+clq({q:D[m].cartes[i][1]}),cleQ=x=>m+'|q|'+clq(x);
+const note=(k,o)=>{if(o)S.rev[k]={...o,m,h:'#'+m+'-'+(o.t==='q'?'quiz':'cartes')};else delete S.rev[k];save()};
+function minuteur(id,fin){const c=$('corps').querySelector('.fc');if(!c)return;
+ c.insertAdjacentHTML('afterbegin',`<p><label>Minuteur <select data-min>${[0,5,10,15,30,60].map(n=>`<option value="${n}" ${(S.min||0)===n?'selected':''}>${n?n+' secondes':'désactivé'}</option>`).join('')}</select></label> <b data-reste aria-live="off"></b></p>`);
+ c.querySelector('[data-min]').onchange=e=>{S.min=+e.target.value;save();arret();tab==='quiz'?drawQz():drawFc()};
+ if(!id||!S.min){arret();return}
+ if(id!==ticId){arret();ticId=id;let fini=Date.now()+S.min*1000;
+  tic=setInterval(()=>{if($('matiere').hidden||!['quiz','cartes'].includes(tab))return arret();if(document.hidden||document.querySelector('.edi')){fini+=250;return}
+   const r=Math.ceil((fini-Date.now())/1000),z=$('corps').querySelector('[data-reste]');if(z)z.textContent=Math.max(0,r)+' s';if(r<=0){clearInterval(tic);fin()}},250)}}
+const dq0=drawQz;drawQz=function(){dq0();if(!qz||qz.i>=qz.l.length){arret();return}const x=qz.l[qz.i],k=cleQ(x);
+ if(qz.c!=null){arret();if(x.o[qz.c]===x.r)note(k);else note(k,{t:'q',q:x.q,r:x.r})}
+ minuteur(qz.c==null?k:'',()=>{qz.c=-1;S.q[clq(x)]=0;qz.ko.push(x);drawQz()});
+ $('corps').querySelector('.fc')?.insertAdjacentHTML('beforeend',bouton(k,'q'))};
+const df0=drawFc;drawFc=function(){df0();if(fc.i>=fc.l.length){arret();return}const i=fc.l[fc.i],k=cleC(i);
+ minuteur(fc.b?'':k,()=>{fc.b=true;drawFc()});if(fc.b)arret();
+ $('corps').querySelector('.fc')?.insertAdjacentHTML('beforeend',bouton(k,'c'))};
+const bouton=(k,t)=>`<p><button type="button" class="btn" data-x="rev" data-t="${t}" aria-pressed="${!!S.rev[k]}">${S.rev[k]?'Marqué à revoir (retirer)':'Marquer à revoir'}</button></p>`;
+document.addEventListener('click',e=>{if(document.body.classList.contains('edite'))return;
+ const a=e.target.closest('#corps [data-a]')?.dataset.a;
+ if((a==='oui'||a==='non')&&fc){const i=fc.l[fc.i],c=D[m].cartes[i];note(cleC(i),a==='non'?{t:'c',q:c[1],r:c[2]}:null)}
+ const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x;
+ if(x==='rev'){const q=b.dataset.t==='q',o=q?qz.l[qz.i]:D[m].cartes[fc.l[fc.i]],k=q?cleQ(o):cleC(fc.l[fc.i]);note(k,S.rev[k]?null:q?{t:'q',q:o.q,r:o.r}:{t:'c',q:o[1],r:o[2]});b.textContent=S.rev[k]?'Marqué à revoir (retirer)':'Marquer à revoir';b.setAttribute('aria-pressed',!!S.rev[k]);barre()}
+ if(x==='fav'){const h=location.hash;if(S.fav[h])delete S.fav[h];else S.fav[h]=document.querySelector('.v:not([hidden]) h1')?.textContent.trim()||h;save();barre()}
+ if(x==='espace')espace();
+ if(x==='ok'){delete S.rev[b.dataset.k];save();b.closest('li').remove();barre()}
+ if(x==='non'||b.closest('[data-espace] a'))b.closest('.edi')?.remove()},true);
+function barre(){document.querySelector('[data-barre]')?.remove();const v=document.querySelector('.v:not([hidden])');if(!v||v.id==='gestion')return;
+ const n=Object.keys(S.rev).length,h=location.hash,d=document.createElement('div');d.className='w row';d.dataset.barre='';d.style.marginBlock='14px';
+ d.innerHTML=`<button type="button" class="btn ${n?'f':''}" data-x="espace">${n?n+' point'+(n>1?'s':'')+' à revoir':'Mes révisions'}</button>`+(h&&h!=='#accueil'?`<button type="button" class="btn" data-x="fav" aria-pressed="${!!S.fav[h]}">${S.fav[h]?'★ Dans mes favoris':'☆ Ajouter aux favoris'}</button>`:'');
+ const t=v.querySelector(':scope>.top,:scope>.hero');t?t.after(d):v.prepend(d)}
+function espace(){const el=document.createElement('div');el.className='edi';const R=Object.entries(S.rev),F=Object.entries(S.fav);
+ const P=Object.keys(D).filter(k=>D[k]?.cartes&&D[k]?.quiz).map(k=>{const cs=D[k].cartes.filter((c,i)=>S.su[k+i]===1).length,qs=D[k].quiz.filter(q=>S.q[clq({q:q[0]},k)]===1).length,tot=D[k].cartes.length+D[k].quiz.length;return{t:D[k].titre,cs,qs,c:D[k].cartes.length,q:D[k].quiz.length,p:tot?Math.round((cs+qs)*100/tot):0}}).filter(z=>z.cs+z.qs);
+ el.innerHTML=`<div role="dialog" aria-modal="true" aria-label="Mes révisions" data-espace style="max-height:85vh;overflow:auto"><div class="row"><button class="btn" data-x="non">Fermer</button></div><h2>À revoir (${R.length})</h2><ul class="liste">${R.map(([k,z])=>`<li style="display:block"><details><summary>${z.q}</summary><p><mark>${z.r}</mark></p></details><small>${E(D[z.m]?.titre||'')}</small> <a href="${E(z.h)}">Y revenir</a> <button data-x="ok" data-k="${E(k)}">C’est acquis</button></li>`).join('')||'<li>Rien à revoir pour le moment.</li>'}</ul><h2>Favoris</h2><ul class="liste">${F.map(([h,t])=>`<li><a href="${E(h)}">${E(t)}</a></li>`).join('')||'<li>Touche « Ajouter aux favoris » sur une page.</li>'}</ul><p data-hl></p><h2>Progression</h2>${P.map(z=>`<p><b>${E(z.t)}</b> : ${z.p} %<br><progress max="100" value="${z.p}" style="width:100%"></progress><br><small>${z.cs}/${z.c} cartes sues, ${z.qs}/${z.q} questions réussies</small></p>`).join('')||'<p>Fais un quiz ou des flashcards pour voir ta progression.</p>'}</div>`;
+ el.addEventListener('click',e=>{if(e.target.closest('a'))setTimeout(()=>el.remove())});el.onkeydown=e=>{if(e.key==='Escape')el.remove()};document.body.append(el);el.querySelector('button').focus();synchro(r=>{const z=el.querySelector('[data-hl]');if(z)z.textContent=`Documents disponibles hors connexion : ${r.ok} sur ${r.total}`})}
+const rt0=route;route=function(f){arret();rt0(f);barre()};
+/* classement mensuel, pseudonyme sans compte */
+const nivDe=k=>{const l=MAT[k]?.[1]||(k==='intro'?'l1':'l2');return l==='l1'?'L1':l==='l2'?'L2':'L3 / Master'};
+const api=async o=>{const r=await fetch('api/classement',{method:'POST',body:JSON.stringify(o)}),j=await r.json().catch(()=>({erreur:'Le classement n’est pas encore activé.'}));if(!r.ok||j.erreur)throw new Error(j.erreur||'Indisponible.');return j};
+let envoi=false;
+const envoyer=async()=>{if(envoi||!S.cl||!S.file?.length||!navigator.onLine)return;envoi=true;const L=S.file.slice(0,100);try{await api({action:'points',id:S.cl.id,q:L.map(k=>({q:k,n:nivDe(k.split('|')[0])}))});S.file=S.file.filter(x=>!L.includes(x));save()}catch(e){}envoi=false};
+addEventListener('online',envoyer);
+const dqc=drawQz;drawQz=function(){dqc();if(!S.cl||!qz||qz.i>=qz.l.length||qz.c==null)return;const x=qz.l[qz.i];if(x.o[qz.c]===x.r){const k=cleQ(x);S.file||=[];if(!S.file.includes(k)){S.file.push(k);save()}envoyer()}};
+async function classement(){const el=document.createElement('div');el.className='edi';const NIV=['L1','L2','L3 / Master'];
+ el.innerHTML=`<div role="dialog" aria-modal="true" aria-label="Classement du mois" style="max-height:85vh;overflow:auto"><div class="row"><button class="btn" data-f>Fermer</button></div><h2>Classement du mois</h2><p>Un point par question de quiz réussie, comptée une fois par mois, dans le niveau de la matière. Remise à zéro le 1er du mois.</p><p data-c></p><label>Niveau <select data-n>${NIV.map(n=>`<option ${MAT[m]&&nivDe(m)===n?'selected':''}>${n}</option>`).join('')}</select></label><ol data-l></ol><label for="cl-p">Ton pseudonyme (pas ton vrai nom)</label><input type="text" id="cl-p" maxlength="20" value="${E(S.cl?.pseudo||'')}"><p class="aide">En participant, ton pseudonyme, le niveau et les codes des questions réussies sont enregistrés en ligne et ton pseudonyme est visible de tous. Tu peux tout supprimer ici.</p><div class="row"><button class="btn f" data-ok>${S.cl?'Mettre à jour':'Participer'}</button>${S.cl?'<button data-s>Supprimer ma participation</button>':''}</div><p class="aide" data-m aria-live="polite"></p></div>`;
+ document.body.append(el);const $$=s=>el.querySelector(s),dire=t=>$$('[data-m]').textContent=t;
+ const liste=async()=>{$$('[data-l]').innerHTML='<li>Chargement…</li>';try{await envoyer();const r=await api({action:'liste',niveau:$$('[data-n]').value});$$('[data-c]').innerHTML=r.champion?`🏆 <b>Meilleur juriste du mois dernier : ${E(r.champion.pseudo)}</b> (${+r.champion.points} points)`:'';$$('[data-l]').innerHTML=r.liste.map(z=>`<li>${z.pseudo===S.cl?.pseudo?'<b>':''}${E(z.pseudo)} : ${+z.points} point${z.points>1?'s':''}${z.pseudo===S.cl?.pseudo?' (toi)</b>':''}</li>`).join('')||'<li>Personne pour le moment.</li>'}catch(e){$$('[data-l]').innerHTML='';dire(navigator.onLine?e.message:'Connecte-toi à Internet pour voir le classement.')}};
+ $$('[data-n]').onchange=liste;$$('[data-f]').onclick=()=>el.remove();el.onkeydown=e=>{if(e.key==='Escape')el.remove()};
+ $$('[data-ok]').onclick=async()=>{const id=S.cl?.id||crypto.randomUUID(),pseudo=$$('#cl-p').value.trim();try{await api({action:'inscrire',id,pseudo});S.cl={id,pseudo};save();el.remove();classement()}catch(e){dire(e.message)}};
+ if(S.cl)$$('[data-s]').onclick=async()=>{if(!confirm('Supprimer ta participation et tes points ?'))return;try{await api({action:'supprimer',id:S.cl.id});delete S.cl;delete S.file;save();el.remove()}catch(e){dire(e.message)}};
+ liste()}
+const br0=barre;barre=function(){br0();const d=document.querySelector('[data-barre]');if(!d)return;const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Classement';b.onclick=classement;d.append(b)};
+function synchro(cb){navigator.serviceWorker?.ready.then(r=>{const c=new MessageChannel();c.port1.onmessage=e=>cb?.(e.data);r.active?.postMessage('synchro',[c.port2])})}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});synchro();addEventListener('online',()=>synchro())}
 addEventListener('hashchange',route);
 route(true);
 }

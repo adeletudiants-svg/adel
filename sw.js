@@ -1,0 +1,34 @@
+/* ADeL : lecture hors connexion */
+const C='adel-v3';
+const TEXTES=['audcg','auscgie','cocc','constitution','cpc','cpp','donnees','famille','penal','traite'].map(n=>'texte-'+n+'.js');
+const PDF=['acte-uniforme-droit-commercial-general','acte-uniforme-societes-commerciales','code-de-la-famille','code-de-procedure-civile','code-de-procedure-penale','code-des-obligations-civiles-et-commerciales','code-penal','constitution-du-senegal','loi-sur-les-donnees-personnelles','traite-ohada'].map(n=>'pdf/'+n+'.pdf');
+const bon=(req,r)=>r&&r.ok&&r.status===200&&!(/\.(js|txt|json|pdf)$/.test(new URL(req.url).pathname)&&/text\/html/.test(r.headers.get('content-type')||''));
+const range=async url=>{try{const r=await fetch(url,{cache:'no-cache'}),c=await caches.open(C),q=new Request(new URL(url,location));if(bon(q,r))await c.put(q,r)}catch(e){}};
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+  let html='';try{html=await(await fetch('index.html',{cache:'no-cache'})).text()}catch(x){}
+  const js=[...html.matchAll(/<script src="([^":]+\.js)"/g)].map(m=>m[1]);
+  await Promise.all(['./','index.html','ajouts.json',...js,...TEXTES].map(range));
+  self.skipWaiting()})()));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+/* à chaque visite : télécharge les documents qui manquent, y compris ceux ajoutés par la page Gestion */
+const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+let enCours=null;
+async function synchro(){const c=await caches.open(C),L=new Set(PDF);
+  const lire=async u=>{try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){const q=new Request(new URL(u,location));if(bon(q,r))await c.put(q,r.clone());return await r.text()}}catch(e){}const g=await c.match(new URL(u,location).href);return g?g.text():''};
+  const html=await lire('index.html');
+  const sources=[html,await lire('contenu.js')];
+  for(const t of sources)for(const m of t.matchAll(/["']([^"'<>\n]*\/[^"'<>\n]*\.pdf)["']/g))if(!/^https?:/.test(m[1]))L.add(m[1]);
+  try{const j=JSON.parse(await lire('ajouts.json'));for(const a of j.ajouts||[]){if(a.texteDisponible)L.add('ajouts/'+a.id+'.txt');if(a.type!=='audio')for(const f of[a.pdf,a.fichierOriginal])f&&L.add(f)}}catch(e){}
+  try{if(!await c.match(PDFJS))await c.put(PDFJS,await fetch(PDFJS,{mode:'no-cors'}))}catch(e){}
+  let ok=0;for(const f of L){const u=new URL(f,location),cle=u.origin+u.pathname;if(!await c.match(cle))await range(f);if(await c.match(cle))ok++}
+  return{ok,total:L.size}}
+self.addEventListener('message',e=>{if(e.data!=='synchro')return;enCours||=synchro().finally(()=>enCours=null);e.waitUntil(enCours.then(r=>e.ports[0]?.postMessage(r)))});
+self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);
+  if(q.method!=='GET'||q.headers.has('range'))return;
+  const ici=u.origin===location.origin,externe=/^(fonts\.(googleapis|gstatic)\.com|cdnjs\.cloudflare\.com)$/.test(u.hostname);
+  if(!ici&&!externe||u.pathname.includes('/api/'))return;
+  e.respondWith((async()=>{const c=await caches.open(C),cle=ici?new Request(u.origin+u.pathname):q;
+    if(externe){const g=await c.match(cle);if(g)return g;const r=await fetch(q);if(r.ok||r.type==='opaque')c.put(cle,r.clone());return r}
+    /* réseau d'abord, pour voir les mises à jour ; copie locale sinon */
+    try{const r=await fetch(q);if(bon(q,r))e.waitUntil(c.put(cle,r.clone()));return r}
+    catch(x){return await c.match(cle)||(q.mode==='navigate'&&await c.match(new URL('index.html',location).href))||Response.error()}})())});

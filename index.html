@@ -71,6 +71,70 @@ html{overflow-x:clip}.v{scroll-margin-top:600px}body{--c:light-dark(#fff3b0,#3a3
 body.edite main :is(p,h1,h2,h3,li,span,b,a,small,td,th,button,div,summary):hover{outline:2px dashed #db1420;outline-offset:2px}body.edite{cursor:text}
 .edi{position:fixed;inset:0;z-index:40;background:#14121fb3;display:grid;place-items:center;padding:16px}.edi>div{background:var(--bg);color:var(--ink);border-radius:16px;padding:clamp(18px,4vw,30px);width:min(680px,100%)}.edi textarea{min-height:150px;margin:14px 0}
 @media(max-width:600px){.ges .deux{grid-template-columns:minmax(0,1fr)}.plan .n4 a{padding-left:32px}.plan .n5 a,.plan .n6 a{padding-left:44px}.fini{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}}
+
+/* === Classement visible dans l'en-tête, médailles & paillettes === */
+.cl-top{align-self:center;display:inline-flex;align-items:center;gap:8px;margin-left:10px;padding:0 15px;height:44px;border:2px solid #b26b00;border-radius:30px;font:800 15px/1 Archivo,sans-serif;color:#5c3400;background:linear-gradient(180deg,#fff7d6 0%,#ffe38a 100%);cursor:pointer;white-space:nowrap;box-shadow:0 2px 0 #b26b00;transition:transform .12s ease,box-shadow .12s ease}
+.cl-top:hover{transform:translateY(-1px);box-shadow:0 3px 0 #b26b00}
+.cl-top:active{transform:translateY(1px);box-shadow:0 1px 0 #b26b00}
+.cl-top svg,.coupe-c{width:20px;height:20px;flex:none;display:inline-block;vertical-align:middle}
+[data-theme="dark"] .cl-top{background:linear-gradient(180deg,#5a3d00 0%,#3d2800 100%);color:#ffe38a;border-color:#f5b72f;box-shadow:0 2px 0 #f5b72f}
+.btn .coupe-c{margin-right:6px}
+.cl-dlg{position:relative;overflow:auto!important;max-height:85vh}
+.cl-titre{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.cl-champ{position:relative;display:flex;align-items:center;gap:12px;margin:12px 0 14px;padding:12px 14px;border-radius:14px;border:2px solid #d49600;background:linear-gradient(135deg,#fff8d6 0%,#ffe99a 55%,#ffd86b 100%);color:#4d2e00;box-shadow:0 4px 14px rgba(212,150,0,.22);overflow:hidden}
+[data-theme="dark"] .cl-champ{background:linear-gradient(135deg,#4d3400 0%,#3a2600 100%);color:#ffe89e;border-color:#f5b72f}
+.cl-champ .coupe-c{width:34px;height:34px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+.cl-champ-txt{display:flex;flex-direction:column;gap:2px;line-height:1.25}
+.cl-champ-lbl{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;opacity:.85}
+.cl-champ-nom{font-size:17px;font-weight:800}
+.cl-podium{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:8px;align-items:end;margin:14px 0 10px}
+.cl-pod{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 6px 12px;border-radius:14px;border:2px solid #0002;background:light-dark(#f8f8fb,#252336);position:relative}
+.cl-pod.p1{border-color:#e09600;background:light-dark(linear-gradient(180deg,#fff9dc,#ffedb0),linear-gradient(180deg,#4a3400,#2e2000));padding-top:14px;padding-bottom:16px}
+.cl-pod.p2{border-color:#9aa3b2;background:light-dark(linear-gradient(180deg,#f5f7fa,#e6eaf0),linear-gradient(180deg,#2e3340,#222530))}
+.cl-pod.p3{border-color:#b56b35;background:light-dark(linear-gradient(180deg,#fdf1e6,#f4dcc4),linear-gradient(180deg,#3d2618,#2b1b11))}
+.cl-pod.moi{box-shadow:0 0 0 2px #ffe600,0 4px 10px rgba(0,0,0,.12)}
+.cl-pod .av-j{margin:4px 0 6px;width:36px;height:36px}
+.cl-pod.p1 .av-j{width:42px;height:42px}
+.cl-pod-nom{font-size:13px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cl-pod-pts{font-size:12px;font-weight:800;opacity:.85;margin-top:2px}
+.medaille{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;vertical-align:middle}
+.medaille svg{width:24px;height:24px}
+.cl-confettis{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.cl-paillette{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;opacity:0;animation:clTombe 2.4s ease-out forwards}
+@keyframes clTombe{0%{transform:translateY(0) rotate(0deg);opacity:1}80%{opacity:1}100%{transform:translateY(340px) rotate(540deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.cl-paillette{display:none!important}}
+@media(min-width:901px){html header .cl-top{order:2;margin-left:0}}
+@media(max-width:1180px) and (min-width:901px){html header .cl-top{width:44px;height:44px;padding:0;justify-content:center;gap:0;font-size:0}html header .cl-top span{display:none}}
+@media(max-width:900px){html body header .w .cl-top{position:absolute;right:114px;top:14px;width:42px;height:42px;padding:0;justify-content:center;gap:0;margin:0;font-size:0;border-radius:50%}html body header .w .cl-top span{display:none}html body header .w .cl-top svg{width:21px;height:21px}}
+@media(max-width:520px){.cl-podium{gap:5px}.cl-pod-nom{font-size:12px}.cl-pod{padding:8px 4px 10px}.cl-champ{padding:10px 12px;gap:10px}.cl-champ-nom{font-size:15px}}
+@media(max-width:360px){html header .w>a svg{height:52px}html body header .w .cl-top{right:104px;width:38px;height:38px}html body header .w .chl{right:58px;width:38px;height:38px}html body header .w .th{right:12px;width:38px;height:38px}}
+
+/* === Paramètres & guide hors ligne / installation === */
+.pm-dlg{max-height:85vh;overflow:auto}
+.pm-sec{margin:14px 0;padding:14px;border-radius:14px;border:1.5px solid #0002;background:light-dark(#f8f8fb,#252336)}
+.pm-sec h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:16px}
+.pm-themes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pm-themes button{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 12px;border-radius:12px;border:2px solid #0002;background:light-dark(#fff,#1a1829);color:inherit;font:700 15px/1 Archivo,sans-serif;cursor:pointer}
+.pm-themes button[aria-pressed="true"]{border-color:#1f4fd0;background:light-dark(#e8efff,#1f2f5c);color:light-dark(#14348f,#d7e3ff)}
+.pm-info-i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#1f4fd0;color:#fff;font:800 13px/1 Georgia,serif;flex:none}
+.pm-list{margin:8px 0 0;padding-left:18px;display:grid;gap:8px;font-size:14.5px;line-height:1.45}
+.pm-guide{margin-top:10px;display:grid;gap:8px}
+.pm-guide div{padding:10px 12px;border-radius:10px;background:light-dark(#fff,#1a1829);border:1px solid #0001;font-size:14px;line-height:1.45}
+.pm-inst{margin-top:12px;width:100%;justify-content:center}
+@media(max-width:420px){.pm-sec{padding:12px}.pm-themes button{font-size:14px;padding:10px 8px}}
+
+/* === Bannière d'installation PWA (2e visite) === */
+.pwa-ban{position:fixed;left:14px;right:14px;bottom:14px;z-index:900;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:2px solid #14121f;background:light-dark(#fffdf0,#1e1c2e);color:light-dark(#14121f,#f4f3fa);box-shadow:0 10px 28px rgba(0,0,0,.22);animation:pwaSlide .28s ease-out}
+[data-theme="dark"] .pwa-ban{border-color:#ffe600}
+@keyframes pwaSlide{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
+.pwa-ban-i{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:#ffe600;color:#14121f;font:800 18px/1 Archivo,sans-serif;flex:none;border:2px solid #14121f}
+.pwa-ban-txt{flex:1;min-width:0;font-size:13.5px;line-height:1.35}
+.pwa-ban-txt b{display:block;font-size:14.5px;margin-bottom:2px}
+.pwa-ban-act{display:flex;align-items:center;gap:6px;flex:none}
+.pwa-ban .pwa-ok{padding:9px 14px;border-radius:10px;border:2px solid #14121f;background:#ffe600;color:#14121f;font:800 13.5px/1 Archivo,sans-serif;cursor:pointer;white-space:nowrap}
+.pwa-ban .pwa-x{width:34px;height:34px;border-radius:50%;border:0;background:#8882;color:inherit;font-size:17px;line-height:1;cursor:pointer;flex:none}
+@media(max-width:440px){.pwa-ban{left:10px;right:10px;bottom:10px;padding:10px 12px;gap:10px}.pwa-ban-i{width:36px;height:36px;font-size:16px}.pwa-ban .pwa-ok{padding:8px 12px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.pwa-ban{animation:none}}
 </style><style>
 .top,.hero{--v:#4b2bbf}body[data-m=cours] .top,body[data-m=l1] .top,body[data-m=intro] .top{--v:#1f4fd0}body[data-m=l2] .top,body[data-m=contrats] .top{--v:#0a7049}body[data-m=methode] .top{--v:#bb4d08}body[data-m=ressources] .top{--v:#c21874}body[data-m=bibliotheque] .top,body[data-m=article] .top,body[data-m=doc] .top{--v:#0b6572}body[data-m=apropos] .top{--v:#8a1c6b}
 html .top,html .hero{background:var(--v);color:#fff;overflow:clip}html .top{padding-top:clamp(22px,3vw,40px)}
@@ -188,7 +252,7 @@ header nav a[aria-current]{background:var(--k);color:#fff;font-weight:700}
 </style>
 <header><div class="w"><a href="#accueil" aria-label="ADeL, accueil">
 <svg role="img" aria-label="ADeL, Académie de droit en ligne" xmlns="http://www.w3.org/2000/svg" viewBox="2 -48 320.4 182"><text x="4" y="117" textLength="317" lengthAdjust="spacingAndGlyphs" font-family="Archivo,'Trebuchet MS',sans-serif" font-weight="800" font-size="25.500" fill="#14121F">Académie de droit en ligne</text><path fill="#14121F" d="M30.800 -19.300L48 -12.600 65.200 -19.300A17.500 17.500 0 1 1 30.800 -19.300Z"/><path fill="#14121F" d="M48 -46L84 -32 48 -18 12 -32Z"/><path fill="none" stroke="#DB1420" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M49 -32L77 -28V-13"/><path fill="#DB1420" d="M73.400 -14H80.600L82.500 -1H71.500Z"/><path fill="#14121F" fill-rule="evenodd" d="M53 8H35L4 92H30L35.500 76H64.500L70 92H83Z"/><path fill="#FFFFFF" d="M43.200 8H37.600L32 46 43 50ZM51.400 8H45.400L46.800 50 57.400 46Z"/><path fill="#DB1420" d="M65 8H56.500L87.300 92H96Z"/><path fill="#14121F" d="M101 92V8H136.09Q149.79 8 159.26 12.52Q168.74 17.05 173.69 26.28Q178.64 35.51 178.64 49.94Q178.64 64.24 173.69 73.6Q168.74 82.95 159.26 87.48Q149.79 92 136.09 92ZM122.89 74.88H135.85Q140.98 74.88 144.77 73.41Q148.56 71.95 151.13 69.14Q153.7 66.32 154.92 62.17Q156.14 58.01 156.14 52.63V47.49Q156.14 41.99 154.92 37.83Q153.7 33.68 151.13 30.86Q148.56 28.05 144.77 26.59Q140.98 25.12 135.85 25.12H122.89ZM255.83 92V8H277.71V74.03H320.39V92ZM234.88 87.92Q225.54 93.31 217.24 94.02Q208.93 94.74 201.8 90.41Q194.67 86.09 188.98 76.23Q183.41 66.58 183.18 58.27Q182.95 49.97 187.58 43.14Q192.22 36.31 201.25 31.1Q210.17 25.95 218.08 25.39Q226 24.84 232.81 29.21Q239.62 33.57 245.31 43.43L247.41 47.06L208.18 69.71Q210.7 74.07 213.68 76.36Q216.66 78.65 220.16 78.71Q223.65 78.77 228.01 76.25Q230.6 74.75 232.21 72.99Q233.83 71.23 234.49 69.26Q235.15 67.29 234.91 65.21Q234.68 63.13 233.48 61.05L249.98 51.53Q252.86 56.51 253.29 61.45Q253.72 66.39 251.72 71.07Q249.72 75.75 245.47 80.01Q241.21 84.26 234.88 87.92ZM202.83 60.21 224.63 47.63Q223.07 44.93 221.23 43.29Q219.38 41.66 217.31 41.06Q215.23 40.46 213.02 40.83Q210.82 41.21 208.43 42.59Q204.7 44.74 202.93 47.43Q201.15 50.11 201.18 53.27Q201.21 56.44 202.83 60.21Z"/></svg></a>
-<a class="chl" href="#ressources" aria-label="Chercher" title="Chercher"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Chercher</a><button type="button" id="th" class="th" aria-label="Passer au thème sombre"><svg width="20" height="20" class="lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></svg><svg width="20" height="20" class="soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg></button><nav aria-label="Principal"><a href="#accueil">Accueil</a><a href="#cours">Cours</a><a href="#bibliotheque">Bibliothèque</a><a href="#apropos">À propos</a></nav></div></header>
+<a class="chl" href="#ressources" aria-label="Chercher" title="Chercher"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Chercher</a><button type="button" id="cl-hdr" class="cl-top" aria-label="Voir le classement du mois" title="Classement du mois"><svg class="coupe-c" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFD23F" stroke="#9A5B00" stroke-width="1.6" stroke-linejoin="round" d="M7 3h10v6a5 5 0 0 1-10 0V3z"/><path fill="none" stroke="#9A5B00" stroke-width="1.6" stroke-linecap="round" d="M7 5H4.2a2.5 2.5 0 0 0 2.8 4.2M17 5h2.8A2.5 2.5 0 0 1 17 9.2"/><path fill="#F5A623" stroke="#9A5B00" stroke-width="1.5" d="M10.5 14h3v4h-3z"/><path fill="#FFD23F" stroke="#9A5B00" stroke-width="1.5" stroke-linejoin="round" d="M7.5 18h9l1 3h-11z"/><path fill="#FFF8D6" d="M9 5h2.2v4.2A3 3 0 0 1 9 7.8z" opacity=".8"/></svg><span>Classement</span></button><button type="button" id="th" class="th" aria-label="Paramètres" title="Paramètres"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><nav aria-label="Principal"><a href="#accueil">Accueil</a><a href="#cours">Cours</a><a href="#bibliotheque">Bibliothèque</a><a href="#apropos">À propos</a></nav></div></header>
 
 
 <div class="ruban"><div class="w"><span class="ri" aria-hidden="true"></span><a id="rub" href="#article-cocc-118"><q>Est responsable celui qui par sa faute cause un dommage à autrui.</q> <small>COCC, art. 118</small></a><span class="fr" aria-hidden="true"></span></div></div>
@@ -365,6 +429,7 @@ html header .chl{width:44px;height:44px;flex:none;justify-content:center;padding
 </style>
 <script src="contenu.js"></script>
 <script src="matiere-intro.js"></script>
+<script src="matiere-methode.js"></script>
 <script src="matiere-constitutionnel.js"></script>
 <script src="matiere-organisation.js"></script>
 <script src="matiere-histoire.js"></script>
@@ -416,10 +481,26 @@ html header .chl{width:44px;height:44px;flex:none;justify-content:center;padding
 {
 const D=window.ADEL,$=i=>document.getElementById(i),KEY='adel-v1';
 /* matières : chacune se remplit avec son fichier matiere-<nom>.js, sans toucher à ce code */
-const MAT={m_contrats:['Droit des contrats','l2','contrats'],m_constitutionnel:['Droit constitutionnel','l1','constitutionnel'],m_organisation:['Organisation judiciaire','l1','organisation'],m_histoire:['Histoire du droit','l1','histoire'],m_personnes:['Droit des personnes','l1','personnes'],m_famille:['Droit de la famille','l1','famille'],m_politique:['Système politique sénégalais','l1','politique'],m_responsabilite:['Responsabilité civile','l2','responsabilite'],m_administratif1:['Droit administratif, semestre 1','l2','administratif1'],m_administratif2:['Droit administratif, semestre 2','l2','administratif2'],m_biens:['Droit des biens','l2','biens'],m_communautaire:['Droit communautaire','l2','communautaire'],m_penal:['Droit pénal','l2','penal'],m_procedure:['Procédure pénale','l2','procedure'],m_finances1:['Finances publiques, semestre 1','l2','finances1'],m_finances2:['Finances publiques, semestre 2','l2','finances2'],m_commercial:['Droit commercial','l3prive','commercial'],m_suretes:['Droit des sûretés','l3prive','suretes'],m_collectives:['Procédures collectives (entreprises en difficulté)','l3prive','collectives'],m_societes:['Droit des sociétés','l3prive','societes'],m_proccivile:['Procédure civile','l3prive','proccivile'],m_dip:['Droit international privé','l3prive','dip'],m_arbitrage:['Arbitrage et médiation','l3prive','arbitrage'],m_comptable:['Droit comptable','l3prive','comptable'],m_speciaux:['Contrats spéciaux','l3prive','speciaux'],m_travail:['Droit du travail','l3prive','travail'],m_fiscal:['Introduction au droit fiscal','l3prive','fiscal'],m_numerique:['Droit du numérique','l3prive','numerique'],m_investissements:['Droit des investissements','l3prive','investissements'],m_assurances:['Droit des assurances','l3prive','assurances'],m_bancaire:['Droit bancaire','l3prive','bancaire'],m_intellectuelle:['Propriété intellectuelle','l3prive','intellectuelle'],m_successions:['Régimes matrimoniaux et successions','l3prive','successions'],m_international:['Droit international public','l3public','international'],m_humanitaire:['Droit international humanitaire','l3public','humanitaire'],m_construction:['Droit de la construction','l3public','construction'],m_urbanisme:['Droit de l\'urbanisme','l3public','urbanisme'],m_foncier:['Droit foncier','l3public','foncier'],m_administration:['Administration publique','l3public','administration'],m_electoral:['Droit électoral','l3public','electoral'],m_admbiens:['Droit administratif des biens','l3public','admbiens'],m_finances:['Finances publiques','l3public','finances'],m_contentieux:['Contentieux administratif','l3public','contentieux'],m_environnement:['Droit de l\'environnement','l3public','environnement'],m_libertes:['Libertés publiques','l3public','libertes'],m_fonction:['Droit de la fonction publique','l3public','fonction']};
+const MAT={m_constitutionnel:['Droit constitutionnel','l1','constitutionnel'],m_organisation:['Organisation judiciaire','l1','organisation'],m_histoire:['Histoire du droit','l1','histoire'],m_personnes:['Droit des personnes','l1','personnes'],m_famille:['Droit de la famille','l1','famille'],m_politique:['Système politique sénégalais','l1','politique'],m_responsabilite:['Responsabilité civile','l2','responsabilite'],m_administratif1:['Droit administratif, semestre 1','l2','administratif1'],m_administratif2:['Droit administratif, semestre 2','l2','administratif2'],m_biens:['Droit des biens','l2','biens'],m_communautaire:['Droit communautaire','l2','communautaire'],m_penal:['Droit pénal','l2','penal'],m_procedure:['Procédure pénale','l2','procedure'],m_finances1:['Finances publiques, semestre 1','l2','finances1'],m_finances2:['Finances publiques, semestre 2','l2','finances2'],m_commercial:['Droit commercial','l3prive','commercial'],m_suretes:['Droit des sûretés','l3prive','suretes'],m_collectives:['Procédures collectives (entreprises en difficulté)','l3prive','collectives'],m_societes:['Droit des sociétés','l3prive','societes'],m_proccivile:['Procédure civile','l3prive','proccivile'],m_dip:['Droit international privé','l3prive','dip'],m_arbitrage:['Arbitrage et médiation','l3prive','arbitrage'],m_comptable:['Droit comptable','l3prive','comptable'],m_speciaux:['Contrats spéciaux','l3prive','speciaux'],m_travail:['Droit du travail','l3prive','travail'],m_fiscal:['Introduction au droit fiscal','l3prive','fiscal'],m_numerique:['Droit du numérique','l3prive','numerique'],m_investissements:['Droit des investissements','l3prive','investissements'],m_assurances:['Droit des assurances','l3prive','assurances'],m_bancaire:['Droit bancaire','l3prive','bancaire'],m_intellectuelle:['Propriété intellectuelle','l3prive','intellectuelle'],m_successions:['Régimes matrimoniaux et successions','l3prive','successions'],m_international:['Droit international public','l3public','international'],m_humanitaire:['Droit international humanitaire','l3public','humanitaire'],m_construction:['Droit de la construction','l3public','construction'],m_urbanisme:['Droit de l\'urbanisme','l3public','urbanisme'],m_foncier:['Droit foncier','l3public','foncier'],m_administration:['Administration publique','l3public','administration'],m_electoral:['Droit électoral','l3public','electoral'],m_admbiens:['Droit administratif des biens','l3public','admbiens'],m_finances:['Finances publiques','l3public','finances'],m_contentieux:['Contentieux administratif','l3public','contentieux'],m_environnement:['Droit de l\'environnement','l3public','environnement'],m_libertes:['Libertés publiques','l3public','libertes'],m_fonction:['Droit de la fonction publique','l3public','fonction']};
 for(const k in MAT)D[k]=Object.assign({titre:MAT[k][0],chapeau:'',fiches:[],cartes:[],quiz:[],cas:null,carte:null},window.MATIERE?.[MAT[k][2]]);
 if(window.MATIERE?.intro)D.intro=Object.assign({},D.intro,window.MATIERE.intro);
-D.m_contrats.titre='Droit des contrats simplifié';
+if(Array.isArray(window.MATIERE?.methode))D.methode=window.MATIERE.methode;
+if(window.MATIERE?.contrats&&D.contrats){
+  const mc=window.MATIERE.contrats,base=D.contrats,nk=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
+  const fMap=new Map((base.fiches||[]).map(x=>[nk(x.t),x]));
+  for(const x of (mc.fiches||[])){const k=nk(x.t);if(!fMap.has(k)){base.fiches.push(x);fMap.set(k,x)}else if(x.f&&!fMap.get(k).f){fMap.get(k).f=x.f}}
+  const cSet=new Set((base.cartes||[]).map(x=>nk(x[1])));
+  for(const x of (mc.cartes||[])){const k=nk(x[1]);if(!cSet.has(k)){base.cartes.push(x);cSet.add(k)}}
+  const qSet=new Set((base.quiz||[]).map(x=>nk(x[0])));
+  for(const x of (mc.quiz||[])){const k=nk(x[0]);if(!qSet.has(k)){base.quiz.push(x);qSet.add(k)}}
+  const casBase=Array.isArray(base.cas_pratiques)&&base.cas_pratiques.length?[...base.cas_pratiques]:(base.cas?[base.cas]:[]);
+  const casNew=Array.isArray(mc.cas_pratiques)&&mc.cas_pratiques.length?mc.cas_pratiques:(mc.cas?[mc.cas]:[]);
+  const casSet=new Set(casBase.map(x=>nk(x.titre)));
+  for(const x of casNew){const k=nk(x.titre);if(x&&!casSet.has(k)){casBase.push(x);casSet.add(k)}}
+  if(casBase.length){base.cas_pratiques=casBase;base.cas=base.cas||casBase[0]}
+  if(!base.carte&&mc.carte)base.carte=mc.carte;
+  if(!base.chapeau&&mc.chapeau)base.chapeau=mc.chapeau;
+}
 D.bientot={l1:[],l2:[]};
 const L3={l3prive:['Licence 3 et Master, droit privé','Droit des affaires, droit du travail, droit fiscal et les autres matières du privé.'],l3public:['Licence 3 et Master, droit public','Droit international, droit foncier, administration et les autres matières du public.']};
 const matsDe=l=>Object.keys(MAT).filter(k=>MAT[k][1]===l),plein=(k,t)=>{const x=D[k][t];return Array.isArray(x)&&t!=='carte'?x.length>0:!!x};
@@ -697,7 +778,7 @@ if(!b)return;const a=b.dataset.a,set=v=>{S.su[m+fc.l[fc.i]]=v;save();fc.i++;fc.b
 $('meth').innerHTML=D.methode.map((x,i)=>`<details class="fiche" id="mm${i+1}" ${i?'':'open'}><summary><span class="n">${i+1}</span><span>${x.t}</span><span aria-hidden="true">+</span></summary><div class="in"><p class="idee">${x.but}</p><div>${x.pas.map(p=>`<div class="st"><h3><mark>${p[0]}</mark></h3><p>${p[1]}</p></div>`).join('')}</div>${x.erreur?`<p class="pg"><b>L'erreur à éviter</b>${x.erreur}</p>`:''}</div></details>`).join('');
 
 function route(first){const raw=location.hash.slice(1)||'accueil';const a=raw.split('-')[0];let b='',c='';if(a==='article'||a==='lire'){const rest=raw.slice(a.length+1);const keys=Object.keys(CT).sort((x,y)=>y.length-x.length);const key=keys.find(k=>rest===k||rest.startsWith(k+'-'));if(key){b=key;c=rest===key?'':rest.slice(key.length+1)}else{const cut=rest.indexOf('-');b=cut<0?rest:rest.slice(0,cut);c=cut<0?'':rest.slice(cut+1)}}else if(a==='bibliotheque'){const rest=raw.slice('bibliotheque-'.length);const keys=D.biblio.map(x=>x.k).sort((x,y)=>y.length-x.length);const key=keys.find(k=>rest===k||rest.startsWith(k+'-'));if(key){b=key;c=rest===key?'':rest.slice(key.length+1)}else{const cut=rest.indexOf('-');b=cut<0?rest:rest.slice(0,cut);c=cut<0?'':rest.slice(cut+1)}}else if(a==='doc'){b=raw.slice(4)}else{const parts=raw.split('-');b=parts[1]||'';c=parts[2]||''}let v=a;
-if(a==='intro'||a==='contrats'||MAT[a]){v='matiere';m=a;tab=TABS.some(t=>t[0]===b)?b:'fiches';draw();if(tab==='fiches'&&c)document.querySelectorAll('#corps>*').forEach((x,i)=>{if(x.open!=null)x.open=i===c-1})}
+if(a==='m_contrats')a='contrats';if(a==='intro'||a==='contrats'||MAT[a]){v='matiere';m=a;tab=TABS.some(t=>t[0]===b)?b:'fiches';draw();if(tab==='fiches'&&c)document.querySelectorAll('#corps>*').forEach((x,i)=>{if(x.open!=null)x.open=i===c-1})}
 else if(LV[a]){v='niveau';niveau(a)}
 else if(!['accueil','cours','ressources','bibliotheque','article','lire','doc','gestion','methode','apropos'].includes(a))v='accueil';
 if(v==='accueil'){pans('pans1');accueil()}if(v==='cours')pans('pans2');if(v==='ressources')chercher();if(v==='bibliotheque')rayons(b,c);if(v==='article')article(b,c);if(v==='lire'){v='article';$('btx').textContent=CT[b]?.t||'';lire(b,c)}if(v==='doc')docu(b);if(v==='gestion')gestion();if(v!=='matiere')finC?.();
@@ -1048,16 +1129,22 @@ let envoi=false;
 const envoyer=async()=>{if(envoi||!S.cl||!S.file?.length||!navigator.onLine)return;envoi=true;const L=S.file.slice(0,100);try{await api({action:'points',id:S.cl.id,q:L.map(k=>({q:k,n:nivDe(k.split('|')[0])}))});S.file=S.file.filter(x=>!L.includes(x));save()}catch(e){}envoi=false};
 addEventListener('online',envoyer);
 const dqc=drawQz;drawQz=function(){dqc();if(!S.cl||!qz||qz.i>=qz.l.length||qz.c==null)return;const x=qz.l[qz.i];if(x.o[qz.c]===x.r){const k=cleQ(x);S.file||=[];if(!S.file.includes(k)){S.file.push(k);save()}envoyer()}};
+const coupeCol=`<svg class="coupe-c" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFD23F" stroke="#9A5B00" stroke-width="1.6" stroke-linejoin="round" d="M7 3h10v6a5 5 0 0 1-10 0V3z"/><path fill="none" stroke="#9A5B00" stroke-width="1.6" stroke-linecap="round" d="M7 5H4.2a2.5 2.5 0 0 0 2.8 4.2M17 5h2.8A2.5 2.5 0 0 1 17 9.2"/><path fill="#F5A623" stroke="#9A5B00" stroke-width="1.5" d="M10.5 14h3v4h-3z"/><path fill="#FFD23F" stroke="#9A5B00" stroke-width="1.5" stroke-linejoin="round" d="M7.5 18h9l1 3h-11z"/><path fill="#FFF8D6" d="M9 5h2.2v4.2A3 3 0 0 1 9 7.8z" opacity=".8"/></svg>`;
+const medailleSvg=rang=>{const p=[['#FFD23F','#B26B00','#DB1420','1'],['#E2E6EC','#6F7785','#1F4FD0','2'],['#E8A26A','#8C481B','#0A7049','3']][rang];if(!p)return String(rang+1);return `<span class="medaille" aria-label="${rang+1}${rang?'e':'er'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h3l1 6-2 1L7 3zM16 2h-3l-1 6 2 1 3-6z" fill="${p[2]}"/><circle cx="12" cy="14" r="7.2" fill="${p[0]}" stroke="${p[1]}" stroke-width="1.6"/><text x="12" y="17.2" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="9.5" fill="${p[1]}">${p[3]}</text></svg></span>`};
+const lancePaillettes=zone=>{if(!zone||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const box=document.createElement('div');box.className='cl-confettis';const cols=['#FFD23F','#DB1420','#1F4FD0','#0A7049','#FF7A00','#C21874','#FFE89E'];for(let i=0;i<26;i++){const s=document.createElement('span');s.className='cl-paillette';s.style.left=(Math.random()*98)+'%';s.style.background=cols[i%cols.length];s.style.animationDelay=(Math.random()*0.9).toFixed(2)+'s';s.style.animationDuration=(1.8+Math.random()*1.1).toFixed(2)+'s';if(i%3===0)s.style.borderRadius='50%';box.append(s)}zone.append(box);setTimeout(()=>box.remove(),3200)};
 const avatar=p=>{let n=0;for(const c of p)n=(n*31+c.charCodeAt(0))%360;return `<i class="av-j" style="background:hsl(${n} 60% 35%)">${E([...p][0].toUpperCase())}</i>`};
 async function classement(){const el=document.createElement('div');el.className='edi';const NIV=['L1','L2','L3 / Master'];
- el.innerHTML=`<div role="dialog" aria-modal="true" aria-label="Classement du mois" style="max-height:85vh;overflow:auto"><button type="button" class="croix" data-f aria-label="Fermer">✕</button><h2>Classement du mois</h2><p>Un point par question de quiz réussie, comptée une fois par mois, dans le niveau de la matière. Remise à zéro le 1er du mois.</p><p data-c></p><label>Niveau <select data-n>${NIV.map(n=>`<option ${MAT[m]&&nivDe(m)===n?'selected':''}>${n}</option>`).join('')}</select></label><div data-l></div>${S.cl?'<div class="row"><button type="button" data-s>Supprimer ma participation</button></div>':`<label for="cl-p">Ton pseudonyme (pas ton vrai nom)</label><input type="text" id="cl-p" maxlength="20"><p class="aide">En participant, ton pseudonyme, le niveau et les codes des questions réussies sont enregistrés en ligne et ton pseudonyme est visible de tous. Tu pourras tout supprimer ici.</p><div class="row"><button class="btn f" data-ok>Participer</button></div>`}<p class="aide" data-m aria-live="polite"></p></div>`;
- document.body.append(el);const $$=s=>el.querySelector(s),dire=t=>$$('[data-m]').textContent=t;
- const liste=async()=>{$$('[data-l]').innerHTML='<p>Chargement…</p>';try{await envoyer();const r=await api({action:'liste',niveau:$$('[data-n]').value});$$('[data-c]').innerHTML=r.champion?`🏆 <b>Meilleur juriste du mois dernier : ${E(r.champion.pseudo)}</b> (${+r.champion.points} points)`:'';$$('[data-l]').innerHTML=r.liste.length?`<table class="rang"><thead><tr><th>Rang</th><th>Étudiant</th><th>Points</th></tr></thead><tbody>${r.liste.map((z,i)=>`<tr class="${z.pseudo===S.cl?.pseudo?'moi':''}"><td>${['🥇','🥈','🥉'][i]||i+1}</td><td>${avatar(z.pseudo)}<span>${E(z.pseudo)}${z.pseudo===S.cl?.pseudo?' (toi)':''}</span></td><td>${+z.points}</td></tr>`).join('')}</tbody></table>`:'<p>Personne pour le moment. Sois le premier.</p>'}catch(e){$$('[data-l]').innerHTML='';dire(navigator.onLine?e.message:'Connecte-toi à Internet pour voir le classement.')}};
+ el.innerHTML=`<div class="cl-dlg" role="dialog" aria-modal="true" aria-label="Classement du mois"><button type="button" class="croix" data-f aria-label="Fermer">✕</button><h2 class="cl-titre">${coupeCol}<span>Classement du mois</span></h2><p>Un point par question de quiz réussie, comptée une fois par mois, dans le niveau de la matière. Remise à zéro le 1er du mois.</p><div data-c></div><label>Niveau <select data-n>${NIV.map(n=>`<option ${MAT[m]&&nivDe(m)===n?'selected':''}>${n}</option>`).join('')}</select></label><div data-l></div>${S.cl?'<div class="row"><button type="button" data-s>Supprimer ma participation</button></div>':`<label for="cl-p">Ton pseudonyme (pas ton vrai nom)</label><input type="text" id="cl-p" maxlength="20"><p class="aide">En participant, ton pseudonyme, le niveau et les codes des questions réussies sont enregistrés en ligne et ton pseudonyme est visible de tous. Tu pourras tout supprimer ici.</p><div class="row"><button class="btn f" data-ok>Participer</button></div>`}<p class="aide" data-m aria-live="polite"></p></div>`;
+ document.body.append(el);const $$=s=>el.querySelector(s),dire=t=>$$('[data-m]').textContent=t,dlg=$$('.cl-dlg');
+ const liste=async()=>{$$('[data-l]').innerHTML='<p>Chargement…</p>';try{await envoyer();const r=await api({action:'liste',niveau:$$('[data-n]').value});if(r.champion){$$('[data-c]').innerHTML=`<div class="cl-champ">${coupeCol}<div class="cl-champ-txt"><span class="cl-champ-lbl">Meilleur juriste du mois dernier</span><span class="cl-champ-nom">${E(r.champion.pseudo)} · ${+r.champion.points} point${+r.champion.points>1?'s':''}</span></div></div>`;lancePaillettes(dlg)}else{$$('[data-c]').innerHTML=''}
+ const L=r.liste||[];let pod='';if(L.length>=2){const ordre=[1,0,2].filter(i=>L[i]);pod=`<div class="cl-podium">${ordre.map(i=>`<div class="cl-pod p${i+1} ${L[i].pseudo===S.cl?.pseudo?'moi':''}">${medailleSvg(i)}${avatar(L[i].pseudo)}<span class="cl-pod-nom">${E(L[i].pseudo)}${L[i].pseudo===S.cl?.pseudo?' (toi)':''}</span><span class="cl-pod-pts">${+L[i].points} pt${+L[i].points>1?'s':''}</span></div>`).join('')}</div>`}
+ $$('[data-l]').innerHTML=L.length?`${pod}<table class="rang"><thead><tr><th>Rang</th><th>Étudiant</th><th>Points</th></tr></thead><tbody>${L.map((z,i)=>`<tr class="${z.pseudo===S.cl?.pseudo?'moi':''}"><td>${i<3?medailleSvg(i):i+1}</td><td>${avatar(z.pseudo)}<span>${E(z.pseudo)}${z.pseudo===S.cl?.pseudo?' (toi)':''}</span></td><td>${+z.points}</td></tr>`).join('')}</tbody></table>`:'<p>Personne pour le moment. Sois le premier.</p>'}catch(e){$$('[data-l]').innerHTML='';dire(navigator.onLine?e.message:'Connecte-toi à Internet pour voir le classement.')}};
  $$('[data-n]').onchange=liste;$$('[data-f]').onclick=()=>el.remove();el.onkeydown=e=>{if(e.key==='Escape')el.remove()};
  if(!S.cl)$$('[data-ok]').onclick=async()=>{const id=S.cl?.id||crypto.randomUUID(),pseudo=$$('#cl-p').value.trim();try{await api({action:'inscrire',id,pseudo});S.cl={id,pseudo};save();el.remove();classement()}catch(e){dire(e.message)}};
  if(S.cl)$$('[data-s]').onclick=async()=>{if(!confirm('Supprimer ta participation et tes points ?'))return;try{await api({action:'supprimer',id:S.cl.id});delete S.cl;delete S.file;save();el.remove()}catch(e){dire(e.message)}};
  liste()}
-const br0=barre;barre=function(){br0();const d=document.querySelector('[data-barre]');if(!d)return;const b=document.createElement('button');b.type='button';b.className='btn';b.innerHTML=ico(I.coupe)+'<span>Classement</span>';b.onclick=classement;d.append(b)};
+const clHdr=$('cl-hdr');if(clHdr)clHdr.onclick=classement;
+const br0=barre;barre=function(){br0();const d=document.querySelector('[data-barre]');if(!d)return;const b=document.createElement('button');b.type='button';b.className='btn';b.innerHTML=coupeCol+'<span>Classement</span>';b.onclick=classement;d.append(b)};
 function synchro(cb){navigator.serviceWorker?.ready.then(r=>{const c=new MessageChannel();c.port1.onmessage=e=>cb?.(e.data);r.active?.postMessage('synchro',[c.port2])})}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});synchro();addEventListener('online',()=>synchro())}
 addEventListener('hashchange',route);
@@ -1122,10 +1209,130 @@ html body .tyb .pas.viv{flex:none;width:30px;height:30px}
 
 </style>
 <script>
-(function(){var r=document.documentElement,b=document.getElementById('th');if(!b)return;
-function maj(t){r.setAttribute('data-theme',t);b.setAttribute('aria-label',t==='dark'?'Passer au thème clair':'Passer au thème sombre');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#14121F':'#FFE600'}
+(function(){
+var r=document.documentElement,b=document.getElementById('th'),installEvt=null,ban=null;
+function maj(t){
+  r.setAttribute('data-theme',t);
+  var m=document.querySelector('meta[name=theme-color]');
+  if(m)m.content=t==='dark'?'#14121F':'#FFE600';
+}
+function setTheme(t){
+  try{localStorage.setItem('adel-theme-mode',t)}catch(e){}
+  maj(t);
+}
 maj(r.getAttribute('data-theme')||'light');
-var h=document.querySelector('header'),n=h&&h.querySelector('nav');function coller(){if(n)h.style.setProperty('--htop',-n.offsetTop+'px')}coller();addEventListener('resize',coller);addEventListener('load',coller);
-b.addEventListener('click',function(){var t=r.getAttribute('data-theme')==='dark'?'light':'dark';try{localStorage.setItem('adel-theme-mode',t)}catch(e){}maj(t)})})();
+
+function isStandalone(){
+  return matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+}
+function isIOS(){
+  return /iPad|iPhone|iPod/.test(navigator.userAgent)&&!window.MSStream;
+}
+function isHidden(){
+  try{var ts=+localStorage.getItem('adel-inst-hide')||0;return Date.now()-ts<7*864e5}catch(e){return false}
+}
+function hideLater(){
+  try{localStorage.setItem('adel-inst-hide',String(Date.now()))}catch(e){}
+  if(ban){ban.remove();ban=null}
+}
+var visites=1;
+try{visites=(+localStorage.getItem('adel-visites')||0)+1;localStorage.setItem('adel-visites',String(visites))}catch(e){}
+
+function showBanner(){
+  if(ban||isStandalone()||isHidden()||visites<2)return;
+  if(!installEvt&&!isIOS())return;
+  ban=document.createElement('div');
+  ban.className='pwa-ban';
+  ban.setAttribute('role','region');
+  ban.setAttribute('aria-label','Installer ADeL');
+  if(installEvt){
+    ban.innerHTML='<span class="pwa-ban-i" aria-hidden="true">A</span>'
+      +'<div class="pwa-ban-txt"><b>Installer ADeL</b>Ajoute-la à ton écran d’accueil pour y accéder même hors ligne.</div>'
+      +'<div class="pwa-ban-act">'
+        +'<button type="button" class="pwa-ok" data-go>Installer</button>'
+        +'<button type="button" class="pwa-x" data-no aria-label="Plus tard">×</button>'
+      +'</div>';
+    ban.querySelector('[data-go]').onclick=async function(){
+      if(!installEvt)return;
+      installEvt.prompt();
+      var res=await installEvt.userChoice.catch(function(){return null});
+      installEvt=null;
+      if(res&&res.outcome==='accepted'){if(ban){ban.remove();ban=null}}else{hideLater()}
+    };
+  }else{
+    ban.innerHTML='<span class="pwa-ban-i" aria-hidden="true">A</span>'
+      +'<div class="pwa-ban-txt"><b>ADeL sur ton écran d’accueil</b>Appuie sur <b>Partager ↑</b> puis <b>« Sur l’écran d’accueil »</b> (accessible hors ligne).</div>'
+      +'<button type="button" class="pwa-x" data-no aria-label="Fermer">×</button>';
+  }
+  ban.querySelector('[data-no]').onclick=hideLater;
+  document.body.append(ban);
+}
+
+addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();
+  installEvt=e;
+  showBanner();
+});
+addEventListener('appinstalled',function(){
+  installEvt=null;
+  if(ban){ban.remove();ban=null}
+});
+if(isIOS()&&!isStandalone()&&visites>=2&&!isHidden()){
+  setTimeout(showBanner,1800);
+}
+
+var h=document.querySelector('header'),n=h&&h.querySelector('nav');
+function coller(){if(n)h.style.setProperty('--htop',-n.offsetTop+'px')}
+coller();addEventListener('resize',coller);addEventListener('load',coller);
+if(!b)return;
+b.addEventListener('click',function(){
+  var cur=r.getAttribute('data-theme')==='dark'?'dark':'light';
+  var standalone=isStandalone();
+  var el=document.createElement('div');
+  el.className='edi';
+  el.innerHTML='<div class="pm-dlg" role="dialog" aria-modal="true" aria-label="Paramètres">'
+    +'<button type="button" class="croix" data-f aria-label="Fermer">✕</button>'
+    +'<h2 style="margin:0 0 6px">Paramètres</h2>'
+    +'<div class="pm-sec"><h3>Apparence</h3>'
+      +'<div class="pm-themes">'
+        +'<button type="button" data-t="light" aria-pressed="'+(cur==='light')+'">Clair</button>'
+        +'<button type="button" data-t="dark" aria-pressed="'+(cur==='dark')+'">Sombre</button>'
+      +'</div>'
+    +'</div>'
+    +'<div class="pm-sec"><h3><span class="pm-info-i" aria-hidden="true">i</span><span>Guide pratique &amp; infos</span></h3>'
+      +'<ul class="pm-list">'
+        +'<li><b>Accessible hors ligne :</b> une fois les pages ouvertes, tes cours, fiches, cartes et quiz restent disponibles même sans connexion Internet (seul le classement du mois nécessite du réseau).</li>'
+        +'<li><b>Sur ton écran d’accueil :</b> ajoute ADeL comme une application pour l’ouvrir en un geste et profiter du plein écran.</li>'
+      +'</ul>'
+      +'<div class="pm-guide">'
+        +'<div><b>Android (Chrome) :</b> appuie sur le menu <b>⋮</b> en haut à droite, puis sur <b>« Installer l’application »</b> ou <b>« Ajouter à l’écran d’accueil »</b>.</div>'
+        +'<div><b>iPhone / iPad (Safari) :</b> appuie sur l’icône <b>Partager ↑</b> en bas de l’écran, puis sur <b>« Sur l’écran d’accueil »</b>.</div>'
+      +'</div>'
+      +(standalone?'<p class="aide" style="margin:10px 0 0"><b>Déjà installée :</b> ADeL est déjà lancée comme une application.</p>':(installEvt?'<button type="button" class="btn f pm-inst" data-inst>Installer ADeL sur mon appareil</button>':''))
+    +'</div>'
+  +'</div>';
+  document.body.append(el);
+  var close=function(){el.remove()};
+  el.querySelector('[data-f]').onclick=close;
+  el.onclick=function(e){if(e.target===el)close()};
+  el.onkeydown=function(e){if(e.key==='Escape')close()};
+  el.querySelectorAll('[data-t]').forEach(function(bt){
+    bt.onclick=function(){
+      var nt=bt.getAttribute('data-t');
+      setTheme(nt);
+      el.querySelectorAll('[data-t]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-t')===nt?'true':'false')});
+    };
+  });
+  var inst=el.querySelector('[data-inst]');
+  if(inst)inst.onclick=async function(){
+    if(!installEvt)return;
+    installEvt.prompt();
+    await installEvt.userChoice.catch(function(){});
+    installEvt=null;
+    if(ban){ban.remove();ban=null}
+    inst.remove();
+  };
+});
+})();
 </script>
 </body></html>

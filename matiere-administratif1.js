@@ -5,7 +5,7 @@
  * carte mentale, 60 questions de quiz et 60 flashcards.
  */
 
-export const fichesArretsS1 = [
+const fichesArretsS1 = [
   {
     "id": "blanco-1873",
     "categorie": "Fondements & hiérarchie des normes",
@@ -218,7 +218,7 @@ export const fichesArretsS1 = [
   }
 ];
 
-export const pairesComparatives = [
+const pairesComparatives = [
   {
     "paire": "Blanco (1873) / Bac d'Eloka (1921)",
     "pointCommun": "Définissent le champ d'application du droit administratif.",
@@ -246,7 +246,7 @@ export const pairesComparatives = [
   }
 ];
 
-export const methodeCasPratique = [
+const methodeCasPratique = [
   "Qualification des faits : résumer les faits en termes juridiques (ne jamais recopier l'énoncé).",
   "Problème de droit : formuler la question juridique précise et abstraite.",
   "Majeure (règle de droit applicable) : citer les textes et la jurisprudence pertinente [Juridiction, date, Nom].",
@@ -254,7 +254,7 @@ export const methodeCasPratique = [
   "Conclusion : répondre clairement à la question posée (recevabilité, légalité, compétence, indemnisation)."
 ];
 
-export const casPratiquesCorriges = [
+const casPratiquesCorriges = [
   {
     "id": "cp-1",
     "titre": "Police administrative & légalité (REP)",
@@ -277,7 +277,7 @@ export const casPratiquesCorriges = [
   }
 ];
 
-export const carteMentale = {
+const carteMentale = {
   "titre": "DROIT ADMINISTRATIF (S1)",
   "branches": [
     {
@@ -320,7 +320,7 @@ export const carteMentale = {
   ]
 };
 
-export const quizS1 = [
+const quizS1 = [
   {
     "id": 1,
     "categorie": "Fondements & sources",
@@ -1103,7 +1103,7 @@ export const quizS1 = [
   }
 ];
 
-export const flashcardsS1 = [
+const flashcardsS1 = [
   {
     "id": 1,
     "categorie": "Fondements",
@@ -1466,7 +1466,7 @@ export const flashcardsS1 = [
   }
 ];
 
-export const memoMethodologie = {
+const memoMethodologie = {
   "commentaireArret": [
     "Accroche + Fiche (Juridiction, date, nom, faits essentiels, procédure, problème de droit en question fermée).",
     "Annonce de plan (toujours deux parties : I. Le principe / La condition / Le sens — II. Les limites / La mise en œuvre / La portée).",
@@ -1480,13 +1480,90 @@ export const memoMethodologie = {
   ]
 };
 
-export default {
-  fichesArretsS1,
-  pairesComparatives,
-  methodeCasPratique,
-  casPratiquesCorriges,
-  carteMentale,
-  quizS1,
-  flashcardsS1,
-  memoMethodologie
-};
+/*
+ * ADAPTATEUR ADeL
+ * Le moteur index.html attend window.MATIERE.administratif1.
+ */
+(function () {
+  window.MATIERE = window.MATIERE || {};
+
+  const fichesADeL = fichesArretsS1.map(function (a) {
+    return {
+      t: [a.juridiction, a.date, a.nom].filter(Boolean).join(" — "),
+      f: {
+        idee: a.faitsProbleme || "",
+        blocs: [
+          ["Solution", [a.solution || ""]],
+          ["Portée", [a.portee || ""]]
+        ],
+        piege: a.portee || "",
+        refs: [a.juridiction, a.date, a.nom].filter(Boolean).join(", ")
+      }
+    };
+  });
+
+  const cartesADeL = flashcardsS1.map(function (c) {
+    return [c.categorie || "Droit administratif", c.recto || "", c.verso || "", ""];
+  });
+
+  const quizADeL = quizS1.map(function (q) {
+    const options = (q.options || []).map(function (o) {
+      return String(o).replace(/^[A-D]\)\s*/, "");
+    });
+    const lettre = String(q.reponse || "").trim().toUpperCase();
+    const index = "ABCD".indexOf(lettre);
+    const bonnes = index >= 0 ? options.splice(index, 1) : [];
+    const ordonnees = bonnes.concat(options);
+    return [q.question || "", ordonnees, q.explication || "", 1];
+  });
+
+  const cas = casPratiquesCorriges.map(function (c) {
+    return {
+      titre: c.titre || "Cas pratique",
+      enonce: c.enonce || "",
+      qualification: c.qualification || "",
+      probleme: c.probleme || "",
+      majeure: c.majeure || "",
+      mineure: c.mineure || "",
+      conclusion: c.conclusion || ""
+    };
+  });
+
+  const branches = (carteMentale && carteMentale.branches || []).map(function (b) {
+    const noeuds = Array.isArray(b.noeuds) ? b.noeuds : [];
+    return [b.axe || "", noeuds.map(function (n, i) {
+      return ["Point " + (i + 1), [n]];
+    })];
+  });
+
+  window.MATIERE.administratif1 = {
+    titre: "Droit administratif — Semestre 1",
+    chapeau: "Cours et outils de révision en droit administratif : jurisprudence, notions, quiz, flashcards, cas pratiques et carte mentale. Les décisions françaises doivent être distinguées des sources du droit sénégalais.",
+    fiches: fichesADeL,
+    cartes: cartesADeL,
+    quiz: quizADeL,
+    cas: cas.length ? {
+      titre: cas.length > 1 ? "Cas pratiques corrigés" : cas[0].titre,
+      enonce: cas[0].enonce,
+      question: cas[0].probleme,
+      etapes: [
+        ["Qualification des faits", cas[0].qualification],
+        ["Règle de droit (majeure)", cas[0].majeure],
+        ["Application aux faits (mineure)", cas[0].mineure],
+        ["Conclusion", cas[0].conclusion]
+      ]
+    } : null,
+    carte: branches.length ? [carteMentale.titre || "Droit administratif — Semestre 1", branches] : null
+  };
+
+  // Les données détaillées sont également conservées pour les usages futurs.
+  Object.assign(window.MATIERE.administratif1, {
+    comparaisons: pairesComparatives,
+    methodeCasPratique: methodeCasPratique,
+    methodologie: memoMethodologie,
+    fichesArretsCompletes: fichesArretsS1,
+    flashcardsCompletes: flashcardsS1,
+    quizComplets: quizS1,
+    casPratiquesComplets: casPratiquesCorriges
+  });
+})();

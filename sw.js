@@ -1,5 +1,5 @@
 /* ADeL : lecture hors connexion */
-const C='adel-v14';
+const C='adel-v17';
 const TEXTES=['audcg','auscgie','cocc','constitution','cpc','cpp','donnees','famille','penal','traite'].map(n=>'texte-'+n+'.js');
 const PDF=['acte-uniforme-droit-commercial-general','acte-uniforme-societes-commerciales','code-de-la-famille','code-de-procedure-civile','code-de-procedure-penale','code-des-obligations-civiles-et-commerciales','code-penal','constitution-du-senegal','loi-sur-les-donnees-personnelles','traite-ohada'].map(n=>'pdf/'+n+'.pdf');
 const bon=(req,r)=>r&&r.ok&&r.status===200&&!(/\.(js|txt|json|pdf)$/.test(new URL(req.url).pathname)&&/text\/html/.test(r.headers.get('content-type')||''));
@@ -9,7 +9,11 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
   const js=[...html.matchAll(/<script src="([^":]+\.js)"/g)].map(m=>m[1]);
   await Promise.all(['./','index.html','ajouts.json',...js,...TEXTES].map(range));
   self.skipWaiting()})()));
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+  const keys=await caches.keys();
+  await Promise.all(keys.filter(k=>k!==C).map(k=>caches.delete(k)));
+  await self.clients.claim();
+})()));
 /* à chaque visite : télécharge les documents qui manquent, y compris ceux ajoutés par la page Gestion */
 const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
 let enCours=null;
@@ -24,7 +28,7 @@ async function synchro(tout){const c=await caches.open(C),L=new Set(PDF);
   if(!tout)for(const f of L)if(/\.pdf$/i.test(f))L.delete(f);
   let ok=0;for(const f of L){const u=new URL(f,location),cle=u.origin+u.pathname;if(!await c.match(cle))await range(f);if(await c.match(cle))ok++}
   return{ok,total:L.size}}
-self.addEventListener('message',e=>{if(e.data!=='synchro'&&e.data!=='tout')return;enCours=Promise.resolve(enCours).catch(()=>{}).then(()=>synchro(e.data==='tout'));e.waitUntil(enCours.then(r=>e.ports[0]?.postMessage(r)))});
+self.addEventListener('message',e=>{if(e.data==='skipWaiting'){self.skipWaiting();return}if(e.data!=='synchro'&&e.data!=='tout')return;enCours=Promise.resolve(enCours).catch(()=>{}).then(()=>synchro(e.data==='tout'));e.waitUntil(enCours.then(r=>e.ports[0]?.postMessage(r)))});
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);
   if(q.method!=='GET'||q.headers.has('range'))return;
   const ici=u.origin===location.origin,externe=/^(fonts\.(googleapis|gstatic)\.com|cdnjs\.cloudflare\.com)$/.test(u.hostname);
@@ -32,5 +36,6 @@ self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);
   e.respondWith((async()=>{const c=await caches.open(C),cle=ici?new Request(u.origin+u.pathname):q;
     if(externe){const g=await c.match(cle);if(g)return g;const r=await fetch(q);if(r.ok||r.type==='opaque')c.put(cle,r.clone());return r}
     /* réseau d'abord, pour voir les mises à jour ; copie locale sinon */
-    try{const r=await fetch(q);if(bon(q,r))e.waitUntil(c.put(cle,r.clone()));return r}
+    const estActu=q.mode==='navigate'||/\.(html|js|json)$/i.test(u.pathname)||u.pathname.endsWith('/');
+    try{const r=await fetch(estActu?new Request(q,{cache:'no-cache'}):q);if(bon(q,r))e.waitUntil(c.put(cle,r.clone()));return r}
     catch(x){return await c.match(cle)||(q.mode==='navigate'&&await c.match(new URL('index.html',location).href))||Response.error()}})())});

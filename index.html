@@ -86,6 +86,78 @@ html .hero p{color:#fff;font-size:20px;margin-top:26px}html .hero .btn{border-co
 .vole{animation:vole 5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}.vole.b{animation-delay:-2.4s;animation-duration:6s}@keyframes vole{to{transform:translateY(-12px) rotate(3deg)}}@media(prefers-reduced-motion:reduce){.vole{animation:none}}
 @media(max-width:700px){.top .av2,.top .w.av{grid-template-columns:minmax(0,1fr)}.scn{justify-self:center}.scn svg.sc0{width:min(78vw,300px);margin-top:-6px}.sec .scn{display:none}.top .bul{max-width:none}.top .bul::after{right:auto;left:62%;bottom:-15px;border:8px solid transparent;border-top-color:#fff}.sec .bul::after{display:none}.top .av2>div:first-child,.top .av>div:first-child{padding-bottom:22px}.prof::before{width:min(56vw,240px);right:-14px;top:0}}
 </style>
+<style>
+html header .w{position:relative}
+html header .chl{align-self:center;display:flex;align-items:center;gap:8px;margin-left:auto;padding:0 16px;height:44px;border:2px solid currentColor;border-radius:30px;font:800 16px/1 Archivo,sans-serif;color:#14121f;background:#fff;text-decoration:none;white-space:nowrap}
+.chl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+html header nav{margin-left:14px}
+@media(max-width:900px){html header .chl{position:absolute;right:14px;top:14px;height:38px;padding:0 12px;font-size:14px}html header nav{margin-left:-8px}}
+/* recherche : petite loupe, sur le côté */
+html header .chl{width:44px;height:44px;flex:none;justify-content:center;padding:0;gap:0;font-size:0}
+@media(min-width:901px){html header .chl{order:3;margin-left:0}html header nav{margin-left:auto}}
+@media(max-width:900px){html header .chl{width:40px;height:40px;padding:0;font-size:0}}
+[data-m=niv],.n4{--c:light-dark(#ece4ff,#2d2257);--ct:var(--ink);--s:#4b2bbf;--st:#fff}
+.pans.plus{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.pans.plus .pan{padding-inline:clamp(16px,2.4vw,32px)!important}
+.son{margin:0 0 16px}.son b{display:block;margin-bottom:6px}.son small{display:block;color:var(--soft);margin-bottom:6px}.son audio{width:100%;max-width:560px;display:block}
+#ecoute:not(:empty){padding-top:28px}
+</style>
+<style id="adel-entete">
+html header .th{align-self:center;flex:none;display:grid;place-items:center;width:44px;height:44px;min-height:0;margin:0;padding:0;border:2px solid #14121f;border-radius:50%;background:#fff;color:#14121f;cursor:pointer}
+html header .th svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.th .soleil,:root[data-theme=dark] .th .lune{display:none}:root[data-theme=dark] .th .soleil{display:block}
+@media(min-width:901px){html header .th{order:4;margin-left:-14px}}
+/* theme sombre : bandeau et hauts de page assombris */
+:root[data-theme=dark] header{background:#14121f}
+:root[data-theme=dark] header>.w>a svg [fill="#14121F"]{fill:#f6f4ff}
+:root[data-theme=dark] header>.w>a svg [fill="#FFFFFF"]{fill:#14121f}
+:root[data-theme=dark] header .th,:root[data-theme=dark] header .chl{background:#231f31;color:#ffe600;border-color:#ffe600}
+:root[data-theme=dark] body .top,:root[data-theme=dark] body .hero{background:color-mix(in srgb,var(--v) 34%,#14121f);color:#f6f4ff}
+@media(max-width:900px){
+html header .w{position:relative}
+html header .w>a{padding-block:8px 6px}
+html header .w>a svg{height:60px;width:auto}
+html header .chl{position:absolute;right:64px;top:14px;width:42px;height:42px;margin:0}
+html header .th{position:absolute;right:14px;top:14px;width:42px;height:42px}
+html header nav a{height:50px}html header nav a[aria-current=page]{height:58px}
+}
+@media(max-width:700px){
+.top{padding-top:18px}
+.top h1{font-size:clamp(26px,8vw,34px)}
+.top .bul{font-size:16px;line-height:1.4;padding:11px 14px;margin-top:10px}
+.top .av2>div:first-child,.top .av>div:first-child{padding-bottom:14px}
+.scn svg.sc0{width:min(52vw,200px);margin-top:0}
+.fil{margin-bottom:6px}
+.hero h1{font-size:clamp(28px,8.6vw,38px)}
+.hero p{font-size:17px;margin:14px 0 18px}
+.hero .acts{flex-direction:row!important;flex-wrap:wrap;gap:10px}
+/* onglets d'un cours : tous visibles, sans defilement */
+.adel-tabs-wrapper{display:block;position:static}
+.top .tabs{display:flex;flex-wrap:wrap;gap:6px;overflow:visible;padding:0 0 12px;margin:0}
+.top .tabs button{flex:1 1 30%;min-width:0;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 4px;font-size:13px;line-height:1.15;white-space:normal;text-align:center;border-radius:10px}
+}
+@media(max-width:700px){
+.adel-fold>summary{flex-wrap:wrap;gap:4px 10px;justify-content:space-between}
+.adel-fold>summary small{order:3;flex:1 1 100%;margin:0;font-size:14px}
+.adel-fold--disabled{flex-wrap:wrap;gap:4px 12px}
+}
+@media(max-width:900px){
+html body header .w .chl svg{width:20px;height:20px}
+html body header .w .th svg{width:22px;height:22px}
+html header{top:var(--htop,0px)}
+}
+.adel-audio-card{border:2px solid var(--line);border-radius:14px;padding:14px 16px;max-width:860px}
+.adel-audio-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.adel-audio-badge{border:2px solid currentColor;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:700}
+.adel-audio-desc{display:block;color:var(--soft);font-size:15px;line-height:1.5}
+@media(max-width:700px){
+html body .tyb{display:grid;grid-template-columns:1fr 1fr;overflow:visible;margin-inline:0;padding-inline:0}
+html body .tyb button{display:flex;align-items:center;min-width:0;min-height:48px;font-size:14px;line-height:1.2;text-align:left;white-space:normal;gap:8px}
+html body .tyb .pas.viv{flex:none;width:30px;height:30px}
+.plan a>span{min-width:0;overflow-wrap:anywhere}
+.plan small{flex:none;font-size:13px}
+}
+
+</style>
 </head><body>
 
 <style>
@@ -99,7 +171,7 @@ header nav a[aria-current]{background:var(--k);color:#fff;font-weight:700}
 </style>
 <header><div class="w"><a href="#accueil" aria-label="ADeL, accueil">
 <svg role="img" aria-label="ADeL, Académie de droit en ligne" xmlns="http://www.w3.org/2000/svg" viewBox="2 -48 320.4 182"><text x="4" y="117" textLength="317" lengthAdjust="spacingAndGlyphs" font-family="Archivo,'Trebuchet MS',sans-serif" font-weight="800" font-size="25.500" fill="#14121F">Académie de droit en ligne</text><path fill="#14121F" d="M30.800 -19.300L48 -12.600 65.200 -19.300A17.500 17.500 0 1 1 30.800 -19.300Z"/><path fill="#14121F" d="M48 -46L84 -32 48 -18 12 -32Z"/><path fill="none" stroke="#DB1420" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M49 -32L77 -28V-13"/><path fill="#DB1420" d="M73.400 -14H80.600L82.500 -1H71.500Z"/><path fill="#14121F" fill-rule="evenodd" d="M53 8H35L4 92H30L35.500 76H64.500L70 92H83Z"/><path fill="#FFFFFF" d="M43.200 8H37.600L32 46 43 50ZM51.400 8H45.400L46.800 50 57.400 46Z"/><path fill="#DB1420" d="M65 8H56.500L87.300 92H96Z"/><path fill="#14121F" d="M101 92V8H136.09Q149.79 8 159.26 12.52Q168.74 17.05 173.69 26.28Q178.64 35.51 178.64 49.94Q178.64 64.24 173.69 73.6Q168.74 82.95 159.26 87.48Q149.79 92 136.09 92ZM122.89 74.88H135.85Q140.98 74.88 144.77 73.41Q148.56 71.95 151.13 69.14Q153.7 66.32 154.92 62.17Q156.14 58.01 156.14 52.63V47.49Q156.14 41.99 154.92 37.83Q153.7 33.68 151.13 30.86Q148.56 28.05 144.77 26.59Q140.98 25.12 135.85 25.12H122.89ZM255.83 92V8H277.71V74.03H320.39V92ZM234.88 87.92Q225.54 93.31 217.24 94.02Q208.93 94.74 201.8 90.41Q194.67 86.09 188.98 76.23Q183.41 66.58 183.18 58.27Q182.95 49.97 187.58 43.14Q192.22 36.31 201.25 31.1Q210.17 25.95 218.08 25.39Q226 24.84 232.81 29.21Q239.62 33.57 245.31 43.43L247.41 47.06L208.18 69.71Q210.7 74.07 213.68 76.36Q216.66 78.65 220.16 78.71Q223.65 78.77 228.01 76.25Q230.6 74.75 232.21 72.99Q233.83 71.23 234.49 69.26Q235.15 67.29 234.91 65.21Q234.68 63.13 233.48 61.05L249.98 51.53Q252.86 56.51 253.29 61.45Q253.72 66.39 251.72 71.07Q249.72 75.75 245.47 80.01Q241.21 84.26 234.88 87.92ZM202.83 60.21 224.63 47.63Q223.07 44.93 221.23 43.29Q219.38 41.66 217.31 41.06Q215.23 40.46 213.02 40.83Q210.82 41.21 208.43 42.59Q204.7 44.74 202.93 47.43Q201.15 50.11 201.18 53.27Q201.21 56.44 202.83 60.21Z"/></svg></a>
-<a class="chl" href="#ressources" aria-label="Chercher" title="Chercher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Chercher</a><button type="button" id="th" class="th" aria-label="Passer au thème sombre"><svg class="lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></svg><svg class="soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg></button><nav aria-label="Principal"><a href="#accueil">Accueil</a><a href="#cours">Cours</a><a href="#bibliotheque">Bibliothèque</a><a href="#apropos">À propos</a></nav></div></header>
+<a class="chl" href="#ressources" aria-label="Chercher" title="Chercher"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Chercher</a><button type="button" id="th" class="th" aria-label="Passer au thème sombre"><svg width="20" height="20" class="lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></svg><svg width="20" height="20" class="soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg></button><nav aria-label="Principal"><a href="#accueil">Accueil</a><a href="#cours">Cours</a><a href="#bibliotheque">Bibliothèque</a><a href="#apropos">À propos</a></nav></div></header>
 
 
 <div class="ruban"><div class="w"><span class="ri" aria-hidden="true"></span><a id="rub" href="#article-cocc-118"><q>Est responsable celui qui par sa faute cause un dommage à autrui.</q> <small>COCC, art. 118</small></a><span class="fr" aria-hidden="true"></span></div></div>
@@ -935,7 +1007,8 @@ html header nav a{height:50px}html header nav a[aria-current=page]{height:58px}
 .adel-fold--disabled{flex-wrap:wrap;gap:4px 12px}
 }
 @media(max-width:900px){
-html header .chl svg{width:20px;height:20px}
+html body header .w .chl svg{width:20px;height:20px}
+html body header .w .th svg{width:22px;height:22px}
 html header{top:var(--htop,0px)}
 }
 .adel-audio-card{border:2px solid var(--line);border-radius:14px;padding:14px 16px;max-width:860px}

@@ -135,6 +135,25 @@ body.edite main :is(p,h1,h2,h3,li,span,b,a,small,td,th,button,div,summary):hover
 .pwa-ban .pwa-x{width:34px;height:34px;border-radius:50%;border:0;background:#8882;color:inherit;font-size:17px;line-height:1;cursor:pointer;flex:none}
 @media(max-width:440px){.pwa-ban{left:10px;right:10px;bottom:10px;padding:10px 12px;gap:10px}.pwa-ban-i{width:36px;height:36px;font-size:16px}.pwa-ban .pwa-ok{padding:8px 12px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.pwa-ban{animation:none}}
+
+/* === Téléchargement PDF des fiches === */
+.f-pdf-row{display:flex;justify-content:flex-end;margin-top:12px;padding-top:10px;border-top:1px dashed #8884}
+.f-pdf-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:10px;border:1.8px solid #14121f;background:light-dark(#fff,#252336);color:light-dark(#14121f,#f4f3fa);font:700 13.5px/1 Archivo,sans-serif;cursor:pointer;transition:background .12s ease,transform .12s ease}
+.f-pdf-btn:hover{background:#ffe600;color:#14121f;transform:translateY(-1px)}
+.f-pdf-btn svg{width:16px;height:16px;flex:none}
+[data-theme="dark"] .f-pdf-btn{border-color:#ffe60077}
+@media(max-width:480px){.f-pdf-row{justify-content:stretch}.f-pdf-btn{width:100%;justify-content:center}}
+
+.cl-accroche{margin:6px 0 12px;padding:10px 12px;border-radius:12px;background:light-dark(#f6f5fb,#252336);border-left:4px solid #e09600;font-size:14.5px;line-height:1.48}
+.ios-sh{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;margin:0 2px;vertical-align:-4px;color:#007aff}
+
+/* === Bandeau distinctif sur le titre d'une fiche ouverte === */
+.fiche[open]{margin:10px 0 18px;border:1.5px solid var(--line);border-radius:14px;background:light-dark(#fff,#1a1829);box-shadow:0 4px 14px rgba(0,0,0,.06);overflow:hidden}
+.fiche[open] summary{padding:15px 16px;font-weight:800;background:light-dark(#fff6cc,#332a0e);color:light-dark(#14121f,#ffe99a);border-left:5px solid #e09600;border-bottom:2px solid light-dark(#e6cd3d,#6e5610);transition:background .15s ease}
+.fiche[open] summary:hover{background:light-dark(#ffefb0,#3e3310)}
+.fiche[open] summary .n{background:light-dark(#14121f,#ffe600);color:light-dark(#ffe600,#14121f);padding:2px 8px;border-radius:8px;font-size:15px;font-weight:800;flex:none}
+.fiche[open] .in{padding:16px 16px 14px}
+@media(max-width:520px){.fiche[open] summary{padding:13px 12px;font-size:18px;gap:10px}.fiche[open] .in{padding:14px 12px 12px}}
 </style><style>
 .top,.hero{--v:#4b2bbf}body[data-m=cours] .top,body[data-m=l1] .top,body[data-m=intro] .top{--v:#1f4fd0}body[data-m=l2] .top,body[data-m=contrats] .top{--v:#0a7049}body[data-m=methode] .top{--v:#bb4d08}body[data-m=ressources] .top{--v:#c21874}body[data-m=bibliotheque] .top,body[data-m=article] .top,body[data-m=doc] .top{--v:#0b6572}body[data-m=apropos] .top{--v:#8a1c6b}
 html .top,html .hero{background:var(--v);color:#fff;overflow:clip}html .top{padding-top:clamp(22px,3vw,40px)}
@@ -712,7 +731,7 @@ $('rs').addEventListener('click',e=>{const b=e.target.closest('[data-vt]');if(b)
 $('fch').onsubmit=e=>{e.preventDefault();$('q').value=$('q0').value;$('fn').value='';typ='';location.hash='ressources'};
 
 function fiche(x,i){const ax=D.annote[m]?.[i+1],an=ax&&annoDe(...ax);if(!x.f)return `<div class="off"><span class="n">${i+1}</span>${x.t}<em>En préparation</em></div>`;const f=x.f;
-return `<details class="fiche" ${i?'':'open'}><summary><span class="n">${i+1}</span><span>${x.t}</span><span aria-hidden="true">+</span></summary><div class="in"><p class="idee">${f.idee}</p>${an?annoH(an):''}${f.compare?`<table><thead><tr>${f.compare[0].map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${f.compare.slice(1).map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>`:''}${f.blocs.map(b=>`<div><h3><mark>${b[0]}</mark></h3><ul>${b[1].map(l=>`<li>${l}</li>`).join('')}</ul></div>`).join('')}<p class="pg"><b>L'erreur à éviter</b>${f.piege}</p><p class="ref">Textes : ${f.refs}</p></div></details>`}
+return `<details class="fiche" ${i?'':'open'}><summary><span class="n">${i+1}</span><span>${x.t}</span><span aria-hidden="true">+</span></summary><div class="in"><p class="idee">${f.idee}</p>${an?annoH(an):''}${f.compare?`<table><thead><tr>${f.compare[0].map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${f.compare.slice(1).map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>`:''}${f.blocs.map(b=>`<div><h3><mark>${b[0]}</mark></h3><ul>${b[1].map(l=>`<li>${l}</li>`).join('')}</ul></div>`).join('')}<p class="pg"><b>L'erreur à éviter</b>${f.piege}</p><p class="ref">Textes : ${f.refs}</p><div class="f-pdf-row"><button type="button" class="f-pdf-btn" data-pdf="${i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Télécharger en PDF</span></button></div></div></details>`}
 
 let pqt='';const jeuF=()=>D[m].cartes.map((c,i)=>i).filter(i=>!pqt||(D[m].cartes[i][0]==='Article du COCC')===(pqt==='a'));
 function newFc(rev){const all=jeuF(),rg=i=>S.su[m+i]==null?0:S.su[m+i]===0?1:2;const l=rev?mix(all.filter(i=>S.su[m+i]===0)):mix(all).sort((a,b)=>rg(a)-rg(b));fc={l:(l.length?l:all).slice(0,15),i:0,b:false}}
@@ -1134,7 +1153,7 @@ const medailleSvg=rang=>{const p=[['#FFD23F','#B26B00','#DB1420','1'],['#E2E6EC'
 const lancePaillettes=zone=>{if(!zone||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const box=document.createElement('div');box.className='cl-confettis';const cols=['#FFD23F','#DB1420','#1F4FD0','#0A7049','#FF7A00','#C21874','#FFE89E'];for(let i=0;i<26;i++){const s=document.createElement('span');s.className='cl-paillette';s.style.left=(Math.random()*98)+'%';s.style.background=cols[i%cols.length];s.style.animationDelay=(Math.random()*0.9).toFixed(2)+'s';s.style.animationDuration=(1.8+Math.random()*1.1).toFixed(2)+'s';if(i%3===0)s.style.borderRadius='50%';box.append(s)}zone.append(box);setTimeout(()=>box.remove(),3200)};
 const avatar=p=>{let n=0;for(const c of p)n=(n*31+c.charCodeAt(0))%360;return `<i class="av-j" style="background:hsl(${n} 60% 35%)">${E([...p][0].toUpperCase())}</i>`};
 async function classement(){const el=document.createElement('div');el.className='edi';const NIV=['L1','L2','L3 / Master'];
- el.innerHTML=`<div class="cl-dlg" role="dialog" aria-modal="true" aria-label="Classement du mois"><button type="button" class="croix" data-f aria-label="Fermer">✕</button><h2 class="cl-titre">${coupeCol}<span>Classement du mois</span></h2><p>Un point par question de quiz réussie, comptée une fois par mois, dans le niveau de la matière. Remise à zéro le 1er du mois.</p><div data-c></div><label>Niveau <select data-n>${NIV.map(n=>`<option ${MAT[m]&&nivDe(m)===n?'selected':''}>${n}</option>`).join('')}</select></label><div data-l></div>${S.cl?'<div class="row"><button type="button" data-s>Supprimer ma participation</button></div>':`<label for="cl-p">Ton pseudonyme (pas ton vrai nom)</label><input type="text" id="cl-p" maxlength="20"><p class="aide">En participant, ton pseudonyme, le niveau et les codes des questions réussies sont enregistrés en ligne et ton pseudonyme est visible de tous. Tu pourras tout supprimer ici.</p><div class="row"><button class="btn f" data-ok>Participer</button></div>`}<p class="aide" data-m aria-live="polite"></p></div>`;
+ el.innerHTML=`<div class="cl-dlg" role="dialog" aria-modal="true" aria-label="Classement du mois"><button type="button" class="croix" data-f aria-label="Fermer">✕</button><h2 class="cl-titre">${coupeCol}<span>Classement du mois</span></h2><p class="cl-accroche"><b>Prêt(e) à relever le défi ?</b> Chaque question de quiz réussie te rapporte <b>1 point</b> dans ton niveau (L1, L2 ou L3/Master). Challenge tes camarades de promo, grimpe sur le podium et vise la première place : <b>le nom du meilleur juriste du mois est affiché en grand avec une pluie de paillettes</b> ! Les compteurs repartent à zéro chaque 1er du mois : tout le monde peut gagner.</p><div data-c></div><label>Niveau <select data-n>${NIV.map(n=>`<option ${MAT[m]&&nivDe(m)===n?'selected':''}>${n}</option>`).join('')}</select></label><div data-l></div>${S.cl?'<div class="row"><button type="button" data-s>Supprimer ma participation</button></div>':`<label for="cl-p">Ton pseudonyme (pas ton vrai nom)</label><input type="text" id="cl-p" maxlength="20" placeholder="Ex. Maître_Diop, CodeCivil221…"><p class="aide">En participant, ton pseudonyme, le niveau et les codes des questions réussies sont enregistrés en ligne et ton pseudonyme est visible de tous. Tu pourras tout supprimer ici.</p><div class="row"><button class="btn f" data-ok>Entrer dans le classement</button></div>`}<p class="aide" data-m aria-live="polite"></p></div>`;
  document.body.append(el);const $$=s=>el.querySelector(s),dire=t=>$$('[data-m]').textContent=t,dlg=$$('.cl-dlg');
  const liste=async()=>{$$('[data-l]').innerHTML='<p>Chargement…</p>';try{await envoyer();const r=await api({action:'liste',niveau:$$('[data-n]').value});if(r.champion){$$('[data-c]').innerHTML=`<div class="cl-champ">${coupeCol}<div class="cl-champ-txt"><span class="cl-champ-lbl">Meilleur juriste du mois dernier</span><span class="cl-champ-nom">${E(r.champion.pseudo)} · ${+r.champion.points} point${+r.champion.points>1?'s':''}</span></div></div>`;lancePaillettes(dlg)}else{$$('[data-c]').innerHTML=''}
  const L=r.liste||[];let pod='';if(L.length>=2){const ordre=[1,0,2].filter(i=>L[i]);pod=`<div class="cl-podium">${ordre.map(i=>`<div class="cl-pod p${i+1} ${L[i].pseudo===S.cl?.pseudo?'moi':''}">${medailleSvg(i)}${avatar(L[i].pseudo)}<span class="cl-pod-nom">${E(L[i].pseudo)}${L[i].pseudo===S.cl?.pseudo?' (toi)':''}</span><span class="cl-pod-pts">${+L[i].points} pt${+L[i].points>1?'s':''}</span></div>`).join('')}</div>`}
@@ -1144,7 +1163,68 @@ async function classement(){const el=document.createElement('div');el.className=
  if(S.cl)$$('[data-s]').onclick=async()=>{if(!confirm('Supprimer ta participation et tes points ?'))return;try{await api({action:'supprimer',id:S.cl.id});delete S.cl;delete S.file;save();el.remove()}catch(e){dire(e.message)}};
  liste()}
 const clHdr=$('cl-hdr');if(clHdr)clHdr.onclick=classement;
-const br0=barre;barre=function(){br0();const d=document.querySelector('[data-barre]');if(!d)return;const b=document.createElement('button');b.type='button';b.className='btn';b.innerHTML=coupeCol+'<span>Classement</span>';b.onclick=classement;d.append(b)};
+const pdfIco=`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6m-3 3 3 3 3-3"/></svg>`;
+function exporterFichesPDF(matKey,idx){
+  const d=D[matKey];if(!d||!Array.isArray(d.fiches))return;
+  const liste=idx==null?d.fiches.map((x,i)=>({x,i})).filter(o=>o.x&&o.x.f):(d.fiches[idx]?.f?[{x:d.fiches[idx],i:idx}]:[]);
+  if(!liste.length)return;
+  const complet=idx==null&&liste.length>1;
+  const nv=nivDe(matKey);
+  const titreDoc=complet?`${d.titre} — Livret de fiches`:`${liste[0].x.t} — ${d.titre}`;
+  const htmlFiches=liste.map(({x,i},pos)=>{
+    const f=x.f;
+    const tbl=f.compare?`<table><thead><tr>${f.compare[0].map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${f.compare.slice(1).map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>`:'';
+    const blocs=(f.blocs||[]).map(b=>`<section><h3>${b[0]}</h3><ul>${(b[1]||[]).map(l=>`<li>${l}</li>`).join('')}</ul></section>`).join('');
+    return `<article class="fp${complet&&pos<liste.length-1?' pb':''}"><div class="fp-head"><span class="fp-num">Fiche ${i+1}</span><h2>${E(x.t)}</h2></div><p class="idee">${f.idee||''}</p>${tbl}${blocs}${f.piege?`<div class="pg"><b>L’erreur à éviter :</b> ${f.piege}</div>`:''}${f.refs?`<p class="ref"><b>Textes et références :</b> ${f.refs}</p>`:''}</article>`;
+  }).join('');
+  const sommaire=complet?`<div class="cover"><div class="brand">ADeL <span>Académie de droit en ligne</span></div><h1>${E(d.titre)}</h1><p class="nv">${E(nv)} · ${liste.length} fiches de cours</p>${d.chapeau?`<p class="chap">${E(d.chapeau)}</p>`:''}<div class="toc"><h2>Sommaire</h2><ol>${liste.map(({x,i})=>`<li><span>Fiche ${i+1}</span> — ${E(x.t)}</li>`).join('')}</ol></div></div>`:`<div class="mini-head"><div class="brand">ADeL <span>${E(d.titre)} · ${E(nv)}</span></div></div>`;
+  const doc=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${E(titreDoc)}</title><style>
+    @page{size:A4;margin:16mm 15mm}
+    *{box-sizing:border-box}
+    body{font-family:Georgia,'Times New Roman',serif;color:#14121f;background:#fff;margin:0;line-height:1.5;font-size:10.5pt}
+    .brand{font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:13pt;display:inline-flex;align-items:baseline;gap:8px;padding:4px 10px;background:#ffe600;border:1.5px solid #14121f;border-radius:6px;margin-bottom:14px}
+    .brand span{font-weight:600;font-size:9pt;opacity:.85}
+    .cover{page-break-after:always;padding-top:18mm}
+    .cover h1{font-family:Arial,Helvetica,sans-serif;font-size:28pt;line-height:1.12;margin:10px 0 8px}
+    .nv{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:11pt;color:#444;margin:0 0 12px}
+    .chap{font-size:11.5pt;color:#2e2a40;max-width:60ch;margin:0 0 22px}
+    .toc{border-top:2px solid #14121f;padding-top:12px}
+    .toc h2{font-family:Arial,Helvetica,sans-serif;font-size:13pt;margin:0 0 10px;text-transform:uppercase;letter-spacing:.04em}
+    .toc ol{margin:0;padding-left:20px;columns:1;font-size:10.5pt}
+    .toc li{margin:5px 0}
+    .mini-head{border-bottom:2px solid #14121f;margin-bottom:14px;padding-bottom:6px}
+    .fp{break-inside:avoid-page}
+    .pb{page-break-after:always}
+    .fp-head{border-left:5px solid #ffe600;padding-left:10px;margin:0 0 12px}
+    .fp-num{font-family:Arial,Helvetica,sans-serif;font-size:8.5pt;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#555}
+    .fp-head h2{font-family:Arial,Helvetica,sans-serif;font-size:17pt;margin:2px 0 0;line-height:1.2}
+    .idee{background:#fffbe0;border:1px solid #e6cd3d;border-radius:6px;padding:9px 12px;margin:0 0 12px;font-style:italic}
+    table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:9.5pt;break-inside:avoid}
+    th,td{border:1px solid #bbb;padding:6px 8px;text-align:left;vertical-align:top}
+    thead th{background:#f0eff6;font-family:Arial,Helvetica,sans-serif;font-weight:700}
+    tbody th{background:#fafafa;width:24%}
+    section{margin:10px 0;break-inside:avoid}
+    section h3{font-family:Arial,Helvetica,sans-serif;font-size:11.5pt;margin:0 0 5px;color:#14121f;border-bottom:1px solid #ddd;padding-bottom:2px}
+    ul{margin:4px 0 8px;padding-left:18px}
+    li{margin:3.5px 0}
+    .pg{background:#fff0ef;border-left:4px solid #db1420;padding:8px 11px;margin:12px 0;font-size:9.8pt;break-inside:avoid}
+    .ref{font-family:Arial,Helvetica,sans-serif;font-size:8.8pt;color:#444;border-top:1px solid #ddd;padding-top:6px;margin-top:12px}
+    .ft{font-family:Arial,Helvetica,sans-serif;font-size:8pt;color:#777;text-align:center;margin-top:16px}
+  </style></head><body>${sommaire}${htmlFiches}<div class="ft">Document généré depuis ADeL — Académie de droit en ligne</div></body></html>`;
+  const fr=document.createElement('iframe');
+  fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
+  document.body.append(fr);
+  const w=fr.contentWindow;
+  w.document.open();w.document.write(doc);w.document.close();
+  setTimeout(()=>{try{w.focus();w.print()}catch(e){}setTimeout(()=>fr.remove(),2000)},250);
+}
+document.addEventListener('click',e=>{
+  const bt=e.target.closest('[data-pdf]');
+  if(!bt)return;
+  e.preventDefault();e.stopPropagation();
+  exporterFichesPDF(m,+bt.getAttribute('data-pdf'));
+});
+const br0=barre;barre=function(){br0();const d=document.querySelector('[data-barre]');if(!d)return;if(D[m]?.fiches?.some(x=>x&&x.f)){const p=document.createElement('button');p.type='button';p.className='btn';p.innerHTML=pdfIco+'<span>Fiches en PDF</span>';p.onclick=()=>exporterFichesPDF(m,null);d.append(p)}};
 function synchro(cb){navigator.serviceWorker?.ready.then(r=>{const c=new MessageChannel();c.port1.onmessage=e=>cb?.(e.data);r.active?.postMessage('synchro',[c.port2])})}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});synchro();addEventListener('online',()=>synchro())}
 addEventListener('hashchange',route);
@@ -1261,7 +1341,7 @@ function showBanner(){
     };
   }else{
     ban.innerHTML='<span class="pwa-ban-i" aria-hidden="true">A</span>'
-      +'<div class="pwa-ban-txt"><b>ADeL sur ton écran d’accueil</b>Appuie sur <b>Partager ↑</b> puis <b>« Sur l’écran d’accueil »</b> (accessible hors ligne).</div>'
+      +'<div class="pwa-ban-txt"><b>ADeL sur ton écran d’accueil</b>Appuie sur <b>Partager</b> <svg class="ios-sh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-label="Partager"><path d="M12 3v12"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> en bas de l’écran, puis sur <b>« Sur l’écran d’accueil »</b>.</div>'
       +'<button type="button" class="pwa-x" data-no aria-label="Fermer">×</button>';
   }
   ban.querySelector('[data-no]').onclick=hideLater;
@@ -1293,22 +1373,22 @@ b.addEventListener('click',function(){
   el.innerHTML='<div class="pm-dlg" role="dialog" aria-modal="true" aria-label="Paramètres">'
     +'<button type="button" class="croix" data-f aria-label="Fermer">✕</button>'
     +'<h2 style="margin:0 0 6px">Paramètres</h2>'
-    +'<div class="pm-sec"><h3>Apparence</h3>'
+    +'<div class="pm-sec"><h3>Thème</h3>'
       +'<div class="pm-themes">'
         +'<button type="button" data-t="light" aria-pressed="'+(cur==='light')+'">Clair</button>'
         +'<button type="button" data-t="dark" aria-pressed="'+(cur==='dark')+'">Sombre</button>'
       +'</div>'
     +'</div>'
-    +'<div class="pm-sec"><h3><span class="pm-info-i" aria-hidden="true">i</span><span>Guide pratique &amp; infos</span></h3>'
+    +'<div class="pm-sec"><h3><span class="pm-info-i" aria-hidden="true">i</span><span>Installer ADeL</span></h3>'
       +'<ul class="pm-list">'
         +'<li><b>Accessible hors ligne :</b> une fois les pages ouvertes, tes cours, fiches, cartes et quiz restent disponibles même sans connexion Internet (seul le classement du mois nécessite du réseau).</li>'
         +'<li><b>Sur ton écran d’accueil :</b> ajoute ADeL comme une application pour l’ouvrir en un geste et profiter du plein écran.</li>'
       +'</ul>'
       +'<div class="pm-guide">'
         +'<div><b>Android (Chrome) :</b> appuie sur le menu <b>⋮</b> en haut à droite, puis sur <b>« Installer l’application »</b> ou <b>« Ajouter à l’écran d’accueil »</b>.</div>'
-        +'<div><b>iPhone / iPad (Safari) :</b> appuie sur l’icône <b>Partager ↑</b> en bas de l’écran, puis sur <b>« Sur l’écran d’accueil »</b>.</div>'
+        +'<div><b>iPhone / iPad (Safari) :</b> appuie sur l’icône <b>Partager</b> <svg class="ios-sh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-label="Partager"><path d="M12 3v12"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> (le carré avec une flèche vers le haut) en bas de l’écran, puis sur <b>« Sur l’écran d’accueil »</b>.</div>'
       +'</div>'
-      +(standalone?'<p class="aide" style="margin:10px 0 0"><b>Déjà installée :</b> ADeL est déjà lancée comme une application.</p>':(installEvt?'<button type="button" class="btn f pm-inst" data-inst>Installer ADeL sur mon appareil</button>':''))
+      +(standalone?'<p class="aide" style="margin:10px 0 0"><b>Déjà installée :</b> ADeL est déjà lancée comme une application.</p>':'<button type="button" class="btn f pm-inst" data-inst>Installer ADeL sur mon appareil</button><p class="aide" data-inst-msg style="margin:8px 0 0"></p>')
     +'</div>'
   +'</div>';
   document.body.append(el);
@@ -1323,14 +1403,25 @@ b.addEventListener('click',function(){
       el.querySelectorAll('[data-t]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-t')===nt?'true':'false')});
     };
   });
-  var inst=el.querySelector('[data-inst]');
+  var inst=el.querySelector('[data-inst]'),imsg=el.querySelector('[data-inst-msg]');
   if(inst)inst.onclick=async function(){
-    if(!installEvt)return;
-    installEvt.prompt();
-    await installEvt.userChoice.catch(function(){});
-    installEvt=null;
-    if(ban){ban.remove();ban=null}
-    inst.remove();
+    if(installEvt){
+      installEvt.prompt();
+      var res=await installEvt.userChoice.catch(function(){return null});
+      installEvt=null;
+      if(res&&res.outcome==='accepted'){
+        if(ban){ban.remove();ban=null}
+        if(imsg)imsg.textContent='Merci ! ADeL est maintenant en cours d’ajout sur ton écran d’accueil.';
+      }else if(imsg){
+        imsg.textContent='Installation annulée. Tu peux réessayer plus tard en rechargeant la page ou via les étapes ci-dessus.';
+      }
+      return;
+    }
+    if(imsg){
+      imsg.textContent=isIOS()
+        ?'Sur iPhone / iPad, utilise l’icône Partager (carré avec une flèche vers le haut) en bas de Safari, puis « Sur l’écran d’accueil ».'
+        :'Si l’invite directe n’apparaît pas encore, recharge la page ou ouvre le menu ⋮ de ton navigateur puis « Installer l’application ».';
+    }
   };
 });
 })();

@@ -26,6 +26,7 @@ import json
 import re
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -347,24 +348,46 @@ def load_js_text_file(path: Path) -> tuple[str, list[Any]] | None:
 
 
 def load_js_matiere_file(path: Path) -> list[tuple[str, dict[str, Any]]]:
-    """Charge un fichier matiere-*.js et retourne les entrées (matKey, objet_matiere) contenant des fiches."""
+    """Charge un fichier matiere-*.js (avec Proxy auto-initialisant pour D) et retourne les matières contenant des fiches."""
     script = (
         "const fs=require('fs'),vm=require('vm');"
         f"const code=fs.readFileSync({json.dumps(str(path))},'utf8');"
-        "const ctx={D:{},window:{},ADEL_MATIERES:{}};"
+        "const makeStore=()=>new Proxy({},{get:(t,k)=>{"
+        "  if(k in t) return t[k];"
+        "  if(typeof k==='string'&&k!=='then'&&k!=='toJSON'){t[k]={};return t[k];}"
+        "  return undefined;"
+        "}});"
+        "const D=makeStore();"
+        "const ctx={D,window:{D,ADEL_MATIERES:{},ADEL_TEXTES:{}},ADEL_MATIERES:{},console:{log:()=>{},warn:()=>{},error:()=>{}}};"
+        "ctx.globalThis=ctx;"
         "vm.runInNewContext(code,ctx);"
         "const out={};"
-        "for(const [k,v] of Object.entries(ctx.D||{})){if(v&&Array.isArray(v.fiches))out[k]=v;}"
-        "for(const [k,v] of Object.entries(ctx.window.D||{})){if(v&&Array.isArray(v.fiches))out[k]=v;}"
-        "for(const [k,v] of Object.entries(ctx.ADEL_MATIERES||{})){if(v&&Array.isArray(v.fiches))out[k]=v;}"
+        "const scan=(obj)=>{if(!obj||typeof obj!=='object')return;"
+        "  for(const k of Object.keys(obj)){"
+        "    const v=obj[k];"
+        "    if(v&&Array.isArray(v.fiches)&&v.fiches.length) out[k]=v;"
+        "  }"
+        "};"
+        "scan(D); scan(ctx.window.ADEL_MATIERES); scan(ctx.ADEL_MATIERES);"
+        "for(const k of Object.keys(ctx.window)){"
+        "  const v=ctx.window[k];"
+        "  if(v&&typeof v==='object'&&!Array.isArray(v)&&Array.isArray(v.fiches)&&v.fiches.length) out[k]=v;"
+        "}"
         "console.log(JSON.stringify(out));"
     )
     try:
         res = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True, timeout=20)
         data = json.loads(res.stdout.strip() or "{}")
+        if not data:
+            print(f"[INFO] Aucune fiche détectée dans {path.name}", flush=True)
         return [(k, v) for k, v in data.items() if isinstance(v, dict) and v.get("fiches")]
+    except subprocess.CalledProcessError as exc:
+        err = (exc.stderr or "").strip().splitlines()
+        msg = err[-1] if err else str(exc)
+        print(f"[AVERTISSEMENT] Matière ignorée ({path.name}) : {msg}", flush=True)
+        return []
     except Exception as exc:
-        print(f"[AVERTISSEMENT] Matière ignorée ({path.name}) : {exc}", file=sys.stderr)
+        print(f"[AVERTISSEMENT] Matière ignorée ({path.name}) : {exc}", flush=True)
         return []
 
 
@@ -545,6 +568,179 @@ def render_fiches_pdf(
     return out_path
 
 
+
+def slugify_fr(name: str) -> str:
+    txt = unicodedata.normalize("NFD", name)
+    txt = "".join(ch for ch in txt if unicodedata.category(ch) != "Mn")
+    txt = re.sub(r"[^a-zA-Z0-9]+", "-", txt).strip("-").lower()
+    return txt or "document"
+
+
+def extract_external_pdf_blocks(pdf_path: Path) -> tuple[str, list[dict[str, str]]]:
+    """Extrait le texte d'un PDF externe avec pdfplumber en nettoyant les en-têtes/pieds tiers."""
+    import pdfplumber
+
+    stem_clean = re.sub(r"\s+", " ", pdf_path.stem).strip()
+    stem_norm = stem_clean.lower()
+    raw_lines: list[str] = []
+
+    with pdfplumber.open(str(pdf_path)) as pdf:
+        for idx, page in enumerate(pdf.pages, 1):
+            txt = page.extract_text() or ""
+            for line in txt.splitlines():
+                l = line.replace("\u2010", "-")
+                l = re.sub(r"[\uf0b7\u2022]", "•", l)
+                l = re.sub(r"[\uf000-\uf8ff]", " ", l)
+                st = l.strip()
+                if not st:
+                    raw_lines.append("")
+                    continue
+                low = st.lower()
+                # Retirer en-têtes/pieds de page externes fréquents
+                if "droit-afrique.com" in low or "droit‐afrique.com" in low:
+                    continue
+                if idx > 1 and low in ("sénégal", "senegal"):
+                    continue
+                if re.match(r"^\d{1,4}$", st):
+                    continue
+                if stem_norm and low.startswith(stem_norm[:18]) and re.search(r"\s\d{1,4}$", st):
+                    continue
+                raw_lines.append(st)
+            raw_lines.append("")
+
+    full_text = "\n".join(raw_lines).strip()
+    if len(re.sub(r"\s+", "", full_text)) < 40:
+        return "", []
+
+    # Regrouper en blocs sémantiques simples (titre, chapitre, article, puce, paragraphe)
+    blocks: list[dict[str, str]] = []
+    buf: list[str] = []
+    buf_kind = "p"
+
+    def flush():
+        nonlocal buf, buf_kind
+        if buf:
+            joined = " ".join(x.strip() for x in buf if x.strip())
+            if joined:
+                blocks.append({"kind": buf_kind, "text": joined})
+            buf = []
+        buf_kind = "p"
+
+    for st in raw_lines:
+        if not st:
+            flush()
+            continue
+        if re.match(r"^(EXPOS[ÉE]\s+DES\s+MOTIFS)$", st, re.I):
+            flush()
+            blocks.append({"kind": "h1", "text": st})
+            continue
+        if re.match(r"^(LIVRE|TITRE|CHAPITRE|SECTION)\s+([IVXLC0-9]+|PREMIER|PREMIÈRE)\b", st, re.I) and len(st) <= 130:
+            flush()
+            blocks.append({"kind": "h1", "text": st})
+            continue
+        if re.match(r"^(Art\.|Article)\s*\d+", st, re.I) and len(st) <= 150:
+            flush()
+            blocks.append({"kind": "h2", "text": st})
+            continue
+        bm = re.match(r"^[•\-]\s*(.+)$", st)
+        if bm:
+            flush()
+            buf_kind = "li"
+            buf.append(bm.group(1))
+            continue
+        if buf and buf_kind == "p" and buf[-1].endswith((".", ";", ":")) and re.match(r"^[A-ZÀÂÇÉÈÊËÎÏÔÛÙÜŸ]", st):
+            flush()
+        buf.append(st)
+
+    flush()
+    return full_text, blocks
+
+
+def render_external_pdf(pdf_path: Path, logo_svg: str, update_date: str) -> tuple[Path | None, list[str]]:
+    """Convertit un PDF externe en PDF ADeL (couverture, sommaire auto si chapitres, en-têtes/pieds)."""
+    title = re.sub(r"\s+", " ", pdf_path.stem).strip()
+    slug = slugify_fr(title)
+    out_path = PDF_DIR / f"{slug}-ADeL.pdf"
+
+    try:
+        full_text, blocks = extract_external_pdf_blocks(pdf_path)
+    except Exception as exc:
+        print(f"[AVERTISSEMENT] PDF externe ignoré ({pdf_path.name}) : {exc}", flush=True)
+        return None, [f"- **{pdf_path.name}** : erreur de lecture PDF ({exc})"]
+
+    if not blocks:
+        print(f"[INFO] PDF scanné / sans texte extractible : {pdf_path.name}", flush=True)
+        return None, [f"- **{pdf_path.name}** : PDF scanné (aucun texte extractible automatiquement — à traiter par OCR ou manuellement)."]
+
+    anomalies = detect_anomalies(pdf_path.name, "PDF externe", full_text)
+
+    toc_items: list[str] = []
+    body_parts: list[str] = []
+    in_ul = False
+    sec_idx = 0
+
+    def close_ul():
+        nonlocal in_ul
+        if in_ul:
+            body_parts.append("</ul>")
+            in_ul = False
+
+    for b in blocks:
+        kind = b["kind"]
+        txt = clean_typo(b["text"])
+        if kind == "h1":
+            close_ul()
+            sec_idx += 1
+            anchor = f"sec-{sec_idx}"
+            toc_items.append(f'<li class="toc-item"><a href="#{anchor}">{txt}</a></li>')
+            body_parts.append(f'<h1 class="bloc-title" id="{anchor}" style="font-size:12pt;border-bottom:1pt solid #14121f;margin-top:6mm">{txt}</h1>')
+        elif kind == "h2":
+            close_ul()
+            body_parts.append(f'<h2 class="art-title">{txt}</h2>')
+        elif kind == "li":
+            if not in_ul:
+                body_parts.append("<ul>")
+                in_ul = True
+            body_parts.append(f"<li>{txt}</li>")
+        else:
+            close_ul()
+            body_parts.append(f"<p>{txt}</p>")
+    close_ul()
+
+    toc_section = (
+        f'<section class="toc-page"><h1 class="toc-heading">Sommaire</h1>'
+        f'<ul class="toc-list">{"".join(toc_items[:60])}</ul></section>'
+        if len(toc_items) >= 2 else ""
+    )
+
+    update_label = f"Version reprise par ADeL, mise à jour du {update_date}"
+    css = base_css(title, update_label)
+
+    html_doc = f"""<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>{html.escape(title)} — ADeL</title><style>{css}</style></head>
+<body>
+  <section class="cover">
+    <div class="cover-logo">{logo_svg}</div>
+    <div>
+      <div class="cover-rule"></div>
+      <div class="cover-kicker">République du Sénégal · Bibliothèque ADeL</div>
+      <h1 class="cover-title">{clean_typo(title.upper())}</h1>
+      <p class="cover-subtitle">Édition mise en forme par l’Académie de droit en ligne</p>
+      <div class="cover-meta">
+        <p class="cover-update">{update_label}</p>
+        <p class="cover-status"><span class="status-pill">BIBLIOTHÈQUE</span>Document repris automatiquement à partir du PDF source. Vérifiez la version en vigueur dans les sources officielles.</p>
+      </div>
+    </div>
+    <div class="cover-footer"><strong>Document de travail établi par ADeL (Académie de droit en ligne).</strong><br>contact : adel.etudiants@gmail.com</div>
+  </section>
+  {toc_section}
+  <main>{''.join(body_parts)}</main>
+</body></html>"""
+
+    HTML(string=html_doc).write_pdf(str(out_path))
+    return out_path, anomalies
+
+
 def main() -> None:
     PDF_DIR.mkdir(parents=True, exist_ok=True)
     logo_svg = load_adel_logo_svg()
@@ -606,16 +802,29 @@ def main() -> None:
                 print(f"[OK FICHES] {out.relative_to(ROOT)} ({len(mat_obj['fiches'])} fiches)")
                 nb_fiches += 1
 
-    # 4. Rapport automatique d'anomalies
+    # 4. PDF externes déposés à la racine ou dans sources-pdf/
+    nb_ext = 0
+    ext_sources = sorted(ROOT.glob("*.pdf"))
+    sources_dir = ROOT / "sources-pdf"
+    if sources_dir.is_dir():
+        ext_sources.extend(sorted(sources_dir.glob("*.pdf")))
+    for pdf_file in ext_sources:
+        out, ext_anoms = render_external_pdf(pdf_file, logo_svg, update_date)
+        anomalies.extend(ext_anoms)
+        if out:
+            print(f"[OK EXTERNE] {out.relative_to(ROOT)}", flush=True)
+            nb_ext += 1
+
+    # 5. Rapport automatique d'anomalies
     report_lines = [
         f"# Rapport automatique de vérification PDF ADeL ({update_date})",
         "",
-        f"Codes/lois générés : **{nb_codes}** · Packs de fiches générés : **{nb_fiches}** · Anomalies détectées : **{len(anomalies)}**",
+        f"Codes/lois (`texte-*.js` / Gestion) : **{nb_codes}** · Packs de fiches (`matiere-*.js`) : **{nb_fiches}** · PDF externes convertis : **{nb_ext}** · Anomalies détectées : **{len(anomalies)}**",
         "",
     ]
     report_lines.extend(anomalies if anomalies else ["Aucune anomalie suspecte détectée."])
     REPORT_PATH.write_text("\n".join(report_lines) + "\n", encoding="utf-8")
-    print(f"Terminé : {nb_codes} code(s) + {nb_fiches} pack(s) de fiches. Rapport : {REPORT_PATH.relative_to(ROOT)}")
+    print(f"Terminé : {nb_codes} code(s) + {nb_fiches} pack(s) de fiches + {nb_ext} PDF externe(s). Rapport : {REPORT_PATH.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

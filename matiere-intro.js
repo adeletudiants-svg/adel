@@ -1,6 +1,7 @@
 window.MATIERE = window.MATIERE || {};
 window.MATIERE.intro = {
   "titre": "Introduction au droit",
+  "niveau": "Licence 1",
   "chapeau": "La règle de droit, ses sources, le juge, l’application de la loi et les droits que chacun peut faire valoir, à partir du droit sénégalais, de ses prolongements OHADA et UEMOA et de la théorie générale du droit.",
   "fiches": [
     {

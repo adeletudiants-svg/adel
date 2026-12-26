@@ -158,6 +158,16 @@ html body .tyb .pas.viv{flex:none;width:30px;height:30px}
 }
 
 </style>
+<style>
+.edi [role=dialog] .croix{position:sticky;top:0;float:right;z-index:5;width:44px;height:44px;min-height:44px;padding:0;margin:0 0 8px 8px;border-radius:50%;justify-content:center;background:light-dark(#fff,#14121f);color:light-dark(#14121f,#fff);font-size:20px}
+[data-barre]{display:flex;gap:8px;margin-block:14px}
+[data-barre] .btn{min-height:44px;padding:8px 16px;font-size:14px;gap:8px;border-radius:99px}
+#corps .fc>.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;max-width:620px;margin-inline:auto}
+#corps .fc>.row>*{width:100%;min-height:48px;margin:0;padding:8px 10px;font-size:15px;gap:8px;justify-content:center;text-align:center}
+@media(max-width:600px){[data-barre]{flex-wrap:wrap}[data-barre] .btn.fav{order:9;flex:1 1 100%;flex-direction:row;min-height:48px}
+[data-barre] .btn{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:4px;min-height:58px;padding:6px 4px;font-size:13px;text-align:center;border-radius:12px}
+#corps .fc>.row>*{flex-direction:column;gap:4px;min-height:60px;padding:6px 4px;font-size:13px}}
+</style>
 </head><body>
 
 <style>
@@ -958,45 +968,59 @@ function minuteur(id,fin){const c=$('corps').querySelector('.fc');if(!c)return;
 const dq0=drawQz;drawQz=function(){dq0();if(!qz||qz.i>=qz.l.length){arret();return}const x=qz.l[qz.i],k=cleQ(x);
  if(qz.c!=null){arret();if(x.o[qz.c]===x.r)note(k);else note(k,{t:'q',q:x.q,r:x.r})}
  minuteur(qz.c==null?k:'',()=>{qz.c=-1;S.q[clq(x)]=0;qz.ko.push(x);drawQz()});
- $('corps').querySelector('.fc')?.insertAdjacentHTML('beforeend',bouton(k,'q'))};
+ ranger(k,'q')};
 const df0=drawFc;drawFc=function(){df0();if(fc.i>=fc.l.length){arret();return}const i=fc.l[fc.i],k=cleC(i);
  minuteur(fc.b?'':k,()=>{fc.b=true;drawFc()});if(fc.b)arret();
- $('corps').querySelector('.fc')?.insertAdjacentHTML('beforeend',bouton(k,'c'))};
-const bouton=(k,t)=>`<p><button type="button" class="btn" data-x="rev" data-t="${t}" aria-pressed="${!!S.rev[k]}">${S.rev[k]?'Marqué à revoir (retirer)':'Marquer à revoir'}</button></p>`;
+ ranger(k,'c')};
+const ico=d=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I={prev:'<path d="M15 5l-7 7 7 7"/>',next:'<path d="M9 5l7 7-7 7"/>',oui:'<path d="M5 12l5 5 9-10"/>',non:'<path d="M4 12a8 8 0 1 0 3-6M4 4v4h4"/>',marque:'<path d="M6 3h12v18l-6-4-6 4z"/>',fav:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/>',coupe:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 20h8"/>'};
+const marque=k=>ico(I.marque)+`<span>${S.rev[k]?'Marquée':'À revoir'}</span>`;
+const bouton=(k,t)=>`<button type="button" class="btn ${S.rev[k]?'f':''}" data-x="rev" data-t="${t}" aria-pressed="${!!S.rev[k]}">${marque(k)}</button>`;
+/* une seule ligne de commandes sous la carte ou la question */
+const ranger=(k,t)=>{const c=$('corps').querySelector('.fc');if(!c)return;let r=c.querySelector(':scope>.row');if(!r){r=document.createElement('div');r.className='row';c.append(r)}
+ for(const b of r.querySelectorAll('[data-a]'))if(I[b.dataset.a])b.innerHTML=ico(I[b.dataset.a])+`<span>${b.textContent}</span>`;
+ const n=r.children.length;if(!(t==='c'&&fc.b))r.insertAdjacentHTML('beforeend',bouton(k,t));if(t==='c'&&n===2&&!fc.b)r.insertBefore(r.lastElementChild,r.children[1])};
 document.addEventListener('click',e=>{if(document.body.classList.contains('edite'))return;
  const a=e.target.closest('#corps [data-a]')?.dataset.a;
  if((a==='oui'||a==='non')&&fc){const i=fc.l[fc.i],c=D[m].cartes[i];note(cleC(i),a==='non'?{t:'c',q:c[1],r:c[2]}:null)}
  const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x;
- if(x==='rev'){const q=b.dataset.t==='q',o=q?qz.l[qz.i]:D[m].cartes[fc.l[fc.i]],k=q?cleQ(o):cleC(fc.l[fc.i]);note(k,S.rev[k]?null:q?{t:'q',q:o.q,r:o.r}:{t:'c',q:o[1],r:o[2]});b.textContent=S.rev[k]?'Marqué à revoir (retirer)':'Marquer à revoir';b.setAttribute('aria-pressed',!!S.rev[k]);barre()}
- if(x==='fav'){const h=location.hash;if(S.fav[h])delete S.fav[h];else S.fav[h]=document.querySelector('.v:not([hidden]) h1')?.textContent.trim()||h;save();barre()}
+ if(x==='rev'){const q=b.dataset.t==='q',o=q?qz.l[qz.i]:D[m].cartes[fc.l[fc.i]],k=q?cleQ(o):cleC(fc.l[fc.i]);note(k,S.rev[k]?null:q?{t:'q',q:o.q,r:o.r}:{t:'c',q:o[1],r:o[2]});b.innerHTML=marque(k);b.classList.toggle('f',!!S.rev[k]);b.setAttribute('aria-pressed',!!S.rev[k]);barre()}
+ if(x==='fav'){const h=location.hash;if(S.fav[h])delete S.fav[h];else S.fav[h]=cible()?.[1]||h;save();barre()}
  if(x==='espace')espace();
  if(x==='ok'){delete S.rev[b.dataset.k];save();b.closest('li').remove();barre()}
  if(x==='non'||b.closest('[data-espace] a'))b.closest('.edi')?.remove()},true);
+/* ce que le bouton favori enregistre : [libellé du bouton, nom dans la liste] ; rien sur les pages de menus */
+function cible(){const h=location.hash,v=document.querySelector('.v:not([hidden])');if(!v)return null;const t=x=>x?.textContent.trim()||'';
+ if(v.id==='matiere'){const n={fiches:['ces fiches','Fiches'],cartes:['ces flashcards','Flashcards'],quiz:['ce quiz','Quiz'],cas:['ce cas pratique','Cas pratique'],carte:['cette carte mentale','Carte mentale']}[tab];return n&&[n[0],D[m].titre+' : '+n[1]]}
+ if(/^#article-/.test(h))return['cet article',[t($('btx')),t($('ares')?.querySelector('h1'))||h.split('-').pop()].filter(Boolean).join(', ')];
+ if(/^#lire-/.test(h))return['ce texte',[t($('btx')),t($('acorps')?.querySelector('h1'))].filter(Boolean).join(', ')];
+ if(/^#doc-/.test(h))return['ce document',t($('dt'))];
+ return null}
 function barre(){document.querySelector('[data-barre]')?.remove();const v=document.querySelector('.v:not([hidden])');if(!v||v.id==='gestion')return;
- const n=Object.keys(S.rev).length,h=location.hash,d=document.createElement('div');d.className='w row';d.dataset.barre='';d.style.marginBlock='14px';
- d.innerHTML=`<button type="button" class="btn ${n?'f':''}" data-x="espace">${n?n+' point'+(n>1?'s':'')+' à revoir':'Mes révisions'}</button>`+(h&&h!=='#accueil'?`<button type="button" class="btn" data-x="fav" aria-pressed="${!!S.fav[h]}">${S.fav[h]?'★ Dans mes favoris':'☆ Ajouter aux favoris'}</button>`:'');
+ const n=Object.keys(S.rev).length,h=location.hash,d=document.createElement('div');d.className='w';d.dataset.barre='';
+ d.innerHTML=`<button type="button" class="btn ${n?'f':''}" data-x="espace">${ico(I.marque)}<span>${n?n+' à revoir':'Mes révisions'}</span></button>`+(cible()?`<button type="button" class="btn fav ${S.fav[h]?'f':''}" data-x="fav" aria-pressed="${!!S.fav[h]}">${ico(I.fav)}<span>${S.fav[h]?'Retirer':'Ajouter'} ${cible()[0]} ${S.fav[h]?'des':'aux'} favoris</span></button>`:'');
  const t=v.querySelector(':scope>.top,:scope>.hero');t?t.after(d):v.prepend(d)}
 function espace(){const el=document.createElement('div');el.className='edi';const R=Object.entries(S.rev),F=Object.entries(S.fav);
  const P=Object.keys(D).filter(k=>D[k]?.cartes&&D[k]?.quiz).map(k=>{const cs=D[k].cartes.filter((c,i)=>S.su[k+i]===1).length,qs=D[k].quiz.filter(q=>S.q[clq({q:q[0]},k)]===1).length,tot=D[k].cartes.length+D[k].quiz.length;return{t:D[k].titre,cs,qs,c:D[k].cartes.length,q:D[k].quiz.length,p:tot?Math.round((cs+qs)*100/tot):0}}).filter(z=>z.cs+z.qs);
- el.innerHTML=`<div role="dialog" aria-modal="true" aria-label="Mes révisions" data-espace style="max-height:85vh;overflow:auto"><div class="row"><button class="btn" data-x="non">Fermer</button></div><h2>À revoir (${R.length})</h2><ul class="liste">${R.map(([k,z])=>`<li style="display:block"><details><summary>${z.q}</summary><p><mark>${z.r}</mark></p></details><small>${E(D[z.m]?.titre||'')}</small> <a href="${E(z.h)}">Y revenir</a> <button data-x="ok" data-k="${E(k)}">C’est acquis</button></li>`).join('')||'<li>Rien à revoir pour le moment.</li>'}</ul><h2>Favoris</h2><ul class="liste">${F.map(([h,t])=>`<li><a href="${E(h)}">${E(t)}</a></li>`).join('')||'<li>Touche « Ajouter aux favoris » sur une page.</li>'}</ul><p data-hl></p><h2>Progression</h2>${P.map(z=>`<p><b>${E(z.t)}</b> : ${z.p} %<br><progress max="100" value="${z.p}" style="width:100%"></progress><br><small>${z.cs}/${z.c} cartes sues, ${z.qs}/${z.q} questions réussies</small></p>`).join('')||'<p>Fais un quiz ou des flashcards pour voir ta progression.</p>'}</div>`;
+ el.innerHTML=`<div role="dialog" aria-modal="true" aria-label="Mes révisions" data-espace style="max-height:85vh;overflow:auto"><button type="button" class="croix" data-x="non" aria-label="Fermer">✕</button><h2>À revoir (${R.length})</h2><ul class="liste">${R.map(([k,z])=>`<li style="display:block"><details><summary>${z.q}</summary><p><mark>${z.r}</mark></p></details><small>${E(D[z.m]?.titre||'')}</small> <a href="${E(z.h)}">Y revenir</a> <button data-x="ok" data-k="${E(k)}">C’est acquis</button></li>`).join('')||'<li>Rien à revoir pour le moment.</li>'}</ul><h2>Favoris</h2><ul class="liste">${F.map(([h,t])=>`<li><a href="${E(h)}">${E(t)}</a></li>`).join('')||'<li>Ajoute une matière, un article ou un document à tes favoris pour le retrouver ici.</li>'}</ul><p data-hl></p><h2>Progression</h2>${P.map(z=>`<p><b>${E(z.t)}</b> : ${z.p} %<br><progress max="100" value="${z.p}" style="width:100%"></progress><br><small>${z.cs}/${z.c} cartes sues, ${z.qs}/${z.q} questions réussies</small></p>`).join('')||'<p>Fais un quiz ou des flashcards pour voir ta progression.</p>'}</div>`;
  el.addEventListener('click',e=>{if(e.target.closest('a'))setTimeout(()=>el.remove())});el.onkeydown=e=>{if(e.key==='Escape')el.remove()};document.body.append(el);el.querySelector('button').focus();synchro(r=>{const z=el.querySelector('[data-hl]');if(z)z.textContent=`Documents disponibles hors connexion : ${r.ok} sur ${r.total}`})}
 const rt0=route;route=function(f){arret();rt0(f);barre()};
 /* classement mensuel, pseudonyme sans compte */
 const nivDe=k=>{const l=MAT[k]?.[1]||(k==='intro'?'l1':'l2');return l==='l1'?'L1':l==='l2'?'L2':'L3 / Master'};
-const api=async o=>{const r=await fetch('api/classement',{method:'POST',body:JSON.stringify(o)}),j=await r.json().catch(()=>({erreur:'Le classement n’est pas encore activé.'}));if(!r.ok||j.erreur)throw new Error(j.erreur||'Indisponible.');return j};
+const api=async o=>{const r=await fetch('api/classement',{method:'POST',body:JSON.stringify(o)}).catch(()=>{throw new Error('Le classement ne répond pas. Vérifie ta connexion, puis réessaie.')}),j=await r.json().catch(()=>({erreur:`Classement non activé : le dossier functions n’est pas déployé (code ${r.status}).`}));if(!r.ok||j.erreur)throw new Error(j.erreur||'Indisponible.');return j};
 let envoi=false;
 const envoyer=async()=>{if(envoi||!S.cl||!S.file?.length||!navigator.onLine)return;envoi=true;const L=S.file.slice(0,100);try{await api({action:'points',id:S.cl.id,q:L.map(k=>({q:k,n:nivDe(k.split('|')[0])}))});S.file=S.file.filter(x=>!L.includes(x));save()}catch(e){}envoi=false};
 addEventListener('online',envoyer);
 const dqc=drawQz;drawQz=function(){dqc();if(!S.cl||!qz||qz.i>=qz.l.length||qz.c==null)return;const x=qz.l[qz.i];if(x.o[qz.c]===x.r){const k=cleQ(x);S.file||=[];if(!S.file.includes(k)){S.file.push(k);save()}envoyer()}};
 async function classement(){const el=document.createElement('div');el.className='edi';const NIV=['L1','L2','L3 / Master'];
- el.innerHTML=`<div role="dialog" aria-modal="true" aria-label="Classement du mois" style="max-height:85vh;overflow:auto"><div class="row"><button class="btn" data-f>Fermer</button></div><h2>Classement du mois</h2><p>Un point par question de quiz réussie, comptée une fois par mois, dans le niveau de la matière. Remise à zéro le 1er du mois.</p><p data-c></p><label>Niveau <select data-n>${NIV.map(n=>`<option ${MAT[m]&&nivDe(m)===n?'selected':''}>${n}</option>`).join('')}</select></label><ol data-l></ol><label for="cl-p">Ton pseudonyme (pas ton vrai nom)</label><input type="text" id="cl-p" maxlength="20" value="${E(S.cl?.pseudo||'')}"><p class="aide">En participant, ton pseudonyme, le niveau et les codes des questions réussies sont enregistrés en ligne et ton pseudonyme est visible de tous. Tu peux tout supprimer ici.</p><div class="row"><button class="btn f" data-ok>${S.cl?'Mettre à jour':'Participer'}</button>${S.cl?'<button data-s>Supprimer ma participation</button>':''}</div><p class="aide" data-m aria-live="polite"></p></div>`;
+ el.innerHTML=`<div role="dialog" aria-modal="true" aria-label="Classement du mois" style="max-height:85vh;overflow:auto"><button type="button" class="croix" data-f aria-label="Fermer">✕</button><h2>Classement du mois</h2><p>Un point par question de quiz réussie, comptée une fois par mois, dans le niveau de la matière. Remise à zéro le 1er du mois.</p><p data-c></p><label>Niveau <select data-n>${NIV.map(n=>`<option ${MAT[m]&&nivDe(m)===n?'selected':''}>${n}</option>`).join('')}</select></label><ol data-l></ol><label for="cl-p">Ton pseudonyme (pas ton vrai nom)</label><input type="text" id="cl-p" maxlength="20" value="${E(S.cl?.pseudo||'')}"><p class="aide">En participant, ton pseudonyme, le niveau et les codes des questions réussies sont enregistrés en ligne et ton pseudonyme est visible de tous. Tu peux tout supprimer ici.</p><div class="row"><button class="btn f" data-ok>${S.cl?'Mettre à jour':'Participer'}</button>${S.cl?'<button data-s>Supprimer ma participation</button>':''}</div><p class="aide" data-m aria-live="polite"></p></div>`;
  document.body.append(el);const $$=s=>el.querySelector(s),dire=t=>$$('[data-m]').textContent=t;
  const liste=async()=>{$$('[data-l]').innerHTML='<li>Chargement…</li>';try{await envoyer();const r=await api({action:'liste',niveau:$$('[data-n]').value});$$('[data-c]').innerHTML=r.champion?`🏆 <b>Meilleur juriste du mois dernier : ${E(r.champion.pseudo)}</b> (${+r.champion.points} points)`:'';$$('[data-l]').innerHTML=r.liste.map(z=>`<li>${z.pseudo===S.cl?.pseudo?'<b>':''}${E(z.pseudo)} : ${+z.points} point${z.points>1?'s':''}${z.pseudo===S.cl?.pseudo?' (toi)</b>':''}</li>`).join('')||'<li>Personne pour le moment.</li>'}catch(e){$$('[data-l]').innerHTML='';dire(navigator.onLine?e.message:'Connecte-toi à Internet pour voir le classement.')}};
  $$('[data-n]').onchange=liste;$$('[data-f]').onclick=()=>el.remove();el.onkeydown=e=>{if(e.key==='Escape')el.remove()};
  $$('[data-ok]').onclick=async()=>{const id=S.cl?.id||crypto.randomUUID(),pseudo=$$('#cl-p').value.trim();try{await api({action:'inscrire',id,pseudo});S.cl={id,pseudo};save();el.remove();classement()}catch(e){dire(e.message)}};
  if(S.cl)$$('[data-s]').onclick=async()=>{if(!confirm('Supprimer ta participation et tes points ?'))return;try{await api({action:'supprimer',id:S.cl.id});delete S.cl;delete S.file;save();el.remove()}catch(e){dire(e.message)}};
  liste()}
-const br0=barre;barre=function(){br0();const d=document.querySelector('[data-barre]');if(!d)return;const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Classement';b.onclick=classement;d.append(b)};
+const br0=barre;barre=function(){br0();const d=document.querySelector('[data-barre]');if(!d)return;const b=document.createElement('button');b.type='button';b.className='btn';b.innerHTML=ico(I.coupe)+'<span>Classement</span>';b.onclick=classement;d.append(b)};
 function synchro(cb){navigator.serviceWorker?.ready.then(r=>{const c=new MessageChannel();c.port1.onmessage=e=>cb?.(e.data);r.active?.postMessage('synchro',[c.port2])})}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});synchro();addEventListener('online',()=>synchro())}
 addEventListener('hashchange',route);

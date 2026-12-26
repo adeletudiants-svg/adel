@@ -1,5 +1,5 @@
 /* ADeL : lecture hors connexion */
-const C='adel-v3';
+const C='adel-v6';
 const TEXTES=['audcg','auscgie','cocc','constitution','cpc','cpp','donnees','famille','penal','traite'].map(n=>'texte-'+n+'.js');
 const PDF=['acte-uniforme-droit-commercial-general','acte-uniforme-societes-commerciales','code-de-la-famille','code-de-procedure-civile','code-de-procedure-penale','code-des-obligations-civiles-et-commerciales','code-penal','constitution-du-senegal','loi-sur-les-donnees-personnelles','traite-ohada'].map(n=>'pdf/'+n+'.pdf');
 const bon=(req,r)=>r&&r.ok&&r.status===200&&!(/\.(js|txt|json|pdf)$/.test(new URL(req.url).pathname)&&/text\/html/.test(r.headers.get('content-type')||''));

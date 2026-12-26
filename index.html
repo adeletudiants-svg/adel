@@ -1165,58 +1165,17 @@ async function classement(){const el=document.createElement('div');el.className=
 const clHdr=$('cl-hdr');if(clHdr)clHdr.onclick=classement;
 const pdfIco=`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6m-3 3 3 3 3-3"/></svg>`;
 function exporterFichesPDF(matKey,idx){
+  /* téléchargement direct d'un fichier PDF, sans passer par l'impression */
   const d=D[matKey];if(!d||!Array.isArray(d.fiches))return;
-  const liste=idx==null?d.fiches.map((x,i)=>({x,i})).filter(o=>o.x&&o.x.f):(d.fiches[idx]?.f?[{x:d.fiches[idx],i:idx}]:[]);
-  if(!liste.length)return;
-  const complet=idx==null&&liste.length>1;
-  const nv=nivDe(matKey);
-  const titreDoc=complet?`${d.titre} — Livret de fiches`:`${liste[0].x.t} — ${d.titre}`;
-  const htmlFiches=liste.map(({x,i},pos)=>{
-    const f=x.f;
-    const tbl=f.compare?`<table><thead><tr>${f.compare[0].map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${f.compare.slice(1).map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>`:'';
-    const blocs=(f.blocs||[]).map(b=>`<section><h3>${b[0]}</h3><ul>${(b[1]||[]).map(l=>`<li>${l}</li>`).join('')}</ul></section>`).join('');
-    return `<article class="fp${complet&&pos<liste.length-1?' pb':''}"><div class="fp-head"><span class="fp-num">Fiche ${i+1}</span><h2>${E(x.t)}</h2></div><p class="idee">${f.idee||''}</p>${tbl}${blocs}${f.piege?`<div class="pg"><b>L’erreur à éviter :</b> ${f.piege}</div>`:''}${f.refs?`<p class="ref"><b>Textes et références :</b> ${f.refs}</p>`:''}</article>`;
-  }).join('');
-  const sommaire=complet?`<div class="cover"><div class="brand">ADeL <span>Académie de droit en ligne</span></div><h1>${E(d.titre)}</h1><p class="nv">${E(nv)} · ${liste.length} fiches de cours</p>${d.chapeau?`<p class="chap">${E(d.chapeau)}</p>`:''}<div class="toc"><h2>Sommaire</h2><ol>${liste.map(({x,i})=>`<li><span>Fiche ${i+1}</span> — ${E(x.t)}</li>`).join('')}</ol></div></div>`:`<div class="mini-head"><div class="brand">ADeL <span>${E(d.titre)} · ${E(nv)}</span></div></div>`;
-  const doc=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${E(titreDoc)}</title><style>
-    @page{size:A4;margin:16mm 15mm}
-    *{box-sizing:border-box}
-    body{font-family:Georgia,'Times New Roman',serif;color:#14121f;background:#fff;margin:0;line-height:1.5;font-size:10.5pt}
-    .brand{font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:13pt;display:inline-flex;align-items:baseline;gap:8px;padding:4px 10px;background:#ffe600;border:1.5px solid #14121f;border-radius:6px;margin-bottom:14px}
-    .brand span{font-weight:600;font-size:9pt;opacity:.85}
-    .cover{page-break-after:always;padding-top:18mm}
-    .cover h1{font-family:Arial,Helvetica,sans-serif;font-size:28pt;line-height:1.12;margin:10px 0 8px}
-    .nv{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:11pt;color:#444;margin:0 0 12px}
-    .chap{font-size:11.5pt;color:#2e2a40;max-width:60ch;margin:0 0 22px}
-    .toc{border-top:2px solid #14121f;padding-top:12px}
-    .toc h2{font-family:Arial,Helvetica,sans-serif;font-size:13pt;margin:0 0 10px;text-transform:uppercase;letter-spacing:.04em}
-    .toc ol{margin:0;padding-left:20px;columns:1;font-size:10.5pt}
-    .toc li{margin:5px 0}
-    .mini-head{border-bottom:2px solid #14121f;margin-bottom:14px;padding-bottom:6px}
-    .fp{break-inside:avoid-page}
-    .pb{page-break-after:always}
-    .fp-head{border-left:5px solid #ffe600;padding-left:10px;margin:0 0 12px}
-    .fp-num{font-family:Arial,Helvetica,sans-serif;font-size:8.5pt;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#555}
-    .fp-head h2{font-family:Arial,Helvetica,sans-serif;font-size:17pt;margin:2px 0 0;line-height:1.2}
-    .idee{background:#fffbe0;border:1px solid #e6cd3d;border-radius:6px;padding:9px 12px;margin:0 0 12px;font-style:italic}
-    table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:9.5pt;break-inside:avoid}
-    th,td{border:1px solid #bbb;padding:6px 8px;text-align:left;vertical-align:top}
-    thead th{background:#f0eff6;font-family:Arial,Helvetica,sans-serif;font-weight:700}
-    tbody th{background:#fafafa;width:24%}
-    section{margin:10px 0;break-inside:avoid}
-    section h3{font-family:Arial,Helvetica,sans-serif;font-size:11.5pt;margin:0 0 5px;color:#14121f;border-bottom:1px solid #ddd;padding-bottom:2px}
-    ul{margin:4px 0 8px;padding-left:18px}
-    li{margin:3.5px 0}
-    .pg{background:#fff0ef;border-left:4px solid #db1420;padding:8px 11px;margin:12px 0;font-size:9.8pt;break-inside:avoid}
-    .ref{font-family:Arial,Helvetica,sans-serif;font-size:8.8pt;color:#444;border-top:1px solid #ddd;padding-top:6px;margin-top:12px}
-    .ft{font-family:Arial,Helvetica,sans-serif;font-size:8pt;color:#777;text-align:center;margin-top:16px}
-  </style></head><body>${sommaire}${htmlFiches}<div class="ft">Document généré depuis ADeL — Académie de droit en ligne</div></body></html>`;
-  const fr=document.createElement('iframe');
-  fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
-  document.body.append(fr);
-  const w=fr.contentWindow;
-  w.document.open();w.document.write(doc);w.document.close();
-  setTimeout(()=>{try{w.focus();w.print()}catch(e){}setTimeout(()=>fr.remove(),2000)},250);
+  const liste=d.fiches.map((x,i)=>({x,i})).filter(o=>o.x?.f&&(idx==null||o.i===idx));if(!liste.length)return;
+  const t=s=>{const z=document.createElement('template');z.innerHTML=String(s??'');return z.content.textContent},B=[];
+  for(const{x,i}of liste){const f=x.f;B.push({text:'Fiche '+(i+1)+' : '+t(x.t),level:1});if(f.idee)B.push({text:t(f.idee),callout:'Note'});
+    if(f.compare){B.push({text:'Comparaison',level:2});for(const r of f.compare.slice(1)){B.push({text:t(r[0]),level:3});r.slice(1).forEach((c,k)=>B.push({text:'• '+t(f.compare[0][k+1])+' : '+t(c),list:true}))}}
+    for(const b of f.blocs||[]){B.push({text:t(b[0]),level:2});for(const l of b[1]||[])B.push({text:'• '+t(l),list:true})}
+    if(f.piege)B.push({text:t(f.piege),callout:'Attention'});if(f.refs)B.push({text:'Textes et références : '+t(f.refs)})}
+  const nom=t(liste.length>1?d.titre+' fiches':d.titre+' fiche '+(liste[0].i+1)).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,'-').toLowerCase();
+  bulle('Préparation du PDF…');
+  telechargerPDF(liste.length>1?d.titre+' : livret de fiches':t(liste[0].x.t),d.titre+' · '+nivDe(matKey),B,nom+'.pdf').catch(()=>alert('Le PDF n’a pas pu être créé. Vérifie ta connexion puis réessaie.'));
 }
 document.addEventListener('click',e=>{
   const bt=e.target.closest('[data-pdf]');
@@ -1225,12 +1184,69 @@ document.addEventListener('click',e=>{
   exporterFichesPDF(m,+bt.getAttribute('data-pdf'));
 });
 const br0=barre;barre=function(){br0();const d=document.querySelector('[data-barre]');if(!d)return;if(D[m]?.fiches?.some(x=>x&&x.f)){const p=document.createElement('button');p.type='button';p.className='btn';p.innerHTML=pdfIco+'<span>Fiches en PDF</span>';p.onclick=()=>exporterFichesPDF(m,null);d.append(p)}};
-function synchro(cb){navigator.serviceWorker?.ready.then(r=>{const c=new MessageChannel();c.port1.onmessage=e=>cb?.(e.data);r.active?.postMessage('synchro',[c.port2])})}
+/* commentaires et suggestions, validés dans Gestion */
+const avis=async o=>{const r=await fetch('api/avis',{method:'POST',body:JSON.stringify(o)}).catch(()=>{throw new Error('Connecte-toi à Internet, puis réessaie.')}),j=await r.json().catch(()=>({erreur:'Les commentaires ne sont pas encore activés.'}));if(!r.ok||j.erreur)throw new Error(j.erreur||'Indisponible.');return j};
+function commentaires(){const h=location.hash||'#accueil',v=document.querySelector('.v:not([hidden])'),contenu=v?.id==='matiere'||/^#(article|lire|doc)-/.test(h);
+ const titre=v?.id==='matiere'?D[m].titre+' : '+tab:(cible()?.[1]||v?.querySelector('h1')?.textContent.trim()||h);
+ const el=document.createElement('div');el.className='edi';
+ el.innerHTML=`<div role="dialog" aria-modal="true" aria-label="Commentaires" style="max-height:85vh;overflow:auto"><button type="button" class="croix" data-x="non" aria-label="Fermer">✕</button><h2>${contenu?'Commentaires':'Une suggestion ?'}</h2><div data-l></div><p><label for="av-t">Type de message</label> <select id="av-t">${contenu?'<option value="commentaire">Commentaire public</option>':''}<option value="suggestion">Suggestion ou erreur (privé)</option></select></p><label for="av-p">Ton pseudonyme</label><input type="text" id="av-p" maxlength="20" value="${E(S.cl?.pseudo||'')}"><label for="av-x">Ton message</label><textarea id="av-x" maxlength="1000" style="min-height:110px"></textarea><p class="aide">Un commentaire public apparaît après validation. N’écris aucune information personnelle.</p><div class="row"><button type="button" class="btn f" data-e>Envoyer</button></div><p class="aide" data-m aria-live="polite"></p></div>`;
+ document.body.append(el);const $$=s=>el.querySelector(s);el.onkeydown=e=>{if(e.key==='Escape')el.remove()};
+ if(contenu)avis({action:'liste',cible:h}).then(r=>{$$('[data-l]').innerHTML=r.liste.map(c=>`<p><b>${E(c.pseudo)}</b> <small>${new Date(c.ts).toLocaleDateString('fr')}</small><br>${E(c.texte)}</p>`).join('')||'<p>Aucun commentaire pour le moment.</p>'}).catch(e=>{$$('[data-l]').textContent=e.message});
+ $$('[data-e]').onclick=async()=>{const b=$$('[data-e]');b.disabled=true;try{await avis({action:'envoyer',cible:h,titre,type:$$('#av-t').value,pseudo:$$('#av-p').value,texte:$$('#av-x').value});$$('#av-x').value='';$$('[data-m]').textContent='Merci, ton message a été envoyé.'}catch(e){$$('[data-m]').textContent=e.message}b.disabled=false}}
+const br1=barre;barre=function(){br1();const d=document.querySelector('[data-barre]');if(!d)return;const b=document.createElement('button');b.type='button';b.className='btn';b.innerHTML=ico('<path d="M4 4h16v12H9l-5 4z"/>')+'<span>Avis</span>';b.onclick=commentaires;d.append(b)};
+/* validation dans la page Gestion */
+{const s=document.createElement('section');s.className='w st';s.innerHTML='<h2>Commentaires et suggestions</h2><label for="ad-c">Mot de passe des commentaires</label><input type="password" id="ad-c" autocomplete="off"><div class="row"><button type="button" class="btn">Afficher les messages</button></div><div aria-live="polite"></div>';$('gestion').append(s);
+ const L=s.lastElementChild,go=async(action,id)=>{try{const r=await avis({action,id,cle:s.querySelector('input').value});L.innerHTML=r.liste.map(c=>`<p><small>${E(c.titre)} · <a href="${E(c.cible.startsWith('#')?c.cible:'#accueil')}">voir</a> · ${c.type==='commentaire'?(c.publie?'publié':'à valider'):'suggestion privée'}</small><br><b>${E(c.pseudo)}</b> : ${E(c.texte)}<br>${c.type==='commentaire'&&!c.publie?`<button type="button" data-a1="publier" data-id="${+c.id}">Publier</button> `:''}<button type="button" data-a1="supprimer" data-id="${+c.id}">Supprimer</button></p>`).join('')||'<p>Aucun message.</p>'}catch(e){L.textContent=e.message}};
+ s.querySelector('.btn').onclick=()=>go('attente');
+ L.onclick=e=>{const b=e.target.closest('[data-a1]');if(b&&(b.dataset.a1!=='supprimer'||confirm('Supprimer ce message ?')))go(b.dataset.a1,+b.dataset.id)}}
+/* PDF des textes : le fichier du dossier pdf/ s'il existe, sinon génération */
+const PDFS={audcg:'acte-uniforme-droit-commercial-general',auscgie:'acte-uniforme-societes-commerciales',famille:'code-de-la-famille',cpc:'code-de-procedure-civile',cpp:'code-de-procedure-penale',cocc:'code-des-obligations-civiles-et-commerciales',penal:'code-penal',constitution:'constitution-du-senegal',donnees:'loi-sur-les-donnees-personnelles',traite:'traite-ohada'};
+const enregistrer=(blob,nom)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nom;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
+window.addEventListener('click',async e=>{const b=e.target.closest?.('[data-export-text]');if(!b||document.body.classList.contains('edite'))return;const c=b.dataset.exportText,n=PDFS[c];if(!n)return;e.preventDefault();e.stopPropagation();
+ try{const r=await fetch('pdf/'+n+'.pdf');if(r.ok&&/pdf/.test(r.headers.get('content-type')||''))return enregistrer(await r.blob(),n+'.pdf')}catch(x){}
+ exporterTextePDF(c).catch(()=>alert('Le PDF n’a pas pu être créé. Vérifie ta connexion puis réessaie.'))},true);
+/* bouton de retour en haut */
+{const b=document.createElement('button');b.type='button';b.className='haut';b.hidden=true;b.setAttribute('aria-label','Remonter en haut');b.title='Remonter en haut';b.innerHTML=ico('<path d="M12 19V5M5 12l7-7 7 7"/>');document.body.append(b);
+ b.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+ addEventListener('scroll',()=>{b.hidden=scrollY<500},{passive:true})}
+/* documents du dossier pdf/ : liste créée depuis Gestion, affichée dans la Bibliothèque */
+{const sec=document.createElement('section');sec.className='w st';sec.hidden=true;sec.innerHTML='<h2>Tous les documents PDF</h2><label for="doc-q">Chercher un document</label><input type="search" id="doc-q"><ul class="liste"></ul>';$('bibliotheque').append(sec);
+ const simple=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),titre=n=>{const t=n.replace(/\.pdf$/i,'').replace(/[-_]+/g,' ').trim();return t.charAt(0).toUpperCase()+t.slice(1)};let L=[];
+ const dessine=()=>{const q=simple(sec.querySelector('input').value);sec.querySelector('ul').innerHTML=L.filter(n=>simple(titre(n)).includes(q)).map(n=>`<li><a href="pdf/${encodeURIComponent(n)}" download>${E(titre(n))}</a></li>`).join('')||'<li>Aucun document trouvé.</li>'};
+ sec.querySelector('input').oninput=dessine;
+ const charge=async()=>{try{const r=await fetch('pdf/liste.json',{cache:'no-cache'});L=await r.json();dessine()}catch(e){L=[]}sec.hidden=!L.length||location.hash!=='#bibliotheque'};
+ addEventListener('hashchange',charge);charge();
+ const g=document.createElement('section');g.className='w st';g.innerHTML='<h2>Documents du dossier pdf</h2><p class="aide">Après avoir ajouté des PDF dans le dossier pdf sur GitHub, connecte-toi ci-dessus puis mets à jour la liste.</p><div class="row"><button type="button" class="btn f">Mettre à jour la bibliothèque</button></div><p class="aide" aria-live="polite"></p>';$('gestion').append(g);
+ g.querySelector('button').onclick=async()=>{const m=g.lastElementChild;let c=null;try{c=JSON.parse(sessionStorage.getItem('adel-acces'))}catch(e){}if(!c){m.textContent='Connecte-toi d’abord en haut de cette page.';return}
+  const gh=(ch,o={})=>fetch(`https://api.github.com/repos/${c.d}/contents/${ch}`,{cache:'no-store',...o,headers:{Authorization:'Bearer '+c.k,Accept:'application/vnd.github+json'}});
+  try{m.textContent='Lecture du dossier…';const r=await gh('pdf');if(!r.ok)throw 0;const noms=(await r.json()).filter(f=>f.type==='file'&&/\.pdf$/i.test(f.name)).map(f=>f.name).sort((a,b)=>a.localeCompare(b,'fr'));
+   const old=await gh('pdf/liste.json'),sha=old.ok?(await old.json()).sha:undefined;
+   const w=await gh('pdf/liste.json',{method:'PUT',body:JSON.stringify({message:'Liste des PDF',content:btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(noms)))),sha})});if(!w.ok)throw 0;
+   m.textContent=noms.length+' documents enregistrés. Ils apparaîtront dans la Bibliothèque après la mise en ligne, dans quelques minutes.'}catch(e){m.textContent='La liste n’a pas pu être mise à jour. Vérifie la connexion, le dépôt et le dossier pdf.'}}}
+/* téléchargement hors connexion au choix, puis automatique ; retrait groupé des anciens documents */
+{const z=document.createElement('div');z.className='w';z.innerHTML='<div class="row"><button type="button" class="btn f"></button></div><p class="aide" aria-live="polite"></p>';$('rayons').before(z);
+ const b=z.querySelector('button'),p=z.lastElementChild,etat=()=>b.textContent=S.hl?'Documents hors connexion : actualiser':'Télécharger pour lire hors connexion';etat();
+ b.onclick=()=>{if(!navigator.serviceWorker?.controller){p.textContent='Recharge la page une fois, puis réessaie.';return}if(!S.hl&&!confirm('Télécharger tous les documents ? Cela peut consommer beaucoup de données : le Wi-Fi est conseillé.'))return;S.hl=true;save();etat();p.textContent='Téléchargement en cours, garde la page ouverte…';
+  synchro(r=>p.textContent=r.ok<r.total?`${r.ok} documents sur ${r.total} enregistrés. Touche à nouveau le bouton pour réessayer.`:`Les ${r.total} documents sont disponibles hors connexion. Les nouveaux seront ajoutés automatiquement.`)};
+ const g=document.createElement('section');g.className='w st';g.innerHTML='<h2>Retirer les anciens documents</h2><p class="aide">Retire de la liste des documents ajoutés par cette page. Les fichiers restent sur GitHub.</p><div class="row"><button type="button" class="btn">Afficher la liste</button></div><div></div><p class="aide" aria-live="polite"></p>';$('gestion').append(g);
+ const L=g.children[3],msg=g.lastElementChild;
+ const acces=()=>{try{return JSON.parse(sessionStorage.getItem('adel-acces'))}catch(e){return null}};
+ const gh=(c,o={})=>fetch(`https://api.github.com/repos/${c.d}/contents/ajouts.json`,{cache:'no-store',...o,headers:{Authorization:'Bearer '+c.k,Accept:o.method?'application/vnd.github+json':'application/vnd.github.raw+json'}});
+ const lit=async c=>{const r=await gh(c);if(!r.ok)throw 0;return r.json()};
+ g.querySelector('.btn').onclick=async()=>{const c=acces();if(!c){msg.textContent='Connecte-toi d’abord en haut de cette page.';return}
+  try{const j=await lit(c),D2=(j.ajouts||[]).filter(a=>a.type!=='audio');L.innerHTML=D2.length?'<p><label><input type="checkbox" data-tous> Tout cocher</label></p>'+D2.map(a=>`<p><label><input type="checkbox" value="${E(a.id)}"> ${E(a.titre||a.id)}</label></p>`).join('')+'<div class="row"><button type="button" data-ret>Retirer les documents cochés</button></div>':'<p>Aucun document.</p>';msg.textContent=''}catch(e){msg.textContent='Lecture impossible. Vérifie la connexion et le dépôt.'}};
+ L.onchange=e=>{if(e.target.matches('[data-tous]'))L.querySelectorAll('input[value]').forEach(x=>x.checked=e.target.checked)};
+ L.onclick=async e=>{if(!e.target.matches('[data-ret]'))return;const ids=[...L.querySelectorAll('input[value]:checked')].map(x=>x.value),c=acces();if(!ids.length||!c||!confirm('Retirer '+ids.length+' document(s) ?'))return;
+  try{msg.textContent='Enregistrement…';const m=await fetch(`https://api.github.com/repos/${c.d}/contents/ajouts.json`,{cache:'no-store',headers:{Authorization:'Bearer '+c.k}});if(!m.ok)throw 0;const sha=(await m.json()).sha,j=await lit(c);j.ajouts=j.ajouts.filter(a=>!ids.includes(String(a.id)));
+   const u=new TextEncoder().encode(JSON.stringify(j,null,1));let t='';for(let i=0;i<u.length;i+=30000)t+=String.fromCharCode(...u.subarray(i,i+30000));
+   const r=await gh(c,{method:'PUT',body:JSON.stringify({message:'Retrait de documents',content:btoa(t),sha})});if(!r.ok)throw 0;L.innerHTML='';msg.textContent=ids.length+' document(s) retiré(s). La mise en ligne prend quelques minutes.'}catch(x){msg.textContent='Le retrait n’a pas fonctionné. Rien n’a été modifié : réessaie.'}}}
+function synchro(cb){navigator.serviceWorker?.ready.then(r=>{const c=new MessageChannel();c.port1.onmessage=e=>cb?.(e.data);r.active?.postMessage(S.hl?'tout':'synchro',[c.port2])})}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});synchro();addEventListener('online',()=>synchro())}
 addEventListener('hashchange',route);
 route(true);
 }
 </script>
+<style>.haut{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;width:48px;height:48px;min-height:48px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#ffe600;color:#14121f;border:2px solid #14121f;cursor:pointer;box-shadow:0 3px 10px #0004}.haut[hidden],body:has(.edi) .haut,body.edite .haut{display:none}</style>
 <style id="adel-mobile">
 html header .th{align-self:center;flex:none;display:grid;place-items:center;width:44px;height:44px;min-height:0;margin:0;padding:0;border:2px solid #14121f;border-radius:50%;background:#fff;color:#14121f;cursor:pointer}
 html header .th svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}

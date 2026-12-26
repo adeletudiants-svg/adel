@@ -1,2211 +1,1412 @@
+// Droit pénal général (ADeL), Code pénal du Sénégal (loi n° 65-60)
 window.MATIERE = window.MATIERE || {};
 window.MATIERE.penal = {
-  "titre": "Droit pénal général",
-  "chapeau": "Théorie générale de l’infraction, de l’agent pénal et de la sanction pénale, articulée entre le cours de droit pénal général et le Code pénal du Sénégal (version consolidée 2026).",
-  "fiches": [
-    {
-      "t": "Introduction : objet, fondements et sources du droit pénal",
-      "f": {
-        "idee": "Le droit pénal (ou droit criminel) est l’ensemble des règles juridiques pourvues d’une peine régissant l’exercice de la répression par l’État. Il protège l’ordre social et les valeurs essentielles en incriminant et sanctionnant les comportements qui y portent atteinte.",
-        "compare": [
-          [
-            "Critère",
-            "Libre arbitre",
-            "Déterminisme"
-          ],
-          [
-            "Conception de l’acte",
-            "Le délinquant choisit délibérément d’enfreindre la loi",
-            "L’action est déterminée par le milieu, la psychologie et la physiologie"
-          ],
-          [
-            "Fonction de la peine",
-            "Moralisatrice (expiation de la faute) et dissuasive (menace)",
-            "Très limitée : organiser une réaction sociale, non punir"
-          ],
-          [
-            "Portée",
-            "Fonde la responsabilité morale et la sanction pénale",
-            "Oriente vers les mesures de sûreté et la réadaptation"
-          ]
-        ],
-        "blocs": [
-          [
-            "Les trois branches du droit pénal",
-            [
-              "<strong>Droit pénal spécial</strong> : établit le catalogue des infractions et des peines propres à chacune.",
-              "<strong>Procédure pénale</strong> : définit l’organisation et la compétence des juridictions ainsi que le déroulement du procès pénal.",
-              "<strong>Droit pénal général</strong> : étudie les grandes catégories d’infractions, les agents punissables et les sanctions applicables."
-            ]
-          ],
-          [
-            "Mesure et étude du phénomène criminel",
-            [
-              "<strong>Chiffre noir (ou obscur) de la criminalité</strong> : écart entre la criminalité réelle (dont une part reste inconnue) et la criminalité apparente (affaires traitées et condamnations prononcées).",
-              "<strong>Criminologie</strong> : science visant à dégager les causes du phénomène criminel à l’aide des sciences médicales et sociales.",
-              "<strong>Politique criminelle</strong> : science recensant les différents moyens de lutte contre le crime."
-            ]
-          ],
-          [
-            "Plan général de la matière",
-            [
-              "1. <strong>L’infraction</strong> : classification, élément légal, élément matériel et élément moral.",
-              "2. <strong>L’agent pénal</strong> : personne physique (auteur, coauteur, complice) et personne morale.",
-              "3. <strong>La sanction pénale</strong> : prononcé de la peine, quantum, sursis et aménagement en vue de la réinsertion."
-            ]
-          ]
-        ],
-        "piege": "Ne pas confondre la criminalité réelle et la criminalité apparente : une hausse des condamnations peut refléter un changement de politique criminelle et non nécessairement une hausse réelle des infractions.",
-        "refs": "Cours de droit pénal général (Introduction) ; Code pénal du Sénégal (Loi n° 65-60 du 21 juillet 1965, consolidée jusqu’à la loi n° 2026-08 du 27 mars 2026)."
-      }
-    },
-    {
-      "t": "Chapitre 1 : La classification des infractions selon la gravité",
-      "f": {
-        "idee": "Les infractions sont classées de manière tripartite selon leur gravité (crimes, délits, contraventions), ce qui détermine la juridiction compétente, le régime procédural, la tentative, la complicité et la prescription.",
-        "compare": [
-          [
-            "Critère",
-            "Contravention",
-            "Délit",
-            "Crime"
-          ],
-          [
-            "Texte compétent (cours)",
-            "Règlement",
-            "Loi",
-            "Loi"
-          ],
-          [
-            "Peine principale (CP Sénégal)",
-            "Peines de police (amende <= 20 000 F)",
-            "Emprisonnement > 1 mois à 10 ans, amende > 20 000 F",
-            "Réclusion ou détention criminelle, dégradation civique"
-          ],
-          [
-            "Juridiction (cours)",
-            "Tribunal de police",
-            "Tribunal correctionnel",
-            "Cour d’assises"
-          ]
-        ],
-        "blocs": [
-          [
-            "La tripartition (CP Sénégal, art. 1er)",
-            [
-              "<strong>Loi n° 2020-05</strong> : l’infraction punie de peines de police est une contravention ; de peines correctionnelles, un délit ; de peines criminelles, un crime.",
-              "Les peines indiquées dans les textes sont des <strong>plafonds maximums</strong> : le juge peut descendre en dessous mais ne peut jamais dépasser le maximum légal."
-            ]
-          ],
-          [
-            "La correctionnalisation judiciaire",
-            [
-              "Consiste à retenir la qualification de délit au lieu de crime (pour éviter l’engorgement des assises) ; elle est jugée illégale par la Cour de cassation (cours : Crim., 3 fév. 1988)."
-            ]
-          ]
-        ],
-        "piege": "C’est la peine légalement encourue (et non la peine effectivement prononcée par le juge) qui détermine la nature criminelle, délictuelle ou contraventionnelle de l’infraction.",
-        "refs": "CP Sénégal : art. 1er (loi n° 2020-05), art. 7, art. 9, art. 17, art. 18, art. 33. Cours : Crim. 3 fév. 1988."
-      }
-    },
-    {
-      "t": "Chapitre 1 bis : La classification selon la nature de l’infraction",
-      "f": {
-        "idee": "Outre la gravité, les infractions se distinguent par leur nature : infractions de droit commun, infractions politiques, infractions militaires et infractions de terrorisme.",
-        "compare": [
-          [
-            "Critère",
-            "Droit commun",
-            "Politique",
-            "Terrorisme"
-          ],
-          [
-            "Objet",
-            "Intérêts particuliers ou ordre public général",
-            "Ordre politique et institutions de l’État",
-            "Troubler gravement l’ordre public par l’intimidation ou la terreur"
-          ],
-          [
-            "Peine criminelle (Sénégal)",
-            "Réclusion criminelle",
-            "Détention criminelle",
-            "Réclusion criminelle à perpétuité (art. 279-1)"
-          ]
-        ],
-        "blocs": [
-          [
-            "Infractions politiques",
-            [
-              "Définies par la jurisprudence selon leur <strong>objet</strong> (atteinte à l’ordre politique, aux institutions de l’État) et non selon le <strong>mobile</strong> de l’auteur.",
-              "Punies en matière criminelle de <em>détention criminelle</em> (alors que le droit commun est puni de réclusion criminelle)."
-            ]
-          ],
-          [
-            "Infractions militaires et terrorisme",
-            [
-              "<strong>Infractions militaires</strong> : incriminées par le Code de justice militaire (désertion, mutilation volontaire) ; seuls les militaires peuvent les commettre.",
-              "<strong>Infractions de terrorisme</strong> : actes commis intentionnellement en relation avec une entreprise individuelle ou collective ayant pour but de troubler gravement l’ordre public par l’intimidation ou la terreur (CP Sénégal, art. 279-1, loi n° 2021-33)."
-            ]
-          ]
-        ],
-        "piege": "En matière politique, le mobile de l’auteur est indifférent : l’assassinat d’un chef d’État est traité comme un crime de droit commun (cours). À l’inverse, pour le terrorisme, le but d’intimidation ou de terreur est un élément constitutif.",
-        "refs": "CP Sénégal : art. 17, art. 18, art. 279-1 à 279-32 (loi n° 2021-33)."
-      }
-    },
-    {
-      "t": "Chapitre 2 : L’élément légal et la hiérarchie des normes",
-      "f": {
-        "idee": "Selon l’adage « Nullum crimen, nulla poena sine lege », nul ne peut être puni pour un fait ou d’une peine non prévus par un texte antérieur à sa commission. Le juge pénal est soumis à la hiérarchie des normes et à l’interprétation stricte.",
-        "compare": [
-          [
-            "Critère",
-            "Loi",
-            "Règlement"
-          ],
-          [
-            "Organe d’adoption",
-            "Parlement (pouvoir législatif)",
-            "Pouvoir exécutif"
-          ],
-          [
-            "Infractions visées",
-            "Crimes et délits",
-            "Contraventions et arrêtés de police"
-          ],
-          [
-            "Contrôle du juge répressif",
-            "Application obligatoire (sous réserve de conventionnalité)",
-            "Exception d’illégalité possible (sans annulation)"
-          ]
-        ],
-        "blocs": [
-          [
-            "Conséquences du principe de légalité",
-            [
-              "<strong>Monopole textuel</strong> : la loi détermine les crimes et délits ; le règlement détermine les contraventions.",
-              "<strong>Antériorité</strong> (CP Sénégal, art. 4, loi n° 99-05) : « Nul crime, nul délit, nulle contravention ne peuvent être punis de peines qui n’étaient pas prévues par la loi ou le règlement avant qu’ils fussent commis. »",
-              "<strong>Interprétation stricte</strong> : toute interprétation par analogie est interdite, mais le juge doit donner au texte toute la portée voulue par le législateur (ex. du viol, cours)."
-            ]
-          ],
-          [
-            "Hiérarchie des normes",
-            [
-              "1. <strong>Normes internationales</strong> : traités régulièrement ratifiés (valeur supérieure à la loi).",
-              "2. <strong>Constitution</strong> : norme suprême interne.",
-              "3. <strong>Loi</strong> : source principale des crimes et délits.",
-              "4. <strong>Règlement</strong> : émane du pouvoir exécutif. Le juge répressif peut écarter un règlement illégal (exception d’illégalité) sans pouvoir l’annuler."
-            ]
-          ]
-        ],
-        "piege": "La coutume n’est jamais source de droit pénal pour créer ou abroger une infraction. De plus, l’interprétation stricte n’est pas une interprétation systématiquement favorable : le juge ne doit ni étendre ni amputer la volonté du législateur.",
-        "refs": "CP Sénégal : art. 4 (loi n° 99-05). Cours : DDHC art. 7 et 8, CEDH art. 7-1, art. 111-2 à 111-4."
-      }
-    },
-    {
-      "t": "Chapitre 2 bis : L’application de la loi pénale dans le temps et l’espace",
-      "f": {
-        "idee": "Les lois pénales de fond plus sévères ne rétroagissent jamais, les lois plus douces rétroagissent (in mitius), et les lois de forme s’appliquent immédiatement. Dans l’espace, le principe directeur est la territorialité.",
-        "compare": [
-          [
-            "Critère",
-            "Loi de fond plus sévère",
-            "Loi de fond plus douce",
-            "Loi de forme (procédure)"
-          ],
-          [
-            "Application dans le temps",
-            "Non-rétroactive (faits postérieurs uniquement)",
-            "Rétroactivité in mitius (faits non définitivement jugés)",
-            "Application immédiate aux procès en cours"
-          ],
-          [
-            "Justification",
-            "Sécurité juridique et liberté individuelle",
-            "La sévérité ancienne n’est plus jugée nécessaire",
-            "Bonne administration de la justice"
-          ]
-        ],
-        "blocs": [
-          [
-            "Application dans le temps",
-            [
-              "<strong>Non-rétroactivité</strong> des lois d’incrimination nouvelles ou aggravant la peine.",
-              "<strong>Rétroactivité in mitius</strong> des lois abrogeant une incrimination ou adoucissant la peine, tant qu’il n’y a pas de décision définitive.",
-              "<strong>Lois de forme</strong> (compétence, organisation judiciaire, procédure) : d’application immédiate."
-            ]
-          ],
-          [
-            "Application dans l’espace",
-            [
-              "<strong>Principe de territorialité</strong> : la loi pénale s’applique aux infractions commises sur le territoire national (sol, eaux territoriales, espace aérien, navires/aéronefs battant pavillon national).",
-              "<strong>Extensions</strong> : infraction réputée commise sur le territoire dès qu’un fait constitutif y a eu lieu ; complicité commise sur le territoire d’un crime/délit à l’étranger ; compétence personnelle active (auteur national), passive (victime nationale) et réelle (atteinte aux intérêts essentiels de l’État)."
-            ]
-          ]
-        ],
-        "piege": "En cas de loi pénale complexe (à la fois plus douce sur un point et plus sévère sur un autre), on vérifie si les dispositions sont divisibles ou on apprécie globalement l’effet le plus favorable.",
-        "refs": "CP Sénégal : art. 4, art. 123 (fausse monnaie à l’étranger), art. 279-32 (piraterie maritime). Cours : art. 112-1 à 113-10."
-      }
-    },
-    {
-      "t": "Chapitre 3 : L’élément matériel (typologie des actes)",
-      "f": {
-        "idee": "Le droit pénal ne sanctionne pas la simple intention coupable : il exige un fait extérieur objectivement constatable, qu’il s’agisse d’une action ou d’une omission, d’un acte simple ou complexe, instantané ou continu, matériel ou formel.",
-        "compare": [
-          [
-            "Critère",
-            "Infraction matérielle",
-            "Infraction formelle"
-          ],
-          [
-            "Rôle du résultat",
-            "Le résultat est un élément constitutif indispensable",
-            "Le comportement/moyen est puni indépendamment du résultat"
-          ],
-          [
-            "Exemples",
-            "Meurtre (art. 280 CP Sénégal), vol (art. 364)",
-            "Empoisonnement (art. 286 CP Sénégal)"
-          ],
-          [
-            "Intérêt pratique",
-            "La tentative se distingue nettement de la consommation",
-            "Difficile de distinguer tentative et infraction consommée"
-          ]
-        ],
-        "blocs": [
-          [
-            "Action vs omission",
-            [
-              "La plupart des infractions sont de <strong>commission</strong> (acte positif).",
-              "Une <strong>omission</strong> n’est punissable que si un texte l’incrimine expressément (ex. non-assistance à personne en péril, CP Sénégal art. 49)."
-            ]
-          ],
-          [
-            "Nombre et durée des actes",
-            [
-              "<strong>Simple, complexe ou d’habitude</strong> : simple (un seul acte, ex. vol) ; complexe (plusieurs actes différents, ex. escroquerie) ; d’habitude (répétition d’actes identiques, généralement dès le 2e acte).",
-              "<strong>Instantanée vs continue</strong> : instantanée (se consomme en un trait de temps, ex. meurtre) ; continue (prolongation de la volonté coupable, ex. recel). Enjeu majeur pour le point de départ de la prescription."
-            ]
-          ]
-        ],
-        "piege": "Pour une infraction continue (comme le recel ou la séquestration), la prescription de l’action publique ne commence à courir qu’à compter du jour où l’activité délictueuse a pris fin.",
-        "refs": "CP Sénégal : art. 49 (non-assistance), art. 280, art. 286 (empoisonnement), art. 364 (vol), art. 379 (escroquerie). Cours : Poitiers 20 nov. 1901."
-      }
-    },
-    {
-      "t": "Chapitre 3 bis : La tentative punissable et l’infraction impossible",
-      "f": {
-        "idee": "La tentative est punissable dès lors qu’elle est manifestée par un commencement d’exécution et qu’elle n’a été suspendue ou n’a manqué son effet que par des circonstances indépendantes de la volonté de son auteur.",
-        "compare": [
-          [
-            "Critère",
-            "Crime",
-            "Délit",
-            "Contravention"
-          ],
-          [
-            "Répression de la tentative",
-            "Toujours punissable (art. 2 CP Sénégal)",
-            "Seulement si un texte spécial le prévoit (art. 3)",
-            "Jamais punissable (cours)"
-          ]
-        ],
-        "blocs": [
-          [
-            "Les deux éléments constitutifs (CP Sénégal, art. 2)",
-            [
-              "1. <strong>Commencement d’exécution</strong> : acte qui doit avoir pour conséquence immédiate et directe de consommer l’infraction, distinct des simples <em>actes préparatoires</em> non punissables.",
-              "2. <strong>Désistement involontaire</strong> : interruption par une circonstance extérieure indépendante de la volonté de l’auteur (intervention de la police, de la victime, alarme, etc.)."
-            ]
-          ],
-          [
-            "Infraction manquée et infraction impossible",
-            [
-              "<strong>Infraction manquée</strong> : l’auteur a accompli tous les actes mais le résultat ne s’est pas produit (ex. balle qui rate sa cible). Punie comme la tentative.",
-              "<strong>Infraction impossible</strong> : le résultat est matériellement impossible (ex. tirer sur un cadavre, fouiller une poche vide). En principe punie comme une tentative (cours)."
-            ]
-          ]
-        ],
-        "piege": "Le désistement volontaire (par peur, pitié ou remords) exclut la tentative punissable, sauf si les actes déjà accomplis constituent en eux-mêmes une autre infraction distincte (ex. port d’arme prohibé, violation de domicile).",
-        "refs": "CP Sénégal : art. 2 et 3. Cours : Crim. 22 mai 1984."
-      }
-    },
-    {
-      "t": "Chapitre 4 : L’élément moral (intention, imprudence, contravention)",
-      "f": {
-        "idee": "Un acte matériel n’est punissable que s’il est imputable à une volonté libre et consciente. Selon l’infraction, l’élément moral consiste en une intention (dol), une faute d’imprudence ou une simple violation réglementaire.",
-        "compare": [
-          [
-            "Critère",
-            "Faute intentionnelle (dol)",
-            "Faute non intentionnelle (imprudence)"
-          ],
-          [
-            "Volonté de l’acte",
-            "Oui (conscience et volonté)",
-            "Oui (comportement volontaire)"
-          ],
-          [
-            "Volonté du résultat",
-            "Oui (recherche du résultat)",
-            "Non (résultat non voulu)"
-          ],
-          [
-            "Texte CP Sénégal",
-            "Art. 280 (meurtre), art. 364 (vol)",
-            "Art. 307 (homicide/blessures involontaires)"
-          ]
-        ],
-        "blocs": [
-          [
-            "Dol général, dol spécial et mobile",
-            [
-              "<strong>Dol général</strong> : conscience d’enfreindre la loi et volonté d’accomplir l’acte incriminé.",
-              "<strong>Dol spécial</strong> : intention précise exigée par la loi en plus du dol général (ex. but d’intimidation ou de terreur en matière de terrorisme, intention de tuer pour le meurtre).",
-              "<strong>Mobile</strong> : raison personnelle qui pousse à agir (passion, jalousie, euthanasie). En principe indifférent à la qualification de l’infraction."
-            ]
-          ],
-          [
-            "Imprudence et infractions contraventionnelles",
-            [
-              "<strong>Imprudence</strong> : maladresse, imprudence, inattention, négligence ou inobservation des règlements (CP Sénégal, art. 307).",
-              "<strong>Contraventions</strong> : la simple violation de la prescription légale ou réglementaire suffit, sous réserve d’une volonté libre (absence de force majeure ou de démence)."
-            ]
-          ]
-        ],
-        "piege": "L’ivresse volontaire n’est jamais une cause d’irresponsabilité pénale : elle laisse subsister la responsabilité même pour les infractions intentionnelles.",
-        "refs": "CP Sénégal : art. 280, art. 307, art. 307 bis (loi n° 2016-29), art. 364. Cours : art. 121-3."
-      }
-    },
-    {
-      "t": "Chapitre 4 bis : Causes subjectives d’irresponsabilité et minorité",
-      "f": {
-        "idee": "Les causes subjectives de non-imputabilité (démence, contrainte irrésistible, erreur de droit inévitable) et la minorité empêchent d’imputer l’infraction à la volonté de l’agent ou atténuent la sanction.",
-        "compare": [
-          [
-            "Critère",
-            "Démence (art. 50)",
-            "Contrainte (art. 50)"
-          ],
-          [
-            "Origine",
-            "Trouble mental abolissant le discernement",
-            "Force physique ou morale irrésistible"
-          ],
-          [
-            "Moment",
-            "Au temps de l’action",
-            "Au temps de l’action"
-          ],
-          [
-            "Condition clé",
-            "Abolition complète du discernement",
-            "Imprévisible, irrésistible et non fautive"
-          ]
-        ],
-        "blocs": [
-          [
-            "Démence et contrainte (CP Sénégal, art. 50)",
-            [
-              "« Il n’y a ni crime ni délit, lorsque le prévenu était en état de démence au temps de l’action, ou lorsqu’il a été contraint par une force à laquelle il n’a pu résister. »",
-              "La contrainte peut être <strong>physique</strong> (ex. malaise soudain non prévisible au volant) ou <strong>morale</strong> (menace grave et imminente)."
-            ]
-          ],
-          [
-            "Erreur de droit et minorité",
-            [
-              "<strong>Erreur de droit</strong> (cours) : dans le nouveau Code pénal français, l’erreur inévitable (ex. renseignement erroné de l’Administration) exonère de responsabilité.",
-              "<strong>Minorité</strong> (CP Sénégal, art. 52-53) : si un mineur de plus de 13 ans doit être condamné pénalement, réduction de moitié des peines à temps (ou 10 à 20 ans d’emprisonnement s’il encourait la réclusion à perpétuité)."
-            ]
-          ]
-        ],
-        "piege": "Une contrainte résultant d’une faute antérieure de l’agent (ex. conduire en état d’ébriété ou prendre le volant alors qu’on se sait sujet à des malaises fréquents) n’est pas exonératoire.",
-        "refs": "CP Sénégal : art. 50, art. 51, art. 52-53. Cours : art. 122-1 à 122-3."
-      }
-    },
-    {
-      "t": "Chapitre 4 ter : Causes objectives d’irresponsabilité (faits justificatifs)",
-      "f": {
-        "idee": "Les causes objectives suppriment le caractère infractionnel de l’acte lui-même : ordre de la loi et commandement de l’autorité légitime, légitime défense et état de nécessité.",
-        "compare": [
-          [
-            "Critère",
-            "Légitime défense (art. 316-317)",
-            "État de nécessité (cours)"
-          ],
-          [
-            "Menace",
-            "Attaque injuste d’une personne",
-            "Danger actuel ou imminent (souvent naturel ou tiers)"
-          ],
-          [
-            "Réaction",
-            "Dirigée contre l’agresseur",
-            "Porte atteinte à un bien/droit d’un tiers innocent"
-          ],
-          [
-            "Conditions",
-            "Actualité, nécessité, proportionnalité",
-            "Moyen unique, proportionnalité, intérêt supérieur, absence de faute"
-          ]
-        ],
-        "blocs": [
-          [
-            "Légitime défense (CP Sénégal, art. 316-317)",
-            [
-              "Exige une <strong>attaque injuste</strong>, <strong>actuelle ou imminente</strong>, et une défense <strong>nécessaire et proportionnée</strong>.",
-              "<strong>Présomption légale simple</strong> (art. 317) : en repoussant de nuit l’escalade ou l’effraction d’un lieu habité, ou en se défendant contre les auteurs de vols ou pillages exécutés avec violence."
-            ]
-          ],
-          [
-            "Ordre de la loi, état de nécessité et consentement",
-            [
-              "<strong>Ordre de la loi et autorité légitime</strong> (art. 315) : justifie l’acte accompli sur ordre légal, sauf si l’ordre est <em>manifestement illégal</em>.",
-              "<strong>Consentement de la victime</strong> : en principe inopérant en droit pénal (ordre public). Il ne justifie jamais l’euthanasie ni le duel."
-            ]
-          ]
-        ],
-        "piege": "La présomption de légitime défense de l’art. 317 CP Sénégal n’est jamais irréfragable : elle tombe si l’on prouve que la défense n’était pas nécessaire ou était manifestement disproportionnée.",
-        "refs": "CP Sénégal : art. 315, art. 316, art. 317. Cours : art. 122-4 à 122-7."
-      }
-    },
-    {
-      "t": "Chapitre 5 : L’agent pénal personne physique (auteur, coauteur, complice)",
-      "f": {
-        "idee": "« Nul n’est pénalement responsable que de son propre fait » (CP Sénégal, art. 45). La personne physique qui participe à l’infraction peut être qualifiée d’auteur, de coauteur ou de complice.",
-        "compare": [
-          [
-            "Critère",
-            "Auteur / Coauteur",
-            "Complice"
-          ],
-          [
-            "Rôle dans l’infraction",
-            "Commet matériellement les faits incriminés",
-            "Aide, assiste, fournit les moyens ou provoque l’infraction"
-          ],
-          [
-            "Conditions",
-            "Réalisation personnelle des éléments constitutifs",
-            "Fait principal punissable + acte matériel + intention"
-          ],
-          [
-            "Peine encourue",
-            "Peine prévue par le texte d’incrimination",
-            "Même peine que l’auteur principal (CP Sénégal, art. 45-3)"
-          ]
-        ],
-        "blocs": [
-          [
-            "Auteur et coauteur",
-            [
-              "<strong>Auteur</strong> : celui qui accomplit matériellement les faits incriminés.",
-              "<strong>Coauteur</strong> : participe personnellement à la commission de l’infraction aux côtés d’un ou plusieurs autres auteurs. Sa responsabilité est personnelle et indépendante."
-            ]
-          ],
-          [
-            "La complicité (CP Sénégal, art. 45-3 et 46)",
-            [
-              "1. <strong>Fait principal punissable</strong> : crime ou délit consommé ou tenté (pas de complicité de suicide).",
-              "2. <strong>Acte matériel</strong> : provocation (dons, promesses, menaces, abus d’autorité, instructions), fourniture d’armes/instruments, ou aide/assistance.",
-              "3. <strong>Intention</strong> : agir en connaissance de cause."
-            ]
-          ]
-        ],
-        "piege": "Le complice peut être poursuivi et condamné même si l’auteur principal est resté inconnu, en fuite ou décédé, dès lors que l’existence du fait principal punissable est établie.",
-        "refs": "CP Sénégal : art. 45, art. 45-3 (loi n° 2021-33), art. 46, art. 47. Cours : art. 121-1 à 121-7."
-      }
-    },
-    {
-      "t": "Chapitre 5 bis : La responsabilité pénale des personnes morales",
-      "f": {
-        "idee": "Depuis la loi n° 2021-33 du 23 juillet 2021, l’article 45-1 du Code pénal du Sénégal consacre une responsabilité pénale générale des personnes morales de droit privé.",
-        "compare": [
-          [
-            "Critère",
-            "Droit français (cours)",
-            "CP Sénégal (art. 45-1, loi 2021-33)"
-          ],
-          [
-            "Personnes publiques",
-            "Collectivités territoriales responsables dans certains cas",
-            "État, collectivités, établissements publics et agences totalement exclus"
-          ],
-          [
-            "Caractère",
-            "Général depuis la loi Perben II",
-            "Général (pas besoin de texte spécial par infraction)"
-          ],
-          [
-            "Amende maximale",
-            "Quintuple",
-            "Quintuple de celle des personnes physiques"
-          ]
-        ],
-        "blocs": [
-          [
-            "Double condition d’imputation",
-            [
-              "1. L’infraction doit être commise <strong>pour le compte</strong> de la personne morale (dans son intérêt).",
-              "2. L’infraction doit être commise par ses <strong>organes ou représentants</strong> (gérant, PDG, conseil d’administration, représentant légal)."
-            ]
-          ],
-          [
-            "Non-exclusion des personnes physiques",
-            [
-              "La responsabilité pénale de la personne morale <strong>n’exclut pas</strong> celle des personnes physiques auteurs ou complices des mêmes faits (art. 45-1 al. 2)."
-            ]
-          ]
-        ],
-        "piege": "Un simple salarié sans pouvoir de représentation qui agit de sa propre initiative n’engage pas la responsabilité pénale de l’entreprise au titre de l’art. 45-1.",
-        "refs": "CP Sénégal : art. 45-1, art. 45-2 (loi n° 2021-33)."
-      }
-    },
-    {
-      "t": "Chapitre 6 : Les peines et le quantum de la sanction pénale",
-      "f": {
-        "idee": "La sanction pénale remplit trois fonctions : prévention (dissuasion), répression (punition) et réinsertion. Le quantum est modulé par le principe du non-cumul et par la récidive.",
-        "compare": [
-          [
-            "Critère",
-            "Personnes physiques (CP Sénégal)",
-            "Personnes morales (CP Sénégal, art. 45-1)"
-          ],
-          [
-            "Peines criminelles",
-            "Réclusion criminelle (perpétuité ou 5-10 / 10-20 ans), détention criminelle (5-10 / 10-20 ans), dégradation civique",
-            "Amende au quintuple, dissolution, interdictions professionnelles, fermeture, confiscation, affichage"
-          ],
-          [
-            "Peines correctionnelles",
-            "Emprisonnement > 1 mois à 10 ans, interdiction de droits (art. 34), amende > 20 000 F",
-            "Amende au quintuple, exclusion des marchés publics, interdiction d’émettre des chèques"
-          ],
-          [
-            "Peines complémentaires",
-            "Confiscation, interdiction de séjour (2 à 10 ans), affichage/diffusion, injonction de soins",
-            "Affichage/diffusion électronique, confiscation de la chose"
-          ]
-        ],
-        "blocs": [
-          [
-            "Non-cumul des peines (CP Sénégal, art. 5)",
-            [
-              "En cas de commission de plusieurs crimes ou délits poursuivis ensemble, la <strong>peine la plus forte est seule prononcée</strong>.",
-              "Par dérogation, les <strong>amendes contraventionnelles</strong> se cumulent entre elles et avec les peines criminelles ou correctionnelles (cours)."
-            ]
-          ],
-          [
-            "Récidive (CP Sénégal, art. 42 et 43)",
-            [
-              "<strong>Crime sur crime</strong> (art. 42) : passible du <em>double de la peine encourue</em>.",
-              "<strong>Récidive correctionnelle</strong> (art. 43) : délai de 5 ans après l’expiration ou la prescription de la première peine ; maximum doublé pour même délit ou délits assimilés (vol, escroquerie, abus de confiance, corruption passive, détournement de deniers publics)."
-            ]
-          ],
-          [
-            "Peines accessoires notables (Sénégal)",
-            [
-              "<strong>Dégradation civique</strong> (art. 23, 27) et <strong>interdiction légale</strong> (art. 24, tuteur et subrogé tuteur pendant la peine criminelle, suspendue en libération conditionnelle).",
-              "<strong>Confiscation</strong> (art. 41-1 à 41-8, loi n° 2021-33) : instrument, objet ou produit direct/indirect, ou confiscation en valeur."
-            ]
-          ]
-        ],
-        "piege": "La peine de mort est abolie au Sénégal (loi n° 2004-38). La « réclusion criminelle » a remplacé les « travaux forcés » (loi n° 2020-05).",
-        "refs": "CP Sénégal : art. 5, art. 7, art. 9, art. 17-18, art. 23-27, art. 33-34, art. 41-1 à 41-8, art. 42-43."
-      }
-    },
-    {
-      "t": "Chapitre 7 : L’exécution et l’aménagement de la sanction pénale",
-      "f": {
-        "idee": "La peine prononcée peut être suspendue par un sursis ou personnalisée et aménagée afin de favoriser la réinsertion sociale du condamné.",
-        "compare": [
-          [
-            "Critère",
-            "Sursis simple",
-            "Sursis avec mise à l’épreuve (probation)",
-            "Travail au bénéfice de la société (TBS)"
-          ],
-          [
-            "Nature / Durée",
-            "Dispense d’exécution sous condition de non-récidive",
-            "Délai d’épreuve (cours : 18 mois à 3 ans) avec suivi",
-            "Sénégal (art. 44-3) : 30 à 300 h si peine <= 6 mois"
-          ],
-          [
-            "Accord du condamné",
-            "Non requis",
-            "Non requis",
-            "Obligatoire (refus interdit le prononcé)"
-          ],
-          [
-            "Révocation",
-            "Nouvelle infraction dans le délai",
-            "Nouvelle infraction ou manquement aux obligations",
-            "Non-respect volontaire : retour en prison"
-          ]
-        ],
-        "blocs": [
-          [
-            "Les 7 modes d’aménagement du CP Sénégal (art. 44-2, loi n° 2020-28)",
-            [
-              "1. <strong>Sursis</strong> ; 2. <strong>Probation</strong> ; 3. <strong>TBS</strong> (art. 44-3 à 44-8) ; 4. <strong>Semi-liberté</strong> ; 5. <strong>Fractionnement</strong> ; 6. <strong>Dispense de peine et ajournement</strong> ; 7. <strong>Placement sous surveillance électronique</strong> (PSE, art. 44-9 à 44-11).",
-              "<strong>Exclusions (1° à 6°)</strong> : récidive, matière criminelle, détournement de deniers publics, délits douaniers, attentats à la pudeur et délits relatifs aux stupéfiants.",
-              "<strong>Conditions du PSE (art. 44-9 et 44-10)</strong> : peine d’emprisonnement <= 3 ans (ou partie ferme <= 3 ans), accord du condamné (et du maître des lieux si domicile tiers). Pour détournement de deniers publics : remboursement intégral exigé."
-            ]
-          ],
-          [
-            "Mesures en cours d’exécution (cours)",
-            [
-              "<strong>Non juridictionnalisées</strong> : réductions de peine, autorisations de sortie sous escorte, permissions de sortir.",
-              "<strong>Juridictionnalisées</strong> : placement à l’extérieur, semi-liberté, fractionnement, suspension des peines, libération conditionnelle."
-            ]
-          ]
-        ],
-        "piege": "Le TBS (30 à 300 h, délai max 18 mois) et le PSE ne peuvent jamais être imposés sans la présence ou l’accord du condamné.",
-        "refs": "CP Sénégal : art. 44-1 à 44-11 (lois n° 2000-38, n° 2016-29, n° 2020-28). Cours : art. 132-23 à 132-58."
-      }
-    }
+ "titre": "Droit pénal",
+ "chapeau": "Droit pénal général &amp; La sanction pénale",
+ "fiches": [
+  {
+   "t": "Les articles clés",
+   "f": {
+    "idee": "Les textes à connaître en droit pénal général et sur la sanction pénale.",
+    "blocs": [
+     [
+      "Classification tripartite",
+      [
+       "<b>Art. 1er CP</b> : Distingue la contravention (peine de police), le délit (peine correctionnelle) et le crime (peine afflictive ou infamante) selon la gravité de la peine."
+      ]
+     ],
+     [
+      "Tentative punissable",
+      [
+       "<b>Art. 2 &amp; 3 CP</b> : Conditions : commencement d'exécution et absence de désistement volontaire. Toujours punissable en matière criminelle, uniquement si la loi le prévoit pour les délits, jamais pour les contraventions."
+      ]
+     ],
+     [
+      "Principe de légalité &amp; non-rétroactivité",
+      [
+       "<b>Art. 4 CP</b> : Nullum crimen, nulla poena sine lege. Nul ne peut être puni de peines non prévues par la loi ou le règlement avant la commission des faits. Toutes les peines sont prévues par la loi."
+      ]
+     ],
+     [
+      "Non-cumul des peines",
+      [
+       "<b>Art. 5 CP</b> : En cas de conviction de plusieurs crimes ou délits (concours réel), la peine la plus forte est seule prononcée (sauf exceptions : contraventions, peines complémentaires, amendes fiscales/douanières, évasion art. 215 CP)."
+      ]
+     ],
+     [
+      "Échelle des peines",
+      [
+       "<b>Art. 7, 8 &amp; 9 CP</b> : Peines criminelles : travaux forcés, détention criminelle, dégradation civique (art. 7-8). Peines correctionnelles : emprisonnement (&gt;1 mois à 10 ans), amende (&gt;20 000 FCFA), interdiction de certains droits (art. 9)."
+      ]
+     ],
+     [
+      "Peines complémentaires / restrictives de droit",
+      [
+       "<b>Art. 33-1 CP</b> : Suspension/annulation du permis de conduire, retrait de licence, confiscation de véhicule/arme, interdiction de détenir une arme, retrait du permis de chasse (limitées pour certaines à 5 ans max)."
+      ]
+     ],
+     [
+      "Récidive",
+      [
+       "<b>Art. 42 à 44 CP</b> : Quatre formes : criminelle à criminelle (art. 42, générale/perpétuelle), criminelle à correctionnelle (art. 43, générale/5 ans), grande récidive correctionnelle (art. 44 al. 1), petite récidive correctionnelle (art. 44 al. 2, spéciale/5 ans)."
+      ]
+     ],
+     [
+      "Complicité",
+      [
+       "<b>Art. 45 &amp; 46 CP</b> : Emprunt de criminalité : le complice encourt la même peine que l'auteur principal. Formes : provocation, instructions, fourniture de moyens, aide ou assistance."
+      ]
+     ],
+     [
+      "Démence et contrainte",
+      [
+       "<b>Art. 50 CP</b> : Causes de non-imputabilité : il n'y a ni crime ni délit lorsque le prévenu était en état de démence au moment de l'action ou contraint par une force irrésistible."
+      ]
+     ],
+     [
+      "Excuse de minorité",
+      [
+       "<b>Art. 52 &amp; 53 CP</b> : Majorité pénale à 18 ans. Moins de 13 ans : irresponsabilité pénale. Entre 13 et 18 ans : atténuation (si travaux forcés à perpétuité -&gt; 10 à 20 ans ; délits/contraventions -&gt; moitié de la peine des majeurs)."
+      ]
+     ],
+     [
+      "Excuse de provocation",
+      [
+       "<b>Art. 309 à 314 CP</b> : Excuse légale spéciale et limitative (coups violents, flagrant délit d'adultère, repousser de jour escalade/effraction). Exclue pour le parricide (art. 311 CP)."
+      ]
+     ],
+     [
+      "Ordre de la loi &amp; commandement",
+      [
+       "<b>Art. 315 CP</b> : Fait justificatif : ni crime ni délit lorsque les faits sont ordonnés par la loi et commandés par l'autorité légitime."
+      ]
+     ],
+     [
+      "Légitime défense",
+      [
+       "<b>Art. 316 &amp; 317 CP</b> : Fait justificatif exigeant agression actuelle/injuste et riposte nécessaire/proportionnée. Art. 317 prévoit deux présomptions simples (nuit avec escalade/effraction, vol avec violence)."
+      ]
+     ],
+     [
+      "Circonstances atténuantes",
+      [
+       "<b>Art. 432 &amp; 433 CP</b> : Pouvoir discrétionnaire du juge permettant d'abaisser la peine (1 à 2 degrés en matière criminelle, art. 432 ; abaissement sous le minimum ou substitution en matière correctionnelle, art. 433)."
+      ]
+     ],
+     [
+      "Sursis simple",
+      [
+       "<b>Art. 704 &amp; 705 CPP</b> : Suspension de la peine d'emprisonnement ou d'amende pendant un délai d'épreuve de 5 ans. Interdit aux récidivistes et pour certaines infractions graves."
+      ]
+     ],
+     [
+      "Sursis probatoire (avec mise à l'épreuve)",
+      [
+       "<b>Art. 707-1 à 707-15 CPP</b> : Applicable aux peines d'emprisonnement correctionnel &lt;= 3 ans. Durée : 18 mois à 4 ans, assortie d'obligations et de mesures de contrôle."
+      ]
+     ],
+     [
+      "Prescription de la peine",
+      [
+       "<b>Art. 721 à 725 CPP</b> : Délais : 20 ans (crimes), 5 ans (délits), 2 ans (contraventions). Paralyse l'exécution de la peine mais la condamnation subsiste au casier judiciaire."
+      ]
+     ],
+     [
+      "Casier judiciaire",
+      [
+       "<b>Art. 726 à 734 CPP</b> : Bulletins n°1 (intégral, autorités judiciaires), n°2 (partiel, administrations), n°3 (condamnations &gt; 2 ans sans sursis ou mention expresse)."
+      ]
+     ],
+     [
+      "Réhabilitation",
+      [
+       "<b>Art. 739 à 754 CPP</b> : Efface la condamnation des bulletins n°2 et n°3 et met fin aux incapacités. Peut être judiciaire (5 ans crime / 3 ans délit) ou légale (5, 10, 15 ou 20 ans)."
+      ]
+     ]
+    ],
+    "piege": "Citer un article de mémoire : vérifie-le dans le texte à jour. La peine de mort, citée par d’anciennes éditions de l’art. 7, a été abolie en 2004.",
+    "refs": "Loi n° 65-60 du 21 juillet 1965 portant Code pénal (CP) ; Décret n° 65-557 du 21 juillet 1965 portant Code des contraventions ; Loi n° 65-61 du 21 juillet 1965 portant Code de procédure pénale (CPP) ; Constitution du Sénégal (notamment art. 9, 47, 67, 76, 77) ; Loi n° 2000-38 du 29 décembre 2000 &amp; Décret n° 2001-362 du 4 mai 2001 (peines alternatives / aménagement)"
+   }
+  }
+ ],
+ "cartes": [
+  [
+   "Principes &amp; Sources",
+   "Que signifie l'adage « Nullum crimen, nulla poena sine lege » et où est-il consacré au Sénégal ?",
+   "Il signifie qu'il n'y a pas d'infraction ni de peine sans texte légal préalable. Au Sénégal, il est consacré par l'article 9 de la Constitution de 2001 et l'article 4 du Code pénal.",
+   ""
   ],
-  "cartes": [
-    [
-      "Introduction",
-      "Quelles sont les trois branches du droit pénal ?",
-      "Le droit pénal spécial, la procédure pénale et le droit pénal général.",
-      "Cours, Intro."
-    ],
-    [
-      "Introduction",
-      "Qu’est-ce que le chiffre noir (ou obscur) de la criminalité ?",
-      "La différence entre la criminalité réelle et la criminalité apparente (affaires traitées et condamnations prononcées).",
-      "Cours, Intro."
-    ],
-    [
-      "Introduction",
-      "Quelle fonction la peine a-t-elle selon la théorie du libre arbitre ?",
-      "Une fonction moralisatrice (expiation de la faute) et une fonction dissuasive.",
-      "Cours, Intro."
-    ],
-    [
-      "Introduction",
-      "Quelle est la conception du délinquant selon la doctrine du déterminisme ?",
-      "Son action est déterminée par son milieu, sa psychologie et sa physiologie ; la réaction sociale prime sur la punition morale.",
-      "Cours, Intro."
-    ],
-    [
-      "Introduction",
-      "Qu’est-ce que la criminologie ?",
-      "La science qui vise à dégager les causes du phénomène criminel à l’aide des sciences médicales et sociales.",
-      "Cours, Intro."
-    ],
-    [
-      "Introduction",
-      "Qu’est-ce que la politique criminelle ?",
-      "La science recensant les différents moyens de lutte contre le crime.",
-      "Cours, Intro."
-    ],
-    [
-      "Introduction",
-      "Quelle est la date du Code pénal du Sénégal et de sa consolidation étudiée ?",
-      "Loi n° 65-60 du 21 juillet 1965, consolidée jusqu’à la loi n° 2026-08 du 27 mars 2026.",
-      "CP Sénégal"
-    ],
-    [
-      "Classification",
-      "Comment l’article 1er du CP Sénégal classe-t-il les infractions ?",
-      "En contraventions (peines de police), délits (peines correctionnelles) et crimes (peines criminelles).",
-      "CP Sénégal, art. 1er"
-    ],
-    [
-      "Classification",
-      "Quelle peine principale caractérise une contravention au Sénégal ?",
-      "Les peines de police (amende inférieure ou égale à 20 000 F CFA).",
-      "CP Sénégal, art. 1er"
-    ],
-    [
-      "Classification",
-      "Quelle est la fourchette de l’emprisonnement correctionnel au Sénégal ?",
-      "De plus d’un mois à dix ans.",
-      "CP Sénégal, art. 9"
-    ],
-    [
-      "Classification",
-      "Les peines indiquées dans les textes sont-elles des minimums ou des plafonds ?",
-      "Ce sont des plafonds maximums : le juge peut descendre en dessous mais jamais les dépasser.",
-      "Cours, Ch. 1"
-    ],
-    [
-      "Classification",
-      "Qu’est-ce que la correctionnalisation judiciaire ?",
-      "La pratique illégale consistant à qualifier un crime de délit pour le faire juger par le tribunal correctionnel.",
-      "Cours, Ch. 1"
-    ],
-    [
-      "Classification",
-      "Selon quel critère la jurisprudence définit-elle l’infraction politique ?",
-      "Selon son objet (atteinte à l’ordre politique de l’État) et non selon le mobile de son auteur.",
-      "Cours, Ch. 1"
-    ],
-    [
-      "Classification",
-      "Quelle est la peine criminelle propre aux infractions politiques ?",
-      "La détention criminelle (alors que le droit commun est puni de réclusion criminelle).",
-      "CP Sénégal, art. 17-18"
-    ],
-    [
-      "Classification",
-      "Qui peut commettre une infraction militaire au sens strict ?",
-      "Seuls les militaires (incriminées par le Code de justice militaire, ex. désertion).",
-      "Cours, Ch. 1"
-    ],
-    [
-      "Classification",
-      "Quelle peine principale sanctionne les actes de terrorisme à l’art. 279-1 du CP Sénégal ?",
-      "La réclusion criminelle à perpétuité.",
-      "CP Sénégal, art. 279-1"
-    ],
-    [
-      "Élément légal",
-      "Que signifie l’adage « Nullum crimen, nulla poena sine lege » ?",
-      "Pas de crime, pas de peine sans loi (principe de la légalité des délits et des peines).",
-      "CP Sénégal, art. 4"
-    ],
-    [
-      "Élément légal",
-      "Quel article du CP Sénégal consacre le principe de légalité ?",
-      "L’article 4 (modifié par la loi n° 99-05).",
-      "CP Sénégal, art. 4"
-    ],
-    [
-      "Élément légal",
-      "La coutume peut-elle créer une infraction pénale ?",
-      "Jamais : seule la loi (crimes et délits) ou le règlement (contraventions) le peut.",
-      "Cours, Ch. 2"
-    ],
-    [
-      "Élément légal",
-      "Que signifie le principe d’interprétation stricte de la loi pénale ?",
-      "Le juge ne peut raisonner par analogie pour étendre la loi, mais doit lui donner toute la portée voulue par le législateur.",
-      "Cours, Ch. 2"
-    ],
-    [
-      "Élément légal",
-      "Que peut faire le juge répressif face à un règlement illégal ?",
-      "Il peut en écarter l’application au litige (exception d’illégalité) sans pouvoir l’annuler.",
-      "Cours, Ch. 2"
-    ],
-    [
-      "Élément légal",
-      "Qu’est-ce que la rétroactivité in mitius ?",
-      "L’application immédiate des lois pénales de fond plus douces aux faits commis avant leur entrée en vigueur et non définitivement jugés.",
-      "Cours, Ch. 2"
-    ],
-    [
-      "Élément légal",
-      "Une loi pénale de fond plus sévère est-elle rétroactive ?",
-      "Jamais : elle ne s’applique qu’aux faits postérieurs à son entrée en vigueur.",
-      "CP Sénégal, art. 4"
-    ],
-    [
-      "Élément légal",
-      "Quelle est la règle d’application dans le temps des lois de forme (procédure) ?",
-      "Elles sont d’application immédiate, même aux faits commis avant leur entrée en vigueur.",
-      "Cours, Ch. 2"
-    ],
-    [
-      "Élément légal",
-      "Qu’est-ce que le principe de territorialité de la loi pénale ?",
-      "La loi pénale s’applique à toute infraction commise sur le territoire national, quelle que soit la nationalité de l’auteur ou de la victime.",
-      "Cours, Ch. 2"
-    ],
-    [
-      "Élément légal",
-      "Qu’est-ce que la compétence personnelle active ?",
-      "L’application de la loi pénale nationale aux infractions commises à l’étranger par un ressortissant national.",
-      "Cours, Ch. 2"
-    ],
-    [
-      "Élément légal",
-      "Qu’est-ce que la compétence personnelle passive ?",
-      "L’application de la loi pénale nationale aux infractions commises à l’étranger au préjudice d’une victime nationale.",
-      "Cours, Ch. 2"
-    ],
-    [
-      "Élément légal",
-      "Qu’est-ce que la compétence réelle ?",
-      "L’application de la loi pénale nationale aux atteintes commises à l’étranger contre les intérêts essentiels de l’État (ex. fausse monnaie, art. 123 CP Sénégal).",
-      "CP Sénégal, art. 123"
-    ],
-    [
-      "Élément matériel",
-      "Quelle est la différence entre infraction de commission et d’omission ?",
-      "La commission suppose un acte positif ; l’omission consiste à ne pas agir et n’est punie que si un texte l’incrimine.",
-      "Cours, Ch. 3"
-    ],
-    [
-      "Élément matériel",
-      "Donnez un exemple d’infraction d’omission dans le CP Sénégal.",
-      "La non-assistance à personne en péril (article 49).",
-      "CP Sénégal, art. 49"
-    ],
-    [
-      "Élément matériel",
-      "Qu’est-ce qu’une infraction simple ?",
-      "Une infraction composée d’un seul acte matériel (ex. le vol).",
-      "Cours, Ch. 3"
-    ],
-    [
-      "Élément matériel",
-      "Qu’est-ce qu’une infraction complexe ?",
-      "Une infraction nécessitant plusieurs actes matériels de nature différente (ex. l’escroquerie).",
-      "CP Sénégal, art. 379"
-    ],
-    [
-      "Élément matériel",
-      "Qu’est-ce qu’une infraction d’habitude ?",
-      "Une infraction résultant de la répétition d’actes identiques (généralement punissable dès le 2e acte).",
-      "Cours, Ch. 3"
-    ],
-    [
-      "Élément matériel",
-      "Quelle est la différence entre infraction instantanée et infraction continue ?",
-      "L’infraction instantanée se consomme en un trait de temps (vol) ; l’infraction continue exige une prolongation de la volonté coupable (recel).",
-      "Cours, Ch. 3"
-    ],
-    [
-      "Élément matériel",
-      "Quelle est la différence entre infraction matérielle et infraction formelle ?",
-      "L’infraction matérielle exige un résultat (meurtre) ; l’infraction formelle est consommée par l’emploi des moyens indépendamment du résultat (empoisonnement).",
-      "CP Sénégal, art. 280, 286"
-    ],
-    [
-      "Élément matériel",
-      "Quels sont les deux éléments constitutifs de la tentative punissable ?",
-      "Un commencement d’exécution et un désistement involontaire.",
-      "CP Sénégal, art. 2"
-    ],
-    [
-      "Élément matériel",
-      "Un simple acte préparatoire (ex. achat d’une arme) est-il punissable comme tentative ?",
-      "Non : il faut un commencement d’exécution tendant immédiatement et directement à consommer l’infraction.",
-      "Cours, Ch. 3"
-    ],
-    [
-      "Élément matériel",
-      "Quel est l’effet d’un désistement volontaire de l’auteur ?",
-      "Il empêche la qualification de tentative punissable (sauf infraction déjà consommée par les actes antérieurs).",
-      "CP Sénégal, art. 2"
-    ],
-    [
-      "Élément matériel",
-      "Dans quels cas la tentative de délit est-elle punissable au Sénégal ?",
-      "Uniquement dans les cas déterminés par une disposition spéciale de la loi.",
-      "CP Sénégal, art. 3"
-    ],
-    [
-      "Élément matériel",
-      "La tentative de contravention est-elle punissable ?",
-      "Jamais.",
-      "Cours, Ch. 3"
-    ],
-    [
-      "Élément moral",
-      "Qu’est-ce que le dol général ?",
-      "La conscience d’enfreindre la loi et la volonté d’accomplir l’acte incriminé.",
-      "Cours, Ch. 4"
-    ],
-    [
-      "Élément moral",
-      "Qu’est-ce que le dol spécial ?",
-      "Une intention criminelle précise exigée par la loi en plus du dol général (ex. but de terreur en matière de terrorisme).",
-      "Cours, Ch. 4"
-    ],
-    [
-      "Élément moral",
-      "Le mobile est-il pris en compte pour caractériser l’infraction ?",
-      "En principe non : il est indifférent à la qualification (sauf dol spécial), mais peut influer sur la peine.",
-      "Cours, Ch. 4"
-    ],
-    [
-      "Élément moral",
-      "Citez les composantes de la faute d’imprudence à l’art. 307 CP Sénégal.",
-      "Maladresse, imprudence, inattention, négligence ou inobservation des règlements.",
-      "CP Sénégal, art. 307"
-    ],
-    [
-      "Élément moral",
-      "L’ivresse volontaire est-elle une cause d’irresponsabilité pénale ?",
-      "Non : elle laisse subsister la responsabilité pénale, y compris pour les infractions intentionnelles.",
-      "Cours, Ch. 4"
-    ],
-    [
-      "Élément moral",
-      "Que prévoit l’article 50 du CP Sénégal ?",
-      "Il n’y a ni crime ni délit lorsque le prévenu était en état de démence au temps de l’action, ou contraint par une force irrésistible.",
-      "CP Sénégal, art. 50"
-    ],
-    [
-      "Élément moral",
-      "Quels sont les deux types de contrainte prévus par la théorie pénale ?",
-      "La contrainte physique (force extérieure/malaise) et la contrainte morale (menace grave et imminente).",
-      "Cours, Ch. 4"
-    ],
-    [
-      "Élément moral",
-      "La contrainte résultant d’une faute antérieure de l’agent est-elle exonératoire ?",
-      "Non : elle doit être irrésistible, imprévisible et non fautive.",
-      "Cours, Ch. 4"
-    ],
-    [
-      "Élément moral",
-      "Quelles sont les trois conditions de la légitime défense des personnes ?",
-      "Une attaque injuste, actuelle ou imminente, et une défense nécessaire et proportionnée.",
-      "CP Sénégal, art. 316"
-    ],
-    [
-      "Élément moral",
-      "Quelle est la nature de la présomption de légitime défense (nuit / effraction) ?",
-      "C’est une présomption légale simple (réfragable), qui cède devant la preuve contraire.",
-      "CP Sénégal, art. 317"
-    ],
-    [
-      "Élément moral",
-      "Quelle est la limite de l’excuse tirée du commandement de l’autorité légitime (art. 315) ?",
-      "L’ordre ne doit pas être manifestement illégal.",
-      "CP Sénégal, art. 315"
-    ],
-    [
-      "Élément moral",
-      "Quelles sont les quatre conditions de l’état de nécessité ?",
-      "Moyen unique d’éviter le dommage, proportionnalité, intérêt sauvegardé supérieur à l’intérêt sacrifié, absence de faute antérieure.",
-      "Cours, Ch. 4"
-    ],
-    [
-      "Élément moral",
-      "Le consentement de la victime justifie-t-il l’euthanasie ?",
-      "Non : la loi pénale est d’ordre public et l’euthanasie reste qualifiée d’assassinat.",
-      "Cours, Ch. 4"
-    ],
-    [
-      "Élément moral",
-      "Quelle est la réduction de peine prévue pour le mineur de plus de 13 ans condamné pénalement au Sénégal ?",
-      "Réduction de moitié des peines à temps (ou 10 à 20 ans d’emprisonnement si la perpétuité était encourue).",
-      "CP Sénégal, art. 52-53"
-    ],
-    [
-      "Élément moral",
-      "Quelle est la différence entre cause subjective et cause objective d’irresponsabilité ?",
-      "La cause subjective tient à la personne (l’infraction subsiste mais n’est pas imputable) ; la cause objective efface l’infraction elle-même.",
-      "Cours, Ch. 4"
-    ],
-    [
-      "Agent pénal",
-      "Quel principe général énonce l’article 45 du CP Sénégal ?",
-      "« Nul n’est pénalement responsable que de son propre fait. »",
-      "CP Sénégal, art. 45"
-    ],
-    [
-      "Agent pénal",
-      "Quelle est la différence entre auteur et coauteur ?",
-      "L’auteur commet seul les faits ; le coauteur participe personnellement aux côtés d’autres auteurs.",
-      "Cours, Ch. 5"
-    ],
-    [
-      "Agent pénal",
-      "Quelles sont les trois conditions de la complicité punissable ?",
-      "Un fait principal punissable, un acte matériel de complicité (provocation, fourniture, aide/assistance) et une intention.",
-      "CP Sénégal, art. 46"
-    ],
-    [
-      "Agent pénal",
-      "Peut-il y avoir complicité de suicide ?",
-      "Non, car le suicide n’est pas un fait principal punissable.",
-      "Cours, Ch. 5"
-    ],
-    [
-      "Agent pénal",
-      "Quelle peine encourt le complice d’un crime ou d’un délit au Sénégal ?",
-      "La même peine que l’auteur même de ce crime ou de ce délit, sauf disposition contraire.",
-      "CP Sénégal, art. 45-3"
-    ],
-    [
-      "Agent pénal",
-      "Depuis quelle loi le Sénégal consacre-t-il la responsabilité pénale des personnes morales ?",
-      "Depuis la loi n° 2021-33 du 23 juillet 2021 (art. 45-1 du CP Sénégal).",
-      "CP Sénégal, art. 45-1"
-    ],
-    [
-      "Agent pénal",
-      "Quelles personnes morales sont exclues de la responsabilité pénale à l’art. 45-1 ?",
-      "L’État, les collectivités territoriales, les établissements publics, les agences d’exécution et structures administratives similaires.",
-      "CP Sénégal, art. 45-1"
-    ],
-    [
-      "Agent pénal",
-      "Quelles sont les deux conditions d’imputation d’une infraction à une personne morale ?",
-      "Être commise pour son compte, et par ses organes ou représentants.",
-      "CP Sénégal, art. 45-1"
-    ],
-    [
-      "Agent pénal",
-      "La responsabilité pénale d’une personne morale exclut-elle celle des personnes physiques ?",
-      "Non : elle n’exclut pas celle des personnes physiques auteurs ou complices des mêmes faits.",
-      "CP Sénégal, art. 45-1 al. 2"
-    ],
-    [
-      "Agent pénal",
-      "Un simple salarié sans mandat de représentation engage-t-il la responsabilité pénale de la personne morale ?",
-      "Non : l’acte doit émaner d’un organe ou d’un représentant.",
-      "CP Sénégal, art. 45-1"
-    ],
-    [
-      "Sanction pénale",
-      "Quelles sont les trois fonctions de la sanction pénale ?",
-      "Prévention (dissuasion), répression (punition de la faute) et réinsertion sociale.",
-      "Cours, Ch. 6"
-    ],
-    [
-      "Sanction pénale",
-      "Quelle loi a aboli la peine de mort au Sénégal ?",
-      "La loi n° 2004-38 du 28 décembre 2004.",
-      "CP Sénégal"
-    ],
-    [
-      "Sanction pénale",
-      "Quelle loi a remplacé les « travaux forcés » par la « réclusion criminelle » au Sénégal ?",
-      "La loi n° 2020-05 du 10 janvier 2020.",
-      "CP Sénégal"
-    ],
-    [
-      "Sanction pénale",
-      "Quelles sont les quatre peines criminelles de l’article 7 du CP Sénégal ?",
-      "Réclusion criminelle à perpétuité, réclusion criminelle à temps, détention criminelle à temps et dégradation civique.",
-      "CP Sénégal, art. 7"
-    ],
-    [
-      "Sanction pénale",
-      "Quelles sont les trois peines correctionnelles de l’article 9 du CP Sénégal ?",
-      "Emprisonnement à temps (> 1 mois à 10 ans), interdiction à temps de certains droits, et amende (> 20 000 F).",
-      "CP Sénégal, art. 9, 33"
-    ],
-    [
-      "Sanction pénale",
-      "Quel est le taux maximum de l’amende encourue par une personne morale au Sénégal ?",
-      "Le quintuple de celui prévu pour les personnes physiques.",
-      "CP Sénégal, art. 45-1"
-    ],
-    [
-      "Sanction pénale",
-      "Quelle est la règle en cas de concours de plusieurs crimes ou délits (CP Sénégal) ?",
-      "La peine la plus forte est seule prononcée (règle du non-cumul).",
-      "CP Sénégal, art. 5"
-    ],
-    [
-      "Sanction pénale",
-      "Les amendes contraventionnelles se cumulent-elles entre elles ?",
-      "Oui, par dérogation à la règle du non-cumul.",
-      "Cours, Ch. 6"
-    ],
-    [
-      "Sanction pénale",
-      "Quel est l’effet de la récidive de crime sur crime à l’article 42 du CP Sénégal ?",
-      "Le condamné est passible du double de la peine encourue.",
-      "CP Sénégal, art. 42"
-    ],
-    [
-      "Sanction pénale",
-      "Quel est le délai de la récidive correctionnelle à l’article 43 du CP Sénégal ?",
-      "5 ans après l’expiration ou la prescription de la première peine.",
-      "CP Sénégal, art. 43"
-    ],
-    [
-      "Sanction pénale",
-      "Qu’est-ce que l’interdiction légale attachée à une peine criminelle (art. 24) ?",
-      "La nomination d’un tuteur et d’un subrogé tuteur pour gérer les biens du condamné (suspendue en libération conditionnelle).",
-      "CP Sénégal, art. 24"
-    ],
-    [
-      "Sanction pénale",
-      "Quels sont les 7 modes d’aménagement des peines listés à l’art. 44-2 du CP Sénégal ?",
-      "Sursis, probation, travail au bénéfice de la société, semi-liberté, fractionnement, dispense/ajournement, placement sous surveillance électronique.",
-      "CP Sénégal, art. 44-2"
-    ],
-    [
-      "Sanction pénale",
-      "Quelle est la durée du travail au bénéfice de la société (TBS) au Sénégal ?",
-      "De 30 à 300 heures, pour une peine d’emprisonnement inférieure ou égale à 6 mois.",
-      "CP Sénégal, art. 44-3"
-    ],
-    [
-      "Sanction pénale",
-      "Quelle est la peine maximale permettant le placement sous surveillance électronique (PSE) au Sénégal ?",
-      "Une peine d’emprisonnement égale ou inférieure à 3 ans (avec accord du condamné).",
-      "CP Sénégal, art. 44-9"
-    ],
-    [
-      "Sanction pénale",
-      "Quelle condition spécifique s’applique au PSE pour détournement de deniers publics ?",
-      "Le remboursement ou la restitution de l’intégralité de la valeur détournée.",
-      "CP Sénégal, art. 44-2"
-    ]
+  [
+   "Principes &amp; Sources",
+   "Quelle est la répartition des compétences entre la loi et le règlement en droit pénal sénégalais ?",
+   "Selon l'art. 67 de la Constitution, la loi fixe les crimes, les délits, leurs peines, la procédure et l'amnistie. Selon l'art. 76, tout le reste relève du règlement (notamment les contraventions).",
+   ""
   ],
-  "quiz": [
-    [
-      "Quelle branche du droit pénal étudie les grandes catégories d’infractions, les agents et les sanctions ?",
-      [
-        "Le droit pénal général",
-        "Le droit pénal spécial",
-        "La procédure pénale",
-        "La criminologie"
-      ],
-      "Le droit pénal général pose les principes communs applicables aux infractions, aux agents pénaux et aux sanctions.",
-      1
-    ],
-    [
-      "Que désigne le « chiffre noir » de la criminalité ?",
-      [
-        "L’écart entre criminalité réelle et criminalité apparente",
-        "Le taux de récidive des crimes politiques",
-        "Le nombre de classements sans suite du parquet",
-        "Le montant total des amendes impayées"
-      ],
-      "Une grande partie des infractions n’est jamais découverte ou dénoncée : c’est le chiffre noir.",
-      1
-    ],
-    [
-      "Selon la théorie du libre arbitre, quelles sont les deux fonctions de la peine ?",
-      [
-        "Moralisatrice et dissuasive",
-        "Uniquement économique",
-        "Uniquement médicale",
-        "Administrative et fiscale"
-      ],
-      "Le délinquant choisit d’enfreindre la loi : la peine expie la faute et dissuade.",
-      1
-    ],
-    [
-      "Selon l’article 1er du Code pénal du Sénégal, une infraction punie de peines de police est :",
-      [
-        "Une contravention",
-        "Un délit",
-        "Un crime",
-        "Un acte administratif"
-      ],
-      "L’article 1er (loi n° 2020-05) pose la classification tripartite : contravention, délit, crime.",
-      1
-    ],
-    [
-      "Quel est le délai/plafond de l’emprisonnement correctionnel au Sénégal (art. 9) ?",
-      [
-        "De plus d’un mois à dix ans",
-        "De 1 jour à 1 mois",
-        "De 10 ans à 20 ans",
-        "Perpétuité"
-      ],
-      "Les peines correctionnelles comprennent l’emprisonnement à temps (> 1 mois à 10 ans).",
-      1
-    ],
-    [
-      "Quel texte fonde le principe de la légalité des délits et des peines dans le Code pénal du Sénégal ?",
-      [
-        "L’article 4",
-        "L’article 50",
-        "L’article 316",
-        "L’article 45-1"
-      ],
-      "L’article 4 (loi n° 99-05) exige une loi ou un règlement antérieur à l’infraction.",
-      1
-    ],
-    [
-      "La coutume peut-elle créer une incrimination pénale ?",
-      [
-        "Non, jamais",
-        "Oui, pour les contraventions",
-        "Oui, avec l’accord du juge",
-        "Oui, en matière commerciale"
-      ],
-      "Seules la loi (crimes/délits) et le règlement (contraventions) sont sources d’incrimination.",
-      1
-    ],
-    [
-      "En droit pénal, la tentative de crime est :",
-      [
-        "Toujours punissable comme le crime même",
-        "Punissable seulement si un texte spécial le prévoit",
-        "Punissable de la moitié de la peine",
-        "Jamais punissable"
-      ],
-      "L’article 2 du CP Sénégal assimile la tentative de crime au crime consommé.",
-      1
-    ],
-    [
-      "La tentative de contravention est :",
-      [
-        "Jamais punissable",
-        "Toujours punissable",
-        "Punissable en cas de récidive",
-        "Punissable sur plainte de la victime"
-      ],
-      "Seules les tentatives de crime (toujours) et de délit (si la loi le prévoit) sont punissables.",
-      1
-    ],
-    [
-      "L’achat d’une arme en vue de commettre un meurtre constitue :",
-      [
-        "Un acte préparatoire non punissable",
-        "Un commencement d’exécution",
-        "Un meurtre consommé",
-        "Une infraction formelle"
-      ],
-      "Sans acte tendant directement à la consommation, l’acte reste préparatoire.",
-      1
-    ],
-    [
-      "Quel article du CP Sénégal incrimine la non-assistance à personne en péril ?",
-      [
-        "L’article 49",
-        "L’article 2",
-        "L’article 45",
-        "L’article 317"
-      ],
-      "L’article 49 est un exemple classique d’infraction d’omission.",
-      1
-    ],
-    [
-      "Quel article du Code pénal du Sénégal traite de la démence et de la contrainte irrésistible ?",
-      [
-        "L’article 50",
-        "L’article 46",
-        "L’article 315",
-        "L’article 280"
-      ],
-      "L’article 50 exonère en cas de démence au temps de l’action ou de contrainte irrésistible.",
-      1
-    ],
-    [
-      "L’ivresse volontaire de l’auteur est :",
-      [
-        "Sans effet exonératoire sur la responsabilité pénale",
-        "Une cause de démence",
-        "Un fait justificatif",
-        "Une excuse absolutoire"
-      ],
-      "L’ivresse volontaire laisse subsister la responsabilité pénale.",
-      1
-    ],
-    [
-      "Quel principe énonce l’article 45 du CP Sénégal ?",
-      [
-        "Nul n’est pénalement responsable que de son propre fait",
-        "Nul n’est censé ignorer la loi",
-        "Le doute profite à l’accusé",
-        "Tout fait quelconque de l’homme oblige à réparation"
-      ],
-      "C’est le principe de la personnalité de la responsabilité pénale.",
-      1
-    ],
-    [
-      "Quelle est la peine encourue par le complice d’un crime ou d’un délit au Sénégal (art. 45-3) ?",
-      [
-        "La même peine que l’auteur principal",
-        "La moitié de la peine de l’auteur",
-        "Une amende civile uniquement",
-        "Un quart de la peine de l’auteur"
-      ],
-      "L’article 45-3 (loi n° 2021-33) assimile pénalement le complice à l’auteur.",
-      1
-    ],
-    [
-      "Quelle loi a aboli la peine de mort au Sénégal ?",
-      [
-        "La loi n° 2004-38 du 28 décembre 2004",
-        "La loi n° 2020-05",
-        "La loi n° 2021-33",
-        "La loi n° 99-05"
-      ],
-      "La peine de mort est abolie au Sénégal depuis décembre 2004.",
-      1
-    ],
-    [
-      "Depuis la loi n° 2020-05, quelle peine a remplacé les « travaux forcés » dans le Code pénal sénégalais ?",
-      [
-        "La réclusion criminelle",
-        "La détention préventive",
-        "La dégradation civique",
-        "Le travail au bénéfice de la société"
-      ],
-      "L’article 2 de la loi n° 2020-05 substitue la réclusion criminelle aux travaux forcés.",
-      1
-    ],
-    [
-      "En cas de pluralité de crimes ou délits poursuivis ensemble, quelle est la règle posée par l’art. 5 du CP Sénégal ?",
-      [
-        "La peine la plus forte est seule prononcée",
-        "Toutes les peines s’additionnent intégralement",
-        "La peine la plus faible est seule prononcée",
-        "Seule la peine d’amende est retenue"
-      ],
-      "C’est la règle du non-cumul des peines criminelles et correctionnelles.",
-      1
-    ],
-    [
-      "Quel est l’effet de la récidive de crime sur crime à l’article 42 du CP Sénégal ?",
-      [
-        "Le double de la peine encourue",
-        "La moitié de la peine",
-        "L’ajournement automatique",
-        "La dispense de peine"
-      ],
-      "L’article 42 double la peine encourue en cas de crime sur crime.",
-      1
-    ],
-    [
-      "Le sursis simple est révoqué en cas de :",
-      [
-        "Nouvelle infraction commise dans le délai prévu",
-        "Simple retard de paiement fiscal",
-        "Changement de domicile",
-        "Refus d’un travail d’intérêt général"
-      ],
-      "Le sursis simple est une dispense d’exécution sous condition de non-récidive.",
-      1
-    ],
-    [
-      "Selon la jurisprudence, comment se distingue l’infraction politique de l’infraction de droit commun ?",
-      [
-        "Par son objet (atteinte à l’ordre politique de l’État)",
-        "Par le mobile personnel de son auteur",
-        "Par la qualité de fonctionnaire de l’auteur",
-        "Par le montant du préjudice matériel"
-      ],
-      "Le mobile politique est indifférent : seul compte l’objet de l’atteinte.",
-      2
-    ],
-    [
-      "Quelle peine criminelle sanctionne les actes de terrorisme à l’art. 279-1 du CP Sénégal ?",
-      [
-        "La réclusion criminelle à perpétuité",
-        "La détention criminelle de 5 à 10 ans",
-        "La dégradation civique seule",
-        "Une amende correctionnelle"
-      ],
-      "La loi n° 2021-33 punit les actes de terrorisme de la réclusion criminelle à perpétuité.",
-      2
-    ],
-    [
-      "Une loi pénale de fond plus douce s’applique :",
-      [
-        "Aux faits non encore définitivement jugés",
-        "Uniquement aux faits commis après sa promulgation",
-        "Uniquement aux condamnations déjà définitives",
-        "Jamais aux crimes"
-      ],
-      "C’est le principe de la rétroactivité in mitius.",
-      2
-    ],
-    [
-      "Une loi de procédure (forme) nouvellement adoptée s’applique :",
-      [
-        "Immédiatement, même aux faits antérieurs",
-        "Uniquement aux faits futurs",
-        "Uniquement si elle est plus douce",
-        "Après un délai d’un an"
-      ],
-      "Les lois de compétence, d’organisation judiciaire et de procédure sont d’application immédiate.",
-      2
-    ],
-    [
-      "La compétence permettant de juger une infraction commise à l’étranger par un national est la compétence :",
-      [
-        "Personnelle active",
-        "Personnelle passive",
-        "Réelle",
-        "Territoriale"
-      ],
-      "Active = auteur national ; passive = victime nationale.",
-      2
-    ],
-    [
-      "Pourquoi l’empoisonnement (art. 286 CP Sénégal) est-il qualifié d’infraction formelle ?",
-      [
-        "Il est consommé dès l’administration de substances mortelles, quelles qu’en soient les suites",
-        "Il exige obligatoirement la mort de la victime",
-        "Il est puni par un simple règlement",
-        "Il suppose la répétition de plusieurs actes"
-      ],
-      "Contrairement au meurtre (infraction matérielle), le résultat mortel n’est pas requis.",
-      2
-    ],
-    [
-      "L’intérêt principal de distinguer infraction instantanée et infraction continue concerne :",
-      [
-        "Le point de départ du délai de prescription",
-        "La compétence matérielle du juge",
-        "Le droit à l’avocat",
-        "Le taux de TVA applicable"
-      ],
-      "Pour l’infraction continue, la prescription ne court qu’à la cessation de l’acte.",
-      2
-    ],
-    [
-      "Quelle est la conséquence d’un désistement volontaire de l’auteur pendant le commencement d’exécution ?",
-      [
-        "Il empêche la qualification de tentative punissable",
-        "Il double la peine encourue",
-        "Il est assimilé à une récidive",
-        "Il n’a aucun effet sur la tentative"
-      ],
-      "La tentative suppose un désistement involontaire.",
-      2
-    ],
-    [
-      "Dans quel cas la tentative de délit est-elle punissable au Sénégal (art. 3) ?",
-      [
-        "Seulement si une disposition spéciale de la loi le prévoit",
-        "Toujours, comme le crime",
-        "Jamais",
-        "Sur simple décision du procureur"
-      ],
-      "À la différence du crime, la tentative de délit exige un texte spécial.",
-      2
-    ],
-    [
-      "La différence entre faute intentionnelle et faute d’imprudence réside dans :",
-      [
-        "La volonté du résultat dommageable",
-        "L’existence d’un texte légal",
-        "La présence d’un témoin",
-        "La gravité de l’amende civile"
-      ],
-      "Dans l’imprudence, l’acte peut être volontaire mais le résultat n’est pas voulu.",
-      2
-    ],
-    [
-      "Au Sénégal, quelle est la position de la loi sur l’euthanasie demandée par la victime ?",
-      [
-        "Elle reste punie comme un assassinat malgré le consentement",
-        "Elle est justifiée par le consentement de la victime",
-        "Elle constitue une simple contravention",
-        "Elle est excusée de plein droit"
-      ],
-      "La loi pénale est d’ordre public : le consentement ne justifie pas l’homicide.",
-      2
-    ],
-    [
-      "Quelle affirmation est exacte à propos de la responsabilité pénale des personnes morales au Sénégal (art. 45-1) ?",
-      [
-        "L’État et les collectivités territoriales en sont exclus",
-        "Elles ne sont jamais responsables pénalement",
-        "Leur responsabilité exclut celle de leurs dirigeants",
-        "L’amende maximale est égale au double de celle des personnes physiques"
-      ],
-      "L’art. 45-1 exclut l’État, les collectivités territoriales, les établissements publics et agences.",
-      2
-    ],
-    [
-      "Pour qu’une personne morale soit pénalement responsable au Sénégal, l’infraction doit être commise :",
-      [
-        "Pour son compte, par ses organes ou représentants",
-        "Par n’importe quel salarié dans ses locaux",
-        "Uniquement dans un but lucratif",
-        "Exclusivement à l’étranger"
-      ],
-      "C’est la double condition posée par l’art. 45-1 du CP Sénégal.",
-      2
-    ],
-    [
-      "Quel est le taux maximum de l’amende encourue par une personne morale (art. 45-1) ?",
-      [
-        "Le quintuple du maximum prévu pour les personnes physiques",
-        "Le double du maximum",
-        "Le triple du maximum",
-        "Identique aux personnes physiques"
-      ],
-      "L’amende est portée au quintuple.",
-      2
-    ],
-    [
-      "La complicité de suicide est-elle punissable au titre de l’art. 46 CP Sénégal ?",
-      [
-        "Non, faute de fait principal punissable",
-        "Oui, comme meurtre",
-        "Oui, comme contravention",
-        "Oui, uniquement entre époux"
-      ],
-      "La complicité exige un crime ou un délit principal punissable.",
-      2
-    ],
-    [
-      "Quel est le délai de la récidive correctionnelle à l’article 43 du CP Sénégal ?",
-      [
-        "5 ans après l’expiration ou la prescription de la première peine",
-        "1 an",
-        "10 ans",
-        "20 ans"
-      ],
-      "Au-delà de 5 ans, la récidive correctionnelle n’est plus constituée.",
-      2
-    ],
-    [
-      "Quel est le seuil maximum d’emprisonnement permettant le travail au bénéfice de la société (art. 44-3 CP Sénégal) ?",
-      [
-        "6 mois",
-        "1 an",
-        "3 ans",
-        "5 ans"
-      ],
-      "La peine d’emprisonnement doit être <= 6 mois ; le TBS dure de 30 à 300 heures.",
-      2
-    ],
-    [
-      "Le travail au bénéfice de la société (TBS) peut-il être prononcé contre le gré du prévenu ?",
-      [
-        "Non, son accord est obligatoire",
-        "Oui, s’il est majeur",
-        "Oui, en cas de récidive",
-        "Oui, sur réquisition du parquet"
-      ],
-      "Le refus du condamné interdit le prononcé du TBS.",
-      2
-    ],
-    [
-      "Quelle est la durée maximale d’emprisonnement permettant un placement sous surveillance électronique (art. 44-9 CP Sénégal) ?",
-      [
-        "3 ans",
-        "6 mois",
-        "1 an",
-        "10 ans"
-      ],
-      "L’art. 44-9 (loi n° 2020-28) fixe le plafond à 3 ans.",
-      2
-    ],
-    [
-      "Les amendes contraventionnelles dérogent-elles à la règle du non-cumul des peines ?",
-      [
-        "Oui, elles se cumulent entre elles et avec les peines de crime ou délit",
-        "Non, seule la plus forte est prononcée",
-        "Elles sont toujours supprimées en cas de délit",
-        "Elles sont converties en prison"
-      ],
-      "C’est une dérogation classique au principe du non-cumul.",
-      2
-    ],
-    [
-      "La correctionnalisation judiciaire est :",
-      [
-        "Une pratique illégale visant à renvoyer un crime devant le tribunal correctionnel",
-        "Une réforme législative de 2020",
-        "Une cause légale d’exonération de peine",
-        "Un mode d’aménagement réservé aux mineurs"
-      ],
-      "Bien que pratiquée en fait, elle est jugée illégale par la Cour de cassation (cours).",
-      3
-    ],
-    [
-      "Quel principe s’applique au juge répressif saisi d’une exception d’illégalité visant un arrêté municipal ?",
-      [
-        "Il peut écarter son application au litige mais non l’annuler",
-        "Il peut annuler l’arrêté erga omnes",
-        "Il doit obligatoirement l’appliquer sans contrôle",
-        "Il doit relaxer d’office sans examiner l’arrêté"
-      ],
-      "Seul le juge administratif peut annuler un règlement.",
-      3
-    ],
-    [
-      "En matière d’interprétation stricte, le raisonnement par analogie est :",
-      [
-        "Interdit",
-        "Obligatoire",
-        "Recommandé pour les délits",
-        "Autorisé pour les contraventions"
-      ],
-      "L’analogie reviendrait à créer une infraction hors de la loi.",
-      3
-    ],
-    [
-      "L’article 123 du CP Sénégal (contrefaçon de monnaie à l’étranger) illustre la compétence :",
-      [
-        "Réelle",
-        "Personnelle active",
-        "Personnelle passive",
-        "Territoriale simple"
-      ],
-      "La compétence réelle protège les intérêts fondamentaux de l’État.",
-      3
-    ],
-    [
-      "Selon la jurisprudence, une infraction impossible (ex. tenter de voler dans une poche vide) est en principe :",
-      [
-        "Punissable comme une tentative",
-        "Totalement impunie",
-        "Une infraction contraventionnelle",
-        "Une faute purement civile"
-      ],
-      "Le commencement d’exécution et l’intention sont constitués malgré l’impossibilité matérielle.",
-      3
-    ],
-    [
-      "En matière d’état de nécessité, quelle condition tient à l’équilibre des intérêts ?",
-      [
-        "L’intérêt sauvegardé doit être supérieur à l’intérêt sacrifié",
-        "L’intérêt sacrifié doit être supérieur",
-        "Les intérêts doivent être purement financiers",
-        "Aucun équilibre n’est exigé"
-      ],
-      "On ne peut sacrifier une vie humaine pour sauver un bien matériel.",
-      3
-    ],
-    [
-      "En matière de légitime défense, quelle est la portée de la présomption de l’article 317 du CP Sénégal ?",
-      [
-        "C’est une présomption simple qui cède devant la preuve contraire",
-        "C’est une présomption irréfragable",
-        "Elle dispense de tout lien avec la défense",
-        "Elle s’applique même en cas de vengeance postérieure"
-      ],
-      "La preuve contraire (ex. disproportion manifeste) renverse la présomption.",
-      3
-    ],
-    [
-      "L’ordre de l’autorité légitime (art. 315 CP Sénégal) cesse d’être un fait justificatif lorsque l’ordre est :",
-      [
-        "Manifestement illégal",
-        "Donné par écrit",
-        "Donné par un supérieur hiérarchique",
-        "Exécuté de nuit"
-      ],
-      "La théorie des baïonnettes intelligentes exclut l’obéissance à un ordre manifestement illégal.",
-      3
-    ],
-    [
-      "Si un mineur de plus de 13 ans encourt la réclusion criminelle à perpétuité au Sénégal (art. 52-53), la peine est ramenée à :",
-      [
-        "10 à 20 ans d’emprisonnement",
-        "5 ans maximum",
-        "1 an maximum",
-        "Perpétuité réduite d’un quart"
-      ],
-      "L’art. 52-53 prévoit 10 à 20 ans lorsqu’il encourait la perpétuité.",
-      3
-    ],
-    [
-      "Une cause subjective d’irresponsabilité (démence, contrainte) a pour effet :",
-      [
-        "L’infraction subsiste objectivement mais n’est pas imputable à l’agent",
-        "L’infraction disparaît totalement à l’égard de tous les participants",
-        "La peine est doublée",
-        "Le complice est automatiquement relaxé"
-      ],
-      "À la différence du fait justificatif, le complice peut rester punissable.",
-      3
-    ],
-    [
-      "Un complice peut-il être condamné alors que l’auteur principal n’est pas identifié ?",
-      [
-        "Oui, si le fait principal punissable est établi",
-        "Non, jamais",
-        "Seulement en matière de contravention",
-        "Seulement s’il avoue être l’auteur"
-      ],
-      "L’existence objective du fait principal suffit.",
-      3
-    ],
-    [
-      "Quelle différence majeure existe entre l’art. 45-1 du CP Sénégal et le droit français sur les personnes morales ?",
-      [
-        "Le Sénégal exclut totalement les collectivités territoriales et établissements publics",
-        "Le Sénégal interdit de poursuivre les sociétés commerciales",
-        "Le Sénégal exclut le cumul avec les personnes physiques",
-        "Le Sénégal limite la responsabilité aux contraventions"
-      ],
-      "L’art. 45-1 exclut État, collectivités, établissements publics et agences d’exécution.",
-      3
-    ],
-    [
-      "Quel est l’effet de l’interdiction légale attachée à une peine criminelle (art. 24 CP Sénégal) ?",
-      [
-        "La nomination d’un tuteur et d’un subrogé tuteur, suspendue en libération conditionnelle",
-        "La confiscation immédiate de tous les biens de la famille",
-        "L’annulation automatique du mariage",
-        "La perte définitive de la nationalité sénégalaise"
-      ],
-      "L’art. 24 (loi n° 2020-05) suspend l’interdiction légale en libération conditionnelle.",
-      3
-    ],
-    [
-      "En matière de détournement de deniers publics, à quelle condition le PSE (art. 44-2) est-il applicable ?",
-      [
-        "Remboursement ou restitution de l’intégralité de la valeur détournée",
-        "Simple demande écrite du condamné",
-        "Remboursement d’un quart seulement",
-        "Absence totale de remboursement"
-      ],
-      "L’art. 44-2 (loi n° 2020-28) exige la restitution intégrale.",
-      3
-    ],
-    [
-      "Laquelle de ces infractions est exclue des modes d’aménagement 1° à 6° de l’art. 44-2 CP Sénégal ?",
-      [
-        "Les délits relatifs aux stupéfiants",
-        "Le vol simple",
-        "Les blessures involontaires",
-        "L’abus de confiance simple"
-      ],
-      "Sont exclus : récidive, crime, détournement de deniers publics, délits douaniers, attentats à la pudeur, stupéfiants.",
-      3
-    ],
-    [
-      "La confiscation prévue aux articles 41-1 à 41-8 du CP Sénégal peut-elle porter sur la valeur équivalente si le bien n’est pas saisi ?",
-      [
-        "Oui, c’est la confiscation en valeur",
-        "Non, uniquement en nature",
-        "Uniquement pour les immeubles",
-        "Uniquement sur autorisation du Président"
-      ],
-      "La loi n° 2021-33 consacre la confiscation en valeur.",
-      3
-    ],
-    [
-      "La libération conditionnelle est une mesure d’aménagement de la peine :",
-      [
-        "Juridictionnalisée (débat contradictoire et décision motivée)",
-        "Purement administrative sans recours",
-        "Automatique à mi-peine",
-        "Réservée aux contraventions"
-      ],
-      "Les mesures juridictionnalisées offrent des garanties procédurales.",
-      3
-    ],
-    [
-      "La réduction de peine et la permission de sortir sont classées parmi les mesures :",
-      [
-        "Non juridictionnalisées (d’administration judiciaire)",
-        "Criminelles",
-        "De police",
-        "De sûreté internationale"
-      ],
-      "Elles relèvent de l’administration judiciaire.",
-      3
-    ],
-    [
-      "Dans la hiérarchie des normes en droit pénal, quelle norme prévaut sur la loi interne ?",
-      [
-        "Les traités internationaux régulièrement ratifiés et la Constitution",
-        "Les arrêtés municipaux",
-        "Les circulaires ministérielles",
-        "La coutume locale"
-      ],
-      "Les traités ratifiés ont une autorité supérieure à celle des lois.",
-      3
-    ],
-    [
-      "L’erreur de droit (cours français) est exonératoire uniquement si elle est :",
-      [
-        "Inévitable (ex. renseignement erroné de l’Administration)",
-        "Volontaire",
-        "Liée à une ignorance personnelle du Code",
-        "Invoquée par un récidiviste"
-      ],
-      "L’adage « nul n’est censé ignorer la loi » ne cède que devant l’erreur invincible.",
-      3
-    ]
+  [
+   "Principes &amp; Sources",
+   "Quelles sont les exceptions au principe de non-rétroactivité des lois pénales de fond plus sévères ?",
+   "1) Les lois interprétatives ; 2) Les lois instituant une mesure de sûreté ; 3) Les lois expressément déclarées rétroactives pour les crimes internationaux graves (crimes contre l'humanité, de guerre, génocide – art. 9 al. dernier de la Constitution).",
+   ""
   ],
-  "cas": {
-    "titre": "Cas 1 : Tentative de vol, complicité et légitime défense nocturne",
-    "enonce": "En pleine nuit, Moussa décide de s’introduire par effraction dans la villa habitée de M. Diop pour y dérober un coffre-fort. Il demande à son ami Ibrahima de lui prêter une pince-monseigneur et un pied-de-biche en lui expliquant précisément son projet ; Ibrahima accepte et lui remet les outils.<br><br>Alors que Moussa force la serrure du portail et escalade le mur d’enceinte, M. Diop, réveillé par le bruit, se saisit d’un bâton, descend dans le jardin et frappe Moussa, lui causant des blessures. Effrayé, Moussa s’enfuit avant d’atteindre le coffre-fort.",
-    "question": "Qualifiez pénalement les faits commis par Moussa, Ibrahima et M. Diop, et appréciez la responsabilité pénale de chacun.",
-    "etapes": [
-      [
-        "Qualification des faits",
-        "1) Moussa : escalade et effraction nocturne d’une maison habitée pour soustraire un bien, interrompues avant la soustraction.<br>2) Ibrahima : fourniture en connaissance de cause d’outils destinés à commettre l’infraction.<br>3) M. Diop : coups et blessures volontaires de nuit pour repousser une escalade/effraction."
-      ],
-      [
-        "Problème de droit",
-        "Une tentative de vol interrompue par la fuite est-elle punissable ? Le fournisseur d’outils est-il complice ? Le propriétaire peut-il invoquer la légitime défense ?"
-      ],
-      [
-        "Règle applicable",
-        "<strong>Tentative</strong> : art. 2 et 3 CP Sénégal (commencement d’exécution et désistement involontaire). Vol qualifié : art. 364 et 368.<br><strong>Complicité</strong> : art. 45-3 et 46 CP Sénégal.<br><strong>Légitime défense</strong> : art. 316 et 317 CP Sénégal (présomption légale simple de nuit)."
-      ],
-      [
-        "Application",
-        "Moussa a dépassé les actes préparatoires (commencement d’exécution) et sa fuite est un désistement involontaire. Ibrahima réunit les 3 éléments de la complicité (fait principal punissable, fourniture d’instruments, intention). M. Diop bénéficie de la présomption de l’art. 317 ; le bâton paraît proportionné."
-      ],
-      [
-        "Conclusion",
-        "Moussa est responsable de tentative de vol aggravé ; Ibrahima est complice et encourt la même peine ; M. Diop est couvert par la légitime défense."
-      ]
-    ]
-  },
-  "cas_pratiques": [
-    {
-      "titre": "Cas 1 : Tentative de vol, complicité et légitime défense nocturne",
-      "enonce": "En pleine nuit, Moussa décide de s’introduire par effraction dans la villa habitée de M. Diop pour y dérober un coffre-fort. Il demande à son ami Ibrahima de lui prêter une pince-monseigneur et un pied-de-biche en lui expliquant précisément son projet ; Ibrahima accepte et lui remet les outils.<br><br>Alors que Moussa force la serrure du portail et escalade le mur d’enceinte, M. Diop, réveillé par le bruit, se saisit d’un bâton, descend dans le jardin et frappe Moussa, lui causant des blessures. Effrayé, Moussa s’enfuit avant d’atteindre le coffre-fort.",
-      "question": "Qualifiez pénalement les faits commis par Moussa, Ibrahima et M. Diop, et appréciez la responsabilité pénale de chacun.",
-      "etapes": [
-        [
-          "Qualification des faits",
-          "1) Moussa : escalade et effraction nocturne d’une maison habitée pour soustraire un bien, interrompues avant la soustraction.<br>2) Ibrahima : fourniture en connaissance de cause d’outils destinés à commettre l’infraction.<br>3) M. Diop : coups et blessures volontaires de nuit pour repousser une escalade/effraction."
-        ],
-        [
-          "Problème de droit",
-          "Une tentative de vol interrompue par la fuite est-elle punissable ? Le fournisseur d’outils est-il complice ? Le propriétaire peut-il invoquer la légitime défense ?"
-        ],
-        [
-          "Règle applicable",
-          "<strong>Tentative</strong> : art. 2 et 3 CP Sénégal (commencement d’exécution et désistement involontaire). Vol qualifié : art. 364 et 368.<br><strong>Complicité</strong> : art. 45-3 et 46 CP Sénégal.<br><strong>Légitime défense</strong> : art. 316 et 317 CP Sénégal (présomption légale simple de nuit)."
-        ],
-        [
-          "Application",
-          "Moussa a dépassé les actes préparatoires (commencement d’exécution) et sa fuite est un désistement involontaire. Ibrahima réunit les 3 éléments de la complicité (fait principal punissable, fourniture d’instruments, intention). M. Diop bénéficie de la présomption de l’art. 317 ; le bâton paraît proportionné."
-        ],
-        [
-          "Conclusion",
-          "Moussa est responsable de tentative de vol aggravé ; Ibrahima est complice et encourt la même peine ; M. Diop est couvert par la légitime défense."
-        ]
-      ]
-    },
-    {
-      "titre": "Cas 2 : Application de la loi pénale dans le temps",
-      "enonce": "En janvier 2025, Fatou commet un délit puni par la loi en vigueur de 5 ans d’emprisonnement. Avant son jugement définitif, une loi nouvelle adoptée en juin 2026 réduit la peine maximale de ce délit à 2 ans d’emprisonnement et modifie la compétence territoriale du tribunal correctionnel. Le parquet soutient que seule la loi de 2025 doit s’appliquer.",
-      "question": "Le parquet a-t-il raison ? Quelles lois s’appliquent à la peine et à la compétence du tribunal ?",
-      "etapes": [
-        [
-          "Qualification des faits",
-          "Infraction commise avant l’entrée en vigueur d’une loi nouvelle à la fois de fond (plus douce sur la peine) et de forme (modifiant la compétence)."
-        ],
-        [
-          "Problème de droit",
-          "Une loi pénale de fond plus douce et une loi de procédure s’appliquent-elles aux faits antérieurs non définitivement jugés ?"
-        ],
-        [
-          "Règle applicable",
-          "Principe de non-rétroactivité des lois plus sévères (CP Sénégal, art. 4), principe de <strong>rétroactivité in mitius</strong> pour les lois de fond plus douces, et <strong>application immédiate</strong> des lois de forme (compétence, procédure)."
-        ],
-        [
-          "Application",
-          "La loi de juin 2026 est plus douce quant à la peine (2 ans au lieu de 5) et Fatou n’est pas encore définitivement jugée : elle lui profite. La nouvelle règle de compétence est une loi de forme : elle s’applique immédiatement au procès."
-        ],
-        [
-          "Conclusion",
-          "Le parquet a tort : la loi de 2026 s’applique tant pour le plafond de la peine (2 ans) que pour la compétence du tribunal."
-        ]
-      ]
-    },
-    {
-      "titre": "Cas 3 : Désistement volontaire vs désistement involontaire",
-      "enonce": "Ali décide de voler une voiture stationnée dans un parking. Il brise la vitre et entre dans l’habitacle, prêt à démarrer avec un câble. Pris soudainement de remords en voyant une photo de famille sur le tableau de bord, il sort de la voiture et part sans rien emporter. La vidéosurveillance permet de l’identifier.",
-      "question": "Ali peut-il être poursuivi pour tentative de vol ? Peut-il être poursuivi pour autre chose ?",
-      "etapes": [
-        [
-          "Qualification des faits",
-          "Bris de vitre suivi d’un abandon volontaire du projet de soustraction avant tout démarrage."
-        ],
-        [
-          "Problème de droit",
-          "Le remords constitue-t-il un désistement volontaire exclusif de la tentative ?"
-        ],
-        [
-          "Règle applicable",
-          "Art. 2 CP Sénégal : la tentative n’est punissable que si elle a été interrompue par des circonstances indépendantes de la volonté de l’auteur. Le désistement volontaire exclut la tentative mais laisse subsister les infractions déjà consommées."
-        ],
-        [
-          "Application",
-          "L’abandon est dû au remords (cause interne, volontaire), non à l’intervention d’un tiers ou d’une alarme : la tentative de vol est écartée. En revanche, le bris de vitre est une dégradation volontaire du bien d’autrui déjà consommée."
-        ],
-        [
-          "Conclusion",
-          "Ali ne peut pas être condamné pour tentative de vol, mais peut être poursuivi pour dégradation volontaire de bien d’autrui."
-        ]
-      ]
-    },
-    {
-      "titre": "Cas 4 : Infraction formelle (empoisonnement)",
-      "enonce": "Souhaitant se venger de son associé, Cheikh verse un poison mortel dans son café. L’associé boit la tasse, mais pris d’un violent malaise immédiat, il est transporté d’urgence à l’hôpital et survit grâce à l’intervention rapide des médecins. L’avocat de Cheikh plaide la relaxe, affirmant que la victime n’est pas morte.",
-      "question": "L’argument de l’avocat est-il fondé ? Quelle qualification retenir ?",
-      "etapes": [
-        [
-          "Qualification des faits",
-          "Administration volontaire de substances pouvant donner la mort, suivie de la survie de la victime grâce aux soins."
-        ],
-        [
-          "Problème de droit",
-          "L’absence de décès empêche-t-elle la consommation du crime d’empoisonnement ?"
-        ],
-        [
-          "Règle applicable",
-          "CP Sénégal, art. 286 : l’empoisonnement est un attentat à la vie d’une personne par l’effet de substances qui peuvent donner la mort plus ou moins promptement, <em>de quelque manière que ces substances aient été employées ou administrées, et quelles qu’en aient été les suites</em>. C’est une infraction formelle."
-        ],
-        [
-          "Application",
-          "Le résultat mortel n’est pas un élément constitutif de l’empoisonnement. Dès l’administration volontaire du poison mortel, l’infraction est intégralement consommée."
-        ],
-        [
-          "Conclusion",
-          "L’argument de l’avocat est infondé : Cheikh est coupable d’empoisonnement consommé."
-        ]
-      ]
-    },
-    {
-      "titre": "Cas 5 : État de nécessité et faute antérieure",
-      "enonce": "Pour échapper à un incendie soudain qui bloque l’unique sortie d’un immeuble, Awa enfonce la porte blindée de l’appartement voisin et brise une baie vitrée pour sortir sur le balcon secouru par les pompiers. Le voisin porte plainte pour violation de domicile et dégradation.",
-      "question": "Awa est-elle pénalement responsable ?",
-      "etapes": [
-        [
-          "Qualification des faits",
-          "Intrusion et dégradation volontaires du bien d’un tiers innocent pour échapper à un danger mortel."
-        ],
-        [
-          "Problème de droit",
-          "Awa peut-elle invoquer l’état de nécessité comme fait justificatif ?"
-        ],
-        [
-          "Règle applicable",
-          "L’état de nécessité (théorie générale, cours) exige 4 conditions : danger actuel/imminent, moyen unique, proportionnalité avec intérêt sauvegardé supérieur à l’intérêt sacrifié, absence de faute antérieure."
-        ],
-        [
-          "Application",
-          "L’incendie est un danger actuel et imminent ; briser la porte était le seul moyen de fuir ; la vie humaine est supérieure à une porte/baie vitrée ; Awa n’est pas à l’origine de l’incendie."
-        ],
-        [
-          "Conclusion",
-          "Toutes les conditions sont réunies : l’état de nécessité justifie l’acte et exclut la responsabilité pénale d’Awa."
-        ]
-      ]
-    },
-    {
-      "titre": "Cas 6 : Ivresse volontaire et élément moral",
-      "enonce": "Après une soirée très arrosée, Ousmane, en état d’ivresse avancée, provoque une bagarre dans un bar et brise volontairement le nez d’un client. Devant le tribunal correctionnel, il soutient qu’il n’avait pas sa lucidité et invoque la démence de l’article 50 du Code pénal.",
-      "question": "Ousmane peut-il invoquer la démence de l’art. 50 pour être relaxé ?",
-      "etapes": [
-        [
-          "Qualification des faits",
-          "Coups et blessures volontaires commis en état d’ivresse volontaire."
-        ],
-        [
-          "Problème de droit",
-          "L’ivresse volontaire est-elle assimilable à la démence au sens de l’article 50 du CP Sénégal ?"
-        ],
-        [
-          "Règle applicable",
-          "Art. 50 CP Sénégal (démence au temps de l’action). En droit pénal, l’ivresse volontaire n’est jamais une cause d’irresponsabilité pénale : elle résulte d’une faute antérieure de l’agent."
-        ],
-        [
-          "Application",
-          "Ousmane s’est volontairement mis en état d’ivresse. Il ne souffrait pas d’un trouble mental indépendant de sa volonté abolissant son discernement."
-        ],
-        [
-          "Conclusion",
-          "L’article 50 est inapplicable : Ousmane reste pleinement responsable pénalement."
-        ]
-      ]
-    },
-    {
-      "titre": "Cas 7 : Responsabilité pénale de la personne morale et d’une commune",
-      "enonce": "Le directeur général d’une société anonyme (SA) de BTP fait déverser illégalement des déchets toxiques sur un terrain pour économiser les frais de traitement et augmenter les bénéfices de l’entreprise. Par ailleurs, dans une affaire distincte, le maire d’une commune se voit reprocher une infraction commise dans le cadre de la gestion municipale.",
-      "question": "La SA et la commune peuvent-elles être poursuivies pénalement au Sénégal ? Le DG de la SA reste-t-il poursuivable ?",
-      "etapes": [
-        [
-          "Qualification des faits",
-          "1) Infraction environnementale commise par un organe dirigeant dans l’intérêt d’une société privée.<br>2) Infraction reprochée à une collectivité territoriale (commune)."
-        ],
-        [
-          "Problème de droit",
-          "Quelles entités relèvent de l’article 45-1 du CP Sénégal ? La responsabilité de la personne morale exclut-elle celle du dirigeant ?"
-        ],
-        [
-          "Règle applicable",
-          "Art. 45-1 CP Sénégal (loi n° 2021-33) : les personnes morales sont responsables des infractions commises pour leur compte par leurs organes ou représentants, à l’exclusion de l’État, des collectivités territoriales, des établissements publics et des agences d’exécution. Cette responsabilité n’exclut pas celle des personnes physiques."
-        ],
-        [
-          "Application",
-          "La SA est une personne morale de droit privé : l’acte est commis par son DG (organe) et pour son compte (économie de coûts). Elle est responsable (amende au quintuple). Le DG reste poursuivable personnellement. La commune est une collectivité territoriale : elle est exclue par l’art. 45-1."
-        ],
-        [
-          "Conclusion",
-          "La SA et son DG peuvent être poursuivis cumulativement. La commune ne peut pas être poursuivie pénalement au Sénégal."
-        ]
-      ]
-    },
-    {
-      "titre": "Cas 8 : Complicité et défaut d’identification de l’auteur principal",
-      "enonce": "Ndeye remet à un individu qu’elle sait déterminé à cambrioler une bijouterie le code d’accès du système d’alarme en échange d’une promesse de part sur le butin. Le cambriolage a bien lieu de nuit, mais l’auteur principal réussit à s’enfuir sans être identifié. L’enquête remonte jusqu’à Ndeye, qui soutient ne pas pouvoir être jugée tant que l’auteur principal n’est pas arrêté.",
-      "question": "L’argument de Ndeye est-il recevable ? Quelle peine encourt-elle ?",
-      "etapes": [
-        [
-          "Qualification des faits",
-          "Fourniture en connaissance de cause d’un renseignement/moyen permettant la commission d’un vol aggravé dont l’auteur est en fuite."
-        ],
-        [
-          "Problème de droit",
-          "Un complice peut-il être poursuivi et condamné lorsque l’auteur principal est inconnu ou en fuite ?"
-        ],
-        [
-          "Règle applicable",
-          "CP Sénégal, art. 45-3 et 46 : la complicité exige un fait principal punissable, un acte matériel (aide, assistance, instructions) et une intention. La poursuite du complice est indépendante de l’identification de l’auteur."
-        ],
-        [
-          "Application",
-          "Le cambriolage (fait principal punissable) est établi. Ndeye a fourni le code d’alarme (acte matériel) en sachant à quoi il servirait et en espérant un gain (intention)."
-        ],
-        [
-          "Conclusion",
-          "L’argument de Ndeye est irrecevable. Elle est punissable comme complice et encourt la même peine que l’auteur principal (art. 45-3)."
-        ]
-      ]
-    },
-    {
-      "titre": "Cas 9 : Non-cumul des peines et récidive correctionnelle",
-      "enonce": "En 2023, Lamine a été définitivement condamné à 1 an d’emprisonnement pour vol simple et a fini de purger sa peine en 2024. En 2026, il est jugé simultanément pour un nouveau vol simple (puni de 5 ans max) et pour une contravention de police (amende de 15 000 F).",
-      "question": "Est-il en état de récidive ? Comment s’articulent la peine correctionnelle et l’amende contraventionnelle ?",
-      "etapes": [
-        [
-          "Qualification des faits",
-          "Nouveau délit identique commis moins de 5 ans après l’expiration d’une première peine correctionnelle, jugé en concours avec une contravention."
-        ],
-        [
-          "Problème de droit",
-          "La récidive correctionnelle est-elle constituée ? La règle du non-cumul empêche-t-elle le cumul entre le délit et la contravention ?"
-        ],
-        [
-          "Règle applicable",
-          "<strong>Récidive correctionnelle</strong> : art. 43 CP Sénégal (délai de 5 ans après expiration/prescription ; même délit ou délits assimilés ; peine maximale doublée).<br><strong>Non-cumul</strong> : art. 5 CP Sénégal (non-cumul entre crimes/délits, mais cumul des amendes contraventionnelles)."
-        ],
-        [
-          "Application",
-          "Entre 2024 et 2026, moins de 5 ans se sont écoulés : Lamine est en récidive légale pour le vol (plafond porté au double). Par dérogation, l’amende contraventionnelle de 15 000 F se cumule avec la peine correctionnelle."
-        ],
-        [
-          "Conclusion",
-          "Lamine est en état de récidive correctionnelle (plafond doublé) et l’amende contraventionnelle s’ajoute à la peine prononcée pour le vol."
-        ]
-      ]
-    },
-    {
-      "titre": "Cas 10 : Aménagement de peine (TBS et surveillance électronique)",
-      "enonce": "Samba, primo-délinquant, est condamné à 5 mois d’emprisonnement ferme pour un délit de droit commun non exclu. Le juge envisage de remplacer sa peine par un travail au bénéfice de la société (TBS) de 150 heures, mais Samba refuse catégoriquement. Dans un second dossier, Babacar est condamné à 2 ans d’emprisonnement ferme pour détournement de deniers publics et demande un placement sous surveillance électronique (PSE) sans rembourser les sommes détournées.",
-      "question": "Le juge peut-il imposer le TBS à Samba ? Babacar peut-il obtenir le PSE ?",
-      "etapes": [
-        [
-          "Qualification des faits",
-          "1) Demande de substitution d’une peine de 5 mois par 150 h de TBS malgré le refus du condamné.<br>2) Demande de PSE pour détournement de deniers publics (peine de 2 ans) sans restitution."
-        ],
-        [
-          "Problème de droit",
-          "L’accord du condamné est-il requis pour le TBS ? Le remboursement intégral est-il obligatoire pour le PSE en matière de détournement de deniers publics ?"
-        ],
-        [
-          "Règle applicable",
-          "CP Sénégal, art. 44-2 et 44-3 (loi n° 2020-28) : TBS de 30 à 300 h pour peine <= 6 mois, mais impossible sans la présence/l’accord du condamné.<br>Art. 44-2 et 44-9 : PSE possible si peine <= 3 ans, avec accord du condamné ; pour détournement de deniers publics, <strong>remboursement ou restitution intégrale</strong> obligatoire."
-        ],
-        [
-          "Application",
-          "Pour Samba, la durée (5 mois <= 6 mois) et le volume horaire (150 h) sont légaux, mais son refus bloque le prononcé. Pour Babacar, la durée (2 ans <= 3 ans) est légale, mais l’absence de restitution intégrale empêche l’octroi du PSE."
-        ],
-        [
-          "Conclusion",
-          "Le juge ne peut pas imposer le TBS à Samba. Babacar ne peut pas obtenir le PSE tant qu’il n’a pas intégralement remboursé les deniers détournés."
-        ]
-      ]
-    }
+  [
+   "Principes &amp; Sources",
+   "Quelle est la règle d'application dans le temps des lois pénales de fond plus douces (rétroactivité in mitius) ?",
+   "Elles rétroagissent et s'appliquent immédiatement aux faits commis avant leur entrée en vigueur qui n'ont pas encore fait l'objet d'une condamnation définitive.",
+   ""
   ],
-  "carte": [
-    "Droit pénal général",
-    [
-      [
-        "L’infraction",
-        [
-          [
-            "Classification",
-            [
-              "Gravité : crimes, délits, contraventions (art. 1er)",
-              "Nature : droit commun, politique, militaire, terrorisme"
-            ]
-          ],
-          [
-            "Élément légal",
-            [
-              "Légalité des délits et peines (art. 4)",
-              "Interprétation stricte",
-              "Temps (non-rétroactivité / in mitius)",
-              "Espace (territorialité et extensions)"
-            ]
-          ],
-          [
-            "Élément matériel",
-            [
-              "Action ou omission",
-              "Simple, complexe, d’habitude",
-              "Instantanée ou continue",
-              "Matérielle / formelle",
-              "Tentative (art. 2 et 3)"
-            ]
-          ],
-          [
-            "Élément moral",
-            [
-              "Intention / dol (général, spécial)",
-              "Imprudence / négligence",
-              "Causes subjectives (démence, contrainte, art. 50)",
-              "Causes objectives (ordre de la loi, légitime défense, art. 315-317)",
-              "Minorité (art. 52-53)"
-            ]
-          ]
-        ]
-      ],
-      [
-        "L’agent pénal",
-        [
-          [
-            "Personne physique",
-            [
-              "Auteur (art. 45)",
-              "Coauteur",
-              "Complice (art. 45-3, 46)"
-            ]
-          ],
-          [
-            "Personne morale",
-            [
-              "Principe général (art. 45-1, loi 2021-33)",
-              "Exclusion de l’État et collectivités",
-              "Pour son compte par organes/représentants",
-              "Cumul avec les personnes physiques"
-            ]
-          ]
-        ]
-      ],
-      [
-        "La sanction pénale",
-        [
-          [
-            "Peines principales",
-            [
-              "Criminelles (réclusion, détention, dégradation civique)",
-              "Correctionnelles (emprisonnement, droits, amende)",
-              "Contraventionnelles (peines de police)",
-              "Personnes morales (amende x5, dissolution, etc.)"
-            ]
-          ],
-          [
-            "Quantum",
-            [
-              "Non-cumul crimes/délits (art. 5)",
-              "Récidive (art. 42 et 43)",
-              "Confiscation (art. 41-1 à 41-8)"
-            ]
-          ],
-          [
-            "Exécution et aménagement",
-            [
-              "Sursis et probation",
-              "TBS (art. 44-3)",
-              "Semi-liberté et fractionnement",
-              "Surveillance électronique (art. 44-9)"
-            ]
-          ]
-        ]
-      ]
-    ]
+  [
+   "Principes &amp; Sources",
+   "Quelle méthode d'interprétation le juge pénal doit-il appliquer aux lois pénales de fond ?",
+   "L'interprétation stricte (ou restrictive). L'analogie est interdite en défaveur du prévenu, mais admise lorsqu'elle lui est favorable (faits justificatifs, causes de non-imputabilité). En cas d'obscurité insurmontable, le doute profite au prévenu.",
+   ""
+  ],
+  [
+   "Principes &amp; Sources",
+   "Comment s'exerce le contrôle de légalité des actes administratifs devant le juge pénal au Sénégal ?",
+   "En l'absence de dualité de juridiction, la légalité d'un acte administratif ne constitue pas une question préjudicielle : le juge pénal apprécie lui-même par voie d'exception la légalité des actes réglementaires ou individuels (loi n° 84-19 du 2 février 1984).",
+   ""
+  ],
+  [
+   "Faits justificatifs",
+   "Quelles sont les conditions cumulatives de la légitime défense (art. 316 CP) ?",
+   "1) Quant à l'agression : elle doit être actuelle et injuste (contre soi-même, autrui ou les biens). 2) Quant à la défense : elle doit être d'une nécessité actuelle (immédiate) et proportionnée à l'agression.",
+   ""
+  ],
+  [
+   "Faits justificatifs",
+   "Quels sont les deux cas de présomption simple de légitime défense prévus à l'art. 317 CP ?",
+   "1) L'attaque de nuit avec escalade ou effraction des clôtures, murs ou entrées d'une maison/appartement habité ; 2) L'attaque faite avec violence par des voleurs ou des pillards.",
+   ""
+  ],
+  [
+   "Faits justificatifs",
+   "Quels sont les effets de l'état de nécessité comparés à ceux de la légitime défense ?",
+   "La légitime défense supprime la responsabilité pénale ET civile. L'état de nécessité supprime la responsabilité pénale mais laisse subsister la responsabilité civile (indemnisation de la victime).",
+   ""
+  ],
+  [
+   "Faits justificatifs",
+   "Le consentement de la victime est-il en principe un fait justificatif ?",
+   "Non (principe de l'indifférence du consentement, ex: euthanasie, avortement). Il ne fait disparaître l'infraction que lorsqu'il supprime un élément constitutif (ex: vol, viol) et à condition d'être antérieur/concomitant, libre et éclairé.",
+   ""
+  ],
+  [
+   "Classifications",
+   "Quels sont les délais de prescription de l'action publique (art. 7, 8, 9 CPP) ?",
+   "10 ans pour les crimes, 3 ans pour les délits, et 1 an pour les contraventions.",
+   ""
+  ],
+  [
+   "Classifications",
+   "Quelle est la différence entre une infraction instantanée, continue et permanente ?",
+   "Instantanée : se réalise en un trait de temps (ex: vol). Continue : l'acte s'étale dans le temps par réitération de la volonté coupable (ex: séquestration). Permanente : acte instantané dont les effets perdurent (ex: affichage interdit).",
+   ""
+  ],
+  [
+   "Classifications",
+   "Quelle est la différence entre une infraction matérielle et une infraction formelle ?",
+   "Dans l'infraction matérielle, le résultat est un élément constitutif (ex: meurtre). Dans l'infraction formelle, elle est consommée indépendamment du résultat recherché (ex: empoisonnement).",
+   ""
+  ],
+  [
+   "Élément matériel",
+   "Quelles sont les conditions de la tentative punissable (art. 2 CP) ?",
+   "1) Un commencement d'exécution (excluant les simples actes préparatoires) ; 2) Une absence de désistement volontaire (interruption due à des circonstances indépendantes de la volonté de l'auteur).",
+   ""
+  ],
+  [
+   "Élément matériel",
+   "Comment distingue-t-on le repentir actif du désistement volontaire ?",
+   "Le désistement volontaire intervient AVANT la consommation de l'infraction et entraîne l'impunité. Le repentir actif intervient APRÈS la consommation et est inopérant sur la culpabilité (il peut seulement valoir des circonstances atténuantes).",
+   ""
+  ],
+  [
+   "Élément matériel",
+   "Quelle est la différence entre l'infraction manquée et l'infraction impossible ?",
+   "Dans l'infraction manquée, le résultat pouvait être atteint mais a échoué par maladresse (ex: mauvais tir). Dans l'infraction impossible, le résultat ne pouvait matériellement pas être atteint (ex: poche vide, victime déjà décédée). La jurisprudence les assimile à la tentative.",
+   ""
+  ],
+  [
+   "Élément moral",
+   "Distinguez le dol général, le dol spécial, le dol éventuel et le dol praeter intentionnel.",
+   "Dol général : volonté consciente d'accomplir l'acte interdit. Dol spécial : mobile particulier exigé par la loi (ex: animus domini dans le vol). Dol éventuel : résultat envisagé comme possible mais non voulu. Dol praeter intentionnel : résultat dépassant l'intention de l'auteur.",
+   ""
+  ],
+  [
+   "Non-imputabilité",
+   "Quelles sont les trois causes de non-imputabilité (causes subjectives) ?",
+   "1) La démence au temps de l'action (art. 50 CP) ; 2) La contrainte physique ou morale irrésistible et sans faute antérieure (art. 50 CP) ; 3) L'erreur de fait portant sur un élément essentiel d'une infraction intentionnelle (l'erreur de droit n'exonère jamais).",
+   ""
+  ],
+  [
+   "Participants",
+   "Quelles sont les conditions de la complicité punissable (art. 45-46 CP) ?",
+   "1) Un fait principal punissable (crime, délit, rarement contravention) ; 2) Un acte matériel positif antérieur ou concomitant (provocation, instructions, fourniture de moyens, aide/assistance) ; 3) Un élément moral intentionnel.",
+   ""
+  ],
+  [
+   "Participants",
+   "Quel est l'effet des circonstances aggravantes réelles, personnelles et mixtes sur le complice ?",
+   "Les circonstances réelles (liées à l'acte) et mixtes (liées à l'auteur et à l'acte, ex: parricide) rejaillissent sur le complice même s'il les ignorait. Les circonstances personnelles (ex: récidive) ne rejaillissent pas sur lui.",
+   ""
+  ],
+  [
+   "Participants",
+   "À quelles conditions un chef d'entreprise peut-il s'exonérer de sa responsabilité pénale du fait d'autrui ?",
+   "Par la preuve d'une délégation de pouvoirs valide : entreprise d'une certaine importance, délégataire pourvu de compétence et d'autorité, délégation antérieure à l'infraction et à objet précis/limité.",
+   ""
+  ],
+  [
+   "Sanction pénale",
+   "Quelles sont les quatre fonctions et les quatre caractères de la peine ?",
+   "Fonctions : intimidation, rétribution, réadaptation, élimination. Caractères : légal, égalitaire, personnel, sanctionnateur.",
+   ""
+  ],
+  [
+   "Sanction pénale",
+   "Distinguez peine principale, peine accessoire et peine complémentaire.",
+   "Principale : s'attache directement à l'infraction. Accessoire : découle automatiquement de la peine principale sans besoin de la prononcer. Complémentaire : s'ajoute à la peine principale mais doit être expressément prononcée (obligatoire ou facultative).",
+   ""
+  ],
+  [
+   "Sanction pénale",
+   "Qu'est-ce que le travail au bénéfice de la société (peine alternative) ?",
+   "Travail non rémunéré (40 à 240 h) au profit d'une personne morale de droit public ou d'une association habilitée, applicable en matière délictuelle au condamné ayant purgé les 2/3 de sa peine d'emprisonnement, avec son accord, sur une durée maximale de 18 mois.",
+   ""
+  ],
+  [
+   "Sanction pénale",
+   "Quelles sont les conditions de la dispense de peine (art. 707-32 CPP) ?",
+   "En matière correctionnelle (sauf récidive et infractions graves exclues) : 1) Reclassement du prévenu acquis ; 2) Dommage causé réparé ; 3) Trouble résultant de l'infraction cessé.",
+   ""
+  ],
+  [
+   "Sanction pénale",
+   "Quelle est la durée maximale de l'ajournement de peine (simple ou avec mise à l'épreuve) ?",
+   "Un an maximum à compter de la première décision d'ajournement (le prévenu doit être présent, en voie de reclassement et le trouble sur le point de cesser).",
+   ""
+  ],
+  [
+   "Application &amp; Extinction",
+   "Quelles sont les conditions du premier terme de la récidive ?",
+   "Une condamnation pénale (peine privative de liberté), définitive (passée en force de chose jugée), prononcée par une juridiction sénégalaise, et figurant toujours au casier judiciaire (non effacée par amnistie, réhabilitation ou sursis acquis).",
+   ""
+  ],
+  [
+   "Application &amp; Extinction",
+   "Quelles sont les trois formes de concours d'infractions ?",
+   "Concours réel (plusieurs faits distincts sans condamnation définitive entre eux -&gt; non-cumul, art. 5 CP). Concours idéal (un seul fait -&gt; qualification la plus élevée). Cumul juridique (faits distincts contractés par la loi en une seule qualification plus grave, ex: vol avec effraction).",
+   ""
+  ],
+  [
+   "Application &amp; Extinction",
+   "Quelle est la différence entre la grâce et l'amnistie ?",
+   "La grâce (art. 47 Const., Chef de l'État) dispense de l'exécution de la peine principale mais laisse subsister la condamnation au casier judiciaire. L'amnistie (art. 67 Const., Assemblée nationale) fait disparaître l'infraction et efface rétroactivement la condamnation (mais laisse subsister la matérialité des faits et les droits des tiers).",
+   ""
+  ],
+  [
+   "Application &amp; Extinction",
+   "Quels sont les délais de prescription de la peine ?",
+   "20 ans pour les crimes, 5 ans pour les délits et 2 ans pour les contraventions (art. 721-723 CPP).",
+   ""
+  ],
+  [
+   "Application &amp; Extinction",
+   "Quels sont les délais de la réhabilitation judiciaire vs légale ?",
+   "Judiciaire : 5 ans (crimes) / 3 ans (délits). Légale : 5 ans (amende), 10 ans (emprisonnement ≤ 6 mois), 15 ans (emprisonnement ≤ 2 ans), 20 ans (emprisonnement &gt; 2 ans).",
+   ""
+  ],
+  [
+   "Infraction",
+   "Qu’est-ce qu’un délit au sens de l’art. 1er ?",
+   "L’infraction punie de peines correctionnelles.",
+   "CP, art. 1er"
+  ],
+  [
+   "Infraction",
+   "Qu’est-ce qu’un crime au sens de l’art. 1er ?",
+   "L’infraction punie d’une peine afflictive ou infamante.",
+   "CP, art. 1er"
+  ],
+  [
+   "Infraction",
+   "La tentative de délit est-elle toujours punissable ?",
+   "Non, seulement dans les cas prévus par un texte.",
+   "CP, art. 3"
+  ],
+  [
+   "Peines",
+   "Quelle est la peine seulement infamante ?",
+   "La dégradation civique.",
+   "CP, art. 8"
+  ],
+  [
+   "Peines",
+   "La condamnation pénale exclut-elle les dommages et intérêts ?",
+   "Non.",
+   "CP, art. 10"
+  ],
+  [
+   "Peines",
+   "La détention préventive est-elle déduite de la peine ?",
+   "Oui, en principe intégralement, sauf décision spéciale et motivée.",
+   "CP, art. 22"
+  ],
+  [
+   "Peines",
+   "Qu’entraîne une peine criminelle ?",
+   "La dégradation civique.",
+   "CP, art. 23"
+  ],
+  [
+   "Peines",
+   "Quelle est la durée de l’emprisonnement correctionnel de droit commun ?",
+   "Plus d’un mois, sans dépasser dix ans, sauf exceptions.",
+   "CP, art. 33"
+  ],
+  [
+   "Peines",
+   "Quand l’interdiction de droits civiques est-elle prononcée ?",
+   "Lorsqu’une disposition particulière l’autorise ou l’ordonne.",
+   "CP, art. 35"
+  ],
+  [
+   "Peines",
+   "Quelle est la durée de l’interdiction de séjour de l’art. 36 ?",
+   "De deux à dix ans.",
+   "CP, art. 36"
+  ],
+  [
+   "Peines",
+   "En cas de concours entre amende et dommages et intérêts, qui est préféré ?",
+   "Les restitutions et dommages et intérêts.",
+   "CP, art. 40"
+  ],
+  [
+   "Peines",
+   "Les coauteurs sont-ils solidaires des condamnations pécuniaires ?",
+   "Oui, sous réserve des exceptions du CPP.",
+   "CP, art. 41"
+  ],
+  [
+   "Participation",
+   "Quelle provocation constitue la complicité ?",
+   "Celle par dons, promesses, menaces, abus d’autorité, machinations ou artifices.",
+   "CP, art. 46"
+  ],
+  [
+   "Participation",
+   "Fournir une arme fait-il de quelqu’un un complice ?",
+   "Oui, s’il savait qu’elle servirait à l’action.",
+   "CP, art. 46"
+  ],
+  [
+   "Participation",
+   "Que risque celui qui héberge habituellement des malfaiteurs violents ?",
+   "La peine de la complicité.",
+   "CP, art. 47"
+  ],
+  [
+   "Participation",
+   "Quels parents sont exceptés du recel de criminel ?",
+   "Les parents et alliés jusqu’au quatrième degré.",
+   "CP, art. 47"
+  ],
+  [
+   "Obligations envers autrui",
+   "Que punit l’art. 48 ?",
+   "La non-dénonciation d’un crime dont on pouvait encore prévenir ou limiter les effets.",
+   "CP, art. 48"
+  ],
+  [
+   "Obligations envers autrui",
+   "Qu’est-ce que la non-assistance à personne en péril ?",
+   "L’abstention volontaire de secourir sans risque pour soi ou les tiers.",
+   "CP, art. 49"
+  ],
+  [
+   "Obligations envers autrui",
+   "Que risque celui qui cache la preuve de l’innocence d’un détenu ?",
+   "Les peines de l’art. 49.",
+   "CP, art. 49"
+  ],
+  [
+   "Responsabilité",
+   "Un crime peut-il être excusé hors des cas légaux ?",
+   "Non.",
+   "CP, art. 51"
+  ],
+  [
+   "Responsabilité",
+   "Quel maximum pour un mineur de plus de treize ans encourant une peine criminelle à temps ?",
+   "La moitié de la durée, en emprisonnement.",
+   "CP, art. 52"
+  ],
+  [
+   "Responsabilité",
+   "Quel maximum pour le délit d’un mineur de plus de treize ans ?",
+   "La moitié de la peine d’un majeur de dix-huit ans.",
+   "CP, art. 53"
+  ],
+  [
+   "Responsabilité",
+   "Quand l’hôtelier répond-il civilement du client délinquant ?",
+   "S’il l’a logé plus de 24 heures sans l’inscrire au registre.",
+   "CP, art. 54"
+  ],
+  [
+   "Responsabilité",
+   "Quel code régit les autres cas de responsabilité civile ?",
+   "Le COCC.",
+   "CP, art. 55"
+  ],
+  [
+   "Faits justificatifs et excuses",
+   "Que prévoit l’ordre de la loi ?",
+   "Ni crime ni délit si l’acte est ordonné par la loi et commandé par l’autorité légitime.",
+   "CP, art. 315"
+  ],
+  [
+   "Faits justificatifs et excuses",
+   "Sur quoi porte la légitime défense de l’art. 316 ?",
+   "La défense nécessaire de soi-même ou d’autrui.",
+   "CP, art. 316"
+  ],
+  [
+   "Faits justificatifs et excuses",
+   "La provocation par violences graves justifie-t-elle le meurtre ?",
+   "Non, elle l’excuse seulement.",
+   "CP, art. 309"
+  ],
+  [
+   "Faits justificatifs et excuses",
+   "Quelle différence entre justification et excuse ?",
+   "La justification efface l’infraction ; l’excuse atténue la peine.",
+   "CP, art. 309 et 315"
+  ],
+  [
+   "Récidive",
+   "Que risque le nouveau crime après une peine criminelle ?",
+   "Le double de la peine encourue.",
+   "CP, art. 42"
+  ],
+  [
+   "Récidive",
+   "Quel délai pour la récidive après une peine de plus d’un an pour crime ?",
+   "Cinq ans après l’expiration ou la prescription de la peine.",
+   "CP, art. 43"
+  ],
+  [
+   "Récidive",
+   "Vol et escroquerie sont-ils un même délit pour la récidive ?",
+   "Oui.",
+   "CP, art. 43 et 44"
+  ],
+  [
+   "Récidive",
+   "Le recel compte comme quel délit pour la récidive ?",
+   "Comme celui qui a procuré les choses recelées.",
+   "CP, art. 43 et 44"
   ]
+ ],
+ "quiz": [
+  [
+   "Quelle est la durée maximale de l'emprisonnement correctionnel au Sénégal (art. 33 CP) ?",
+   [
+    "10 ans",
+    "5 ans",
+    "20 ans",
+    "15 ans"
+   ],
+   "L'article 33 CP fixe l'emprisonnement correctionnel à une durée supérieure à un mois et n'excédant pas 10 ans.",
+   1
+  ],
+  [
+   "Quel est le délai de prescription de l'action publique en matière de délit ?",
+   [
+    "3 ans",
+    "1 an",
+    "5 ans",
+    "10 ans"
+   ],
+   "Selon l'art. 8 CPP, la prescription de l'action publique est de 10 ans pour les crimes, 3 ans pour les délits et 1 an pour les contraventions.",
+   1
+  ],
+  [
+   "Parmi les infractions suivantes, laquelle est exclue du bénéfice de l'excuse de provocation (art. 311 CP) ?",
+   [
+    "Le parricide",
+    "Le meurtre",
+    "Les coups et blessures volontaires",
+    "La castration"
+   ],
+   "L'article 311 CP exclut expressément le parricide de l'excuse de provocation.",
+   1
+  ],
+  [
+   "Une loi nouvelle de fond plus douce s'applique-t-elle aux faits déjà jugés définitivement ?",
+   [
+    "Non, elle ne s'applique qu'aux faits non encore jugés définitivement",
+    "Oui, toujours",
+    "Uniquement en matière contraventionnelle",
+    "Uniquement sur décret du Président de la République"
+   ],
+   "La rétroactivité in mitius ne profite qu'aux affaires en cours n'ayant pas encore fait l'objet d'une condamnation définitive.",
+   1
+  ],
+  [
+   "Quel bulletin du casier judiciaire est délivré uniquement aux autorités judiciaires ?",
+   [
+    "Le bulletin n° 1",
+    "Le bulletin n° 2",
+    "Le bulletin n° 3",
+    "Aucun"
+   ],
+   "Le bulletin n° 1 est le relevé intégral des fiches du casier judiciaire, réservé aux autorités judiciaires.",
+   1
+  ],
+  [
+   "Quelle est la durée du délai d'épreuve du sursis simple ?",
+   [
+    "5 ans",
+    "18 mois",
+    "3 ans",
+    "4 ans"
+   ],
+   "Pour le sursis simple (art. 705 CPP), le délai d'épreuve est de 5 ans à compter du jour où la condamnation devient définitive.",
+   1
+  ],
+  [
+   "Quelle autorité est compétente pour accorder la grâce ?",
+   [
+    "Le Président de la République par décret (art. 47 Const.)",
+    "L'Assemblée nationale par une loi",
+    "La Cour suprême",
+    "Le juge de l'application des peines"
+   ],
+   "La grâce est une prérogative du Chef de l'État prévue à l'article 47 de la Constitution.",
+   1
+  ],
+  [
+   "Quelle règle s'applique en cas de cumul réel de plusieurs crimes ou délits poursuivis simultanément ?",
+   [
+    "La règle du non-cumul : seule la peine la plus forte est prononcée (art. 5 CP)",
+    "Le cumul matériel des peines",
+    "Le doublement automatique de la peine la plus forte",
+    "La dispense de peine"
+   ],
+   "L'article 5 CP pose le principe du non-cumul des peines en matière de crimes et délits.",
+   1
+  ],
+  [
+   "L’infraction punie de peines de police est :",
+   [
+    "Une contravention",
+    "Un délit",
+    "Un crime",
+    "Une faute civile"
+   ],
+   "Art. 1er.",
+   1
+  ],
+  [
+   "L’infraction punie de peines correctionnelles est :",
+   [
+    "Un délit",
+    "Un crime",
+    "Une contravention",
+    "Un quasi-délit"
+   ],
+   "Art. 1er.",
+   1
+  ],
+  [
+   "L’infraction punie d’une peine afflictive ou infamante est :",
+   [
+    "Un crime",
+    "Un délit",
+    "Une contravention",
+    "Une excuse"
+   ],
+   "Art. 1er.",
+   1
+  ],
+  [
+   "La tentative de crime est considérée comme :",
+   [
+    "Le crime même",
+    "Un délit",
+    "Un acte préparatoire",
+    "Une contravention"
+   ],
+   "Art. 2.",
+   1
+  ],
+  [
+   "La tentative exige :",
+   [
+    "Un commencement d’exécution",
+    "Une simple pensée",
+    "Un aveu",
+    "Un résultat obtenu"
+   ],
+   "Art. 2.",
+   1
+  ],
+  [
+   "La tentative de délit est punissable :",
+   [
+    "Si un texte le prévoit",
+    "Toujours",
+    "Jamais",
+    "Si la victime porte plainte"
+   ],
+   "Art. 3.",
+   1
+  ],
+  [
+   "Une peine non prévue avant les faits :",
+   [
+    "Ne peut être appliquée",
+    "Peut l’être par le juge",
+    "Vaut pour les délits",
+    "Vaut si elle est légère"
+   ],
+   "Art. 4.",
+   1
+  ],
+  [
+   "Le complice encourt en principe :",
+   [
+    "La même peine que l’auteur",
+    "La moitié de la peine",
+    "Une amende seule",
+    "Aucune peine"
+   ],
+   "Art. 45.",
+   1
+  ],
+  [
+   "La démence au temps de l’action :",
+   [
+    "Exclut le crime et le délit",
+    "Aggrave la peine",
+    "Est une excuse atténuante seulement",
+    "N’a aucun effet"
+   ],
+   "Art. 50.",
+   1
+  ],
+  [
+   "L’emprisonnement et l’amende sont des peines :",
+   [
+    "Correctionnelles",
+    "Seulement civiles",
+    "Disciplinaires",
+    "Seulement criminelles"
+   ],
+   "Art. 9.",
+   1
+  ],
+  [
+   "La dégradation civique est une peine :",
+   [
+    "Infamante",
+    "Civile",
+    "Disciplinaire",
+    "De police"
+   ],
+   "Art. 8.",
+   1
+  ],
+  [
+   "La durée d’une peine privative de liberté compte à partir :",
+   [
+    "De la détention en vertu de la condamnation irrévocable",
+    "De la commission des faits",
+    "De la plainte",
+    "De l’audience"
+   ],
+   "Art. 21, sous réserve de la détention préventive.",
+   1
+  ],
+  [
+   "La contrainte par une force irrésistible :",
+   [
+    "Exclut le crime et le délit",
+    "Est une aggravation",
+    "Ne vaut qu’au civil",
+    "Réduit seulement l’amende"
+   ],
+   "Art. 50.",
+   1
+  ],
+  [
+   "Un homme achète un poison puis rentre chez lui sans rien faire. En principe :",
+   [
+    "Acte préparatoire, sans commencement d’exécution",
+    "Tentative punissable",
+    "Meurtre",
+    "Complicité"
+   ],
+   "Art. 2.",
+   2
+  ],
+  [
+   "Un voleur renonce de lui-même avant de prendre l’objet :",
+   [
+    "La tentative de l’art. 2 fait défaut",
+    "Le vol est consommé",
+    "Il est complice de lui-même",
+    "La peine est doublée"
+   ],
+   "L’arrêt doit être involontaire.",
+   2
+  ],
+  [
+   "Une loi nouvelle crée une peine après les faits :",
+   [
+    "Elle ne s’applique pas à ces faits",
+    "Elle s’applique",
+    "Elle s’applique à moitié",
+    "Le juge choisit"
+   ],
+   "Art. 4.",
+   2
+  ],
+  [
+   "Un prévenu est reconnu coupable de plusieurs délits en concours :",
+   [
+    "La peine la plus forte est seule prononcée",
+    "Toutes les peines s’additionnent",
+    "La plus faible est retenue",
+    "Aucune n’est prononcée"
+   ],
+   "Art. 5.",
+   2
+  ],
+  [
+   "Une personne prête son véhicule en sachant qu’il servira au vol :",
+   [
+    "Elle est complice",
+    "Elle est simple témoin",
+    "Elle n’encourt rien",
+    "Elle est victime"
+   ],
+   "Art. 46.",
+   2
+  ],
+  [
+   "Une personne guette pour faciliter l’action en connaissance de cause :",
+   [
+    "Elle est complice par aide",
+    "Elle est receleuse seulement",
+    "Elle est hôtelière",
+    "Elle est excusée"
+   ],
+   "Art. 46.",
+   2
+  ],
+  [
+   "Un passant peut secourir sans risque un blessé et s’abstient :",
+   [
+    "Il commet un délit d’omission",
+    "Il n’encourt rien",
+    "Il n’est tenu que civilement",
+    "Il est complice du blessé"
+   ],
+   "Art. 49.",
+   2
+  ],
+  [
+   "Une sœur cache son frère recherché pour crime :",
+   [
+    "Elle bénéficie de l’exception familiale de l’art. 47",
+    "Elle est toujours punie",
+    "Elle devient coauteur",
+    "Elle est récidiviste"
+   ],
+   "Jusqu’au quatrième degré.",
+   2
+  ],
+  [
+   "Un détenu innocent ; un témoin se manifeste tard mais spontanément :",
+   [
+    "Aucune peine n’est prononcée contre lui",
+    "Il est puni au double",
+    "Il est complice",
+    "Il perd ses droits civiques"
+   ],
+   "Art. 49.",
+   2
+  ],
+  [
+   "Un juge veut excuser un délit par une excuse non prévue :",
+   [
+    "Il ne peut pas",
+    "Il le peut librement",
+    "Il le peut avec l’accord de la victime",
+    "Il le peut pour un majeur"
+   ],
+   "Art. 51.",
+   2
+  ],
+  [
+   "Un mineur de 15 ans commet un délit et doit être condamné pénalement :",
+   [
+    "La peine est au plus la moitié de celle d’un majeur",
+    "La peine est entière",
+    "Aucune peine possible",
+    "La peine est doublée"
+   ],
+   "Art. 53.",
+   2
+  ],
+  [
+   "Des policiers agissent sur ordre de la loi et de l’autorité légitime, avec coups nécessaires :",
+   [
+    "Il n’y a ni crime ni délit",
+    "C’est une excuse atténuante",
+    "C’est une contravention",
+    "C’est une récidive"
+   ],
+   "Art. 315.",
+   2
+  ],
+  [
+   "Une personne repousse une agression actuelle par une riposte nécessaire :",
+   [
+    "Il n’y a ni crime ni délit",
+    "Elle est excusée à moitié",
+    "Elle est complice",
+    "Elle commet une tentative"
+   ],
+   "Art. 316.",
+   2
+  ],
+  [
+   "Quelqu’un frappe après avoir subi des violences graves, sans nécessité de se défendre :",
+   [
+    "La provocation peut l’excuser",
+    "Il est toujours justifié",
+    "Il est dément",
+    "Il n’y a aucun effet possible"
+   ],
+   "Art. 309.",
+   2
+  ],
+  [
+   "Une vengeance exercée le lendemain d’une agression :",
+   [
+    "N’est pas une légitime défense",
+    "Est toujours une légitime défense",
+    "Est un ordre de la loi",
+    "Est une cause de démence"
+   ],
+   "La nécessité doit être actuelle.",
+   2
+  ],
+  [
+   "De nuit, on repousse l’escalade d’une maison habitée :",
+   [
+    "Cas compris dans la légitime défense",
+    "Simple contravention",
+    "Aucune justification possible",
+    "Récidive"
+   ],
+   "Art. 317.",
+   2
+  ],
+  [
+   "Une personne se défend contre des pillards agissant avec violence :",
+   [
+    "Cas compris dans la légitime défense",
+    "Excuse seulement",
+    "Infraction de police",
+    "Complicité"
+   ],
+   "Art. 317.",
+   2
+  ],
+  [
+   "Une restitution est due. La partie lésée peut aussi obtenir :",
+   [
+    "Des indemnités si elle les requiert",
+    "La dégradation civique du coupable",
+    "La prison à son domicile",
+    "Rien d’autre"
+   ],
+   "Art. 38.",
+   2
+  ],
+  [
+   "Avant 2004, l’art. 7 citait aussi la peine de mort. Aujourd’hui au Sénégal elle est :",
+   [
+    "Abolie",
+    "Obligatoire pour tout crime",
+    "Réservée aux mineurs",
+    "Prévue pour les délits"
+   ],
+   "Abolition votée en 2004.",
+   3
+  ],
+  [
+   "La durée des travaux forcés à temps, selon les cas, est de :",
+   [
+    "10 à 20 ans ou 5 à 10 ans",
+    "1 à 5 ans",
+    "20 à 40 ans",
+    "1 mois à 10 ans"
+   ],
+   "Art. 17.",
+   3
+  ],
+  [
+   "La détention criminelle à temps est de :",
+   [
+    "10 à 20 ans ou 5 à 10 ans",
+    "2 à 6 mois",
+    "30 ans au minimum",
+    "1 à 3 ans"
+   ],
+   "Art. 18.",
+   3
+  ],
+  [
+   "La dégradation civique prononcée à titre principal peut s’accompagner d’un emprisonnement d’au plus :",
+   [
+    "5 ans",
+    "10 ans",
+    "1 an",
+    "20 ans"
+   ],
+   "Art. 28.",
+   3
+  ],
+  [
+   "L’amende correctionnelle est supérieure à :",
+   [
+    "20 000 francs",
+    "2 000 francs",
+    "200 000 francs",
+    "1 000 000 de francs"
+   ],
+   "Art. 33.",
+   3
+  ],
+  [
+   "La peine d’un mois d’emprisonnement est de :",
+   [
+    "30 jours",
+    "31 jours",
+    "28 jours",
+    "29 jours"
+   ],
+   "Art. 33.",
+   3
+  ],
+  [
+   "Le recel habituel d’un criminel recherché, hors complicité, est puni d’un emprisonnement de :",
+   [
+    "2 mois à 3 ans",
+    "5 à 10 ans",
+    "1 à 6 jours",
+    "10 à 20 ans"
+   ],
+   "Art. 47, alinéa sur le recel de personne.",
+   3
+  ],
+  [
+   "La non-dénonciation de l’art. 48 cesse de bénéficier de l’exception familiale pour les crimes sur :",
+   [
+    "Les mineurs de quinze ans",
+    "Les fonctionnaires",
+    "Les commerçants",
+    "Les étrangers"
+   ],
+   "Art. 48.",
+   3
+  ],
+  [
+   "L’omission de porter secours est punie de :",
+   [
+    "3 mois à 5 ans et une amende, ou l’une des deux",
+    "La mort",
+    "La dégradation civique seule",
+    "Un blâme"
+   ],
+   "Art. 49.",
+   3
+  ],
+  [
+   "Un mineur de plus de treize ans encourant la dégradation civique est condamné à un emprisonnement d’au plus :",
+   [
+    "2 ans",
+    "5 ans",
+    "10 ans",
+    "20 ans"
+   ],
+   "Art. 52.",
+   3
+  ],
+  [
+   "S’il encourait une peine perpétuelle, ce mineur est condamné à :",
+   [
+    "10 à 20 ans d’emprisonnement",
+    "5 ans au plus",
+    "La perpétuité",
+    "2 ans au plus"
+   ],
+   "Art. 52.",
+   3
+  ],
+  [
+   "La récidive après peine criminelle pour un nouveau crime porte la peine :",
+   [
+    "Au double de la peine encourue",
+    "À la moitié",
+    "Au triple",
+    "Sans changement"
+   ],
+   "Art. 42.",
+   3
+  ],
+  [
+   "En cas de récidive de l’art. 43, le maximum peut être élevé :",
+   [
+    "Jusqu’au double",
+    "Jusqu’au triple",
+    "Jusqu’à la perpétuité",
+    "Jamais"
+   ],
+   "Art. 43.",
+   3
+  ],
+  [
+   "La confiscation de tous les biens, quand le condamné a des descendants, porte sur :",
+   [
+    "Le cinquième",
+    "La totalité",
+    "La moitié dans tous les cas",
+    "Aucun bien"
+   ],
+   "Art. 31.",
+   3
+  ],
+  [
+   "L’interdiction de séjour prend effet quand :",
+   [
+    "La décision est devenue définitive",
+    "La plainte est déposée",
+    "Les faits sont commis",
+    "L’enquête commence"
+   ],
+   "Art. 36.",
+   3
+  ],
+  [
+   "La complicité par instructions suppose qu’elles soient données :",
+   [
+    "Pour commettre l’action",
+    "Après la prescription",
+    "Par un juge",
+    "À la victime"
+   ],
+   "Art. 46.",
+   3
+  ],
+  [
+   "Les aubergistes visés à l’art. 54 sont tenus :",
+   [
+    "Civilement",
+    "Pénalement comme auteurs",
+    "Disciplinairement",
+    "Fiscalement"
+   ],
+   "Art. 54.",
+   3
+  ],
+  [
+   "La grâce et l’amnistie ont-elles le même effet ?",
+   [
+    "Non : la grâce laisse subsister la condamnation",
+    "Oui, les deux effacent la condamnation",
+    "Oui, les deux laissent le casier intact",
+    "Non : la grâce efface l’infraction"
+   ],
+   "L’amnistie efface la condamnation, la grâce dispense de l’exécution.",
+   2
+  ],
+  [
+   "L’analogie en droit pénal de fond est :",
+   [
+    "Interdite contre le prévenu",
+    "Libre contre le prévenu",
+    "Obligatoire",
+    "Réservée aux crimes"
+   ],
+   "Interprétation stricte de la loi pénale.",
+   2
+  ],
+  [
+   "Une loi pénale de fond plus douce, avant condamnation définitive :",
+   [
+    "S’applique aux faits antérieurs",
+    "Ne s’applique jamais",
+    "S’applique aux seules contraventions",
+    "Exige l’accord de la victime"
+   ],
+   "Rétroactivité in mitius.",
+   1
+  ],
+  [
+   "Le désistement volontaire intervient :",
+   [
+    "Avant la consommation",
+    "Après la condamnation",
+    "Après la consommation",
+    "Pendant l’exécution de la peine"
+   ],
+   "Après la consommation, on parle de repentir actif.",
+   1
+  ],
+  [
+   "L’erreur de droit, en principe :",
+   [
+    "N’exonère pas",
+    "Exonère toujours",
+    "Vaut démence",
+    "Supprime l’amende seulement"
+   ],
+   "Seule l’erreur de fait essentielle peut être invoquée pour les infractions intentionnelles.",
+   3
+  ],
+  [
+   "Le mobile de l’auteur, sauf texte contraire :",
+   [
+    "Est indifférent à la qualification",
+    "Supprime l’intention",
+    "Vaut fait justificatif",
+    "Transforme le crime en contravention"
+   ],
+   "Il peut seulement peser sur la peine.",
+   3
+  ]
+ ],
+ "cas": {
+  "titre": "L’arme abandonnée",
+  "enonce": "Modou vise Samba et tire. L’arme s’enraye ; Modou est arrêté.",
+  "question": "Qualifie les faits, donne la règle applicable, puis la solution.",
+  "etapes": [
+   [
+    "Règle applicable",
+    "CP, art. 2."
+   ],
+   [
+    "Solution",
+    "Il y a commencement d’exécution et l’échec est indépendant de sa volonté. La tentative de crime est considérée comme le crime même."
+   ]
+  ]
+ },
+ "carte": [
+  "Droit pénal",
+  [
+   [
+    "Titre I : Les grands principes du droit pénal",
+    [
+     [
+      "Légalité",
+      []
+     ],
+     [
+      "Non-rétroactivité",
+      []
+     ],
+     [
+      "Interprétation",
+      []
+     ],
+     [
+      "Faits justificatifs",
+      []
+     ]
+    ]
+   ],
+   [
+    "Titre II : L'infraction pénale",
+    [
+     [
+      "Classifications tripartite",
+      []
+     ],
+     [
+      "par nature",
+      []
+     ],
+     [
+      "mode d'exécution",
+      []
+     ]
+    ]
+   ],
+   [
+    "Titre III : Les éléments constitutifs",
+    [
+     [
+      "Élément matériel",
+      []
+     ],
+     [
+      "Tentative",
+      []
+     ],
+     [
+      "Élément moral",
+      []
+     ],
+     [
+      "Non-imputabilité",
+      []
+     ]
+    ]
+   ],
+   [
+    "Titre IV : Les participants à l'infraction",
+    [
+     [
+      "Complicité",
+      []
+     ],
+     [
+      "Co-action",
+      []
+     ],
+     [
+      "Responsabilité du fait d'autrui",
+      []
+     ]
+    ]
+   ],
+   [
+    "Titre V : Les sanctions pénales",
+    [
+     [
+      "Peines",
+      []
+     ],
+     [
+      "Mesures de sûreté",
+      []
+     ],
+     [
+      "Dispense",
+      []
+     ],
+     [
+      "Ajournement",
+      []
+     ]
+    ]
+   ],
+   [
+    "Titre VI : Fixation, suspension et extinction de la sanction",
+    [
+     [
+      "Atténuation",
+      []
+     ],
+     [
+      "Récidive",
+      []
+     ],
+     [
+      "Non-cumul",
+      []
+     ],
+     [
+      "Sursis",
+      []
+     ],
+     [
+      "Prescription",
+      []
+     ],
+     [
+      "Amnistie",
+      []
+     ],
+     [
+      "Réhabilitation",
+      []
+     ],
+     [
+      "Grâce",
+      []
+     ]
+    ]
+   ]
+  ]
+ ],
+ "cas_pratiques": [
+  {
+   "titre": "L’arme abandonnée",
+   "enonce": "Modou vise Samba et tire. L’arme s’enraye ; Modou est arrêté.",
+   "question": "Qualifie les faits, donne la règle applicable, puis la solution.",
+   "etapes": [
+    [
+     "Règle applicable",
+     "CP, art. 2."
+    ],
+    [
+     "Solution",
+     "Il y a commencement d’exécution et l’échec est indépendant de sa volonté. La tentative de crime est considérée comme le crime même."
+    ]
+   ]
+  },
+  {
+   "titre": "Le guetteur",
+   "enonce": "Awa fait le guet, en connaissance de cause, pendant qu’Ali commet un vol.",
+   "question": "Qualifie les faits, donne la règle applicable, puis la solution.",
+   "etapes": [
+    [
+     "Règle applicable",
+     "CP, art. 45 et 46."
+    ],
+    [
+     "Solution",
+     "Awa a aidé à l’action : elle est complice et encourt la même peine que l’auteur, sauf disposition contraire."
+    ]
+   ]
+  },
+  {
+   "titre": "La maison escaladée",
+   "enonce": "La nuit, Fatou frappe un inconnu qui escalade le mur de sa maison habitée.",
+   "question": "Qualifie les faits, donne la règle applicable, puis la solution.",
+   "etapes": [
+    [
+     "Règle applicable",
+     "CP, art. 316 et 317."
+    ],
+    [
+     "Solution",
+     "La situation entre dans le premier cas de nécessité actuelle de défense de l’art. 317. Les faits doivent être établis ; il n’y a alors ni crime ni délit."
+    ]
+   ]
+  },
+  {
+   "titre": "Le blessé ignoré",
+   "enonce": "Ibou voit un homme blessé, peut appeler les secours sans danger et s’en va.",
+   "question": "Qualifie les faits, donne la règle applicable, puis la solution.",
+   "etapes": [
+    [
+     "Règle applicable",
+     "CP, art. 49."
+    ],
+    [
+     "Solution",
+     "L’abstention volontaire de porter assistance à une personne en péril est punissable, même sans avoir causé la blessure."
+    ]
+   ]
+  }
+ ]
 };

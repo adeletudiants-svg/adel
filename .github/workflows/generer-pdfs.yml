@@ -8,6 +8,7 @@ on:
       - "texte-*.js"
       - "matiere-*.js"
       - "ajouts.json"
+      - "ajouts/*.pdf"
       - "*.pdf"
       - "sources-pdf/*.pdf"
       - "scripts/generer_pdfs_adel.py"

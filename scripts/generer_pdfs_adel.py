@@ -656,11 +656,11 @@ def extract_external_pdf_blocks(pdf_path: Path) -> tuple[str, list[dict[str, str
     return full_text, blocks
 
 
-def render_external_pdf(pdf_path: Path, logo_svg: str, update_date: str) -> tuple[Path | None, list[str]]:
+def render_external_pdf(pdf_path: Path, logo_svg: str, update_date: str, custom_title: str = "", custom_out_name: str = "") -> tuple[Path | None, list[str]]:
     """Convertit un PDF externe en PDF ADeL (couverture, sommaire auto si chapitres, en-têtes/pieds)."""
-    title = re.sub(r"\s+", " ", pdf_path.stem).strip()
+    title = custom_title.strip() if custom_title.strip() else re.sub(r"\s+", " ", pdf_path.stem).strip()
     slug = slugify_fr(title)
-    out_path = PDF_DIR / f"{slug}-ADeL.pdf"
+    out_path = PDF_DIR / (custom_out_name if custom_out_name else f"{slug}-ADeL.pdf")
 
     try:
         full_text, blocks = extract_external_pdf_blocks(pdf_path)
@@ -802,8 +802,11 @@ def main() -> None:
                 print(f"[OK FICHES] {out.relative_to(ROOT)} ({len(mat_obj['fiches'])} fiches)")
                 nb_fiches += 1
 
-    # 4. PDF externes déposés à la racine ou dans sources-pdf/
+    # 4. PDF externes déposés à la racine, dans sources-pdf/ ou ajoutés via Gestion (ajouts/*.pdf)
     nb_ext = 0
+    manifest: dict[str, str] = {}
+
+    # 4a. Racine & sources-pdf/
     ext_sources = sorted(ROOT.glob("*.pdf"))
     sources_dir = ROOT / "sources-pdf"
     if sources_dir.is_dir():
@@ -812,8 +815,44 @@ def main() -> None:
         out, ext_anoms = render_external_pdf(pdf_file, logo_svg, update_date)
         anomalies.extend(ext_anoms)
         if out:
-            print(f"[OK EXTERNE] {out.relative_to(ROOT)}", flush=True)
+            rel_out = str(out.relative_to(ROOT)).replace("\\", "/")
+            manifest[str(pdf_file.relative_to(ROOT)).replace("\\", "/")] = rel_out
+            print(f"[OK EXTERNE] {rel_out}", flush=True)
             nb_ext += 1
+
+    # 4b. PDF ajoutés via la page Gestion (ajouts/<id>.pdf)
+    ajouts_meta_by_id: dict[str, dict[str, Any]] = {}
+    for item in (ajouts.get("ajouts") or []):
+        if isinstance(item, dict) and item.get("id"):
+            ajouts_meta_by_id[str(item["id"])] = item
+    ajouts_dir = ROOT / "ajouts"
+    if ajouts_dir.is_dir():
+        for pdf_file in sorted(ajouts_dir.glob("*.pdf")):
+            aid = pdf_file.stem
+            item = ajouts_meta_by_id.get(aid, {})
+            custom_title = str(item.get("titre") or "").strip()
+            if not custom_title and item.get("originalNom"):
+                custom_title = Path(str(item["originalNom"])).stem
+            clean_slug = slugify_fr(custom_title) if custom_title else f"ajouts-{aid.lower()}"
+            out_name = f"{clean_slug}-ADeL.pdf"
+            # Éviter d'écraser un PDF déjà généré avec le même titre
+            if (PDF_DIR / out_name).exists() and f"pdf/{out_name}" in manifest.values():
+                out_name = f"{clean_slug}-{aid.lower()}-ADeL.pdf"
+            out, ext_anoms = render_external_pdf(
+                pdf_file, logo_svg, update_date,
+                custom_title=custom_title,
+                custom_out_name=out_name,
+            )
+            anomalies.extend(ext_anoms)
+            if out:
+                rel_out = str(out.relative_to(ROOT)).replace("\\", "/")
+                manifest[f"ajouts/{pdf_file.name}"] = rel_out
+                print(f"[OK GESTION PDF] {rel_out} ({custom_title or aid})", flush=True)
+                nb_ext += 1
+
+    # Sauvegarder le manifeste lu par index.html pour rediriger automatiquement vers les PDF ADeL
+    manifest_path = PDF_DIR / "_manifest.json"
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     # 5. Rapport automatique d'anomalies
     report_lines = [

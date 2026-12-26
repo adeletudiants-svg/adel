@@ -1,0 +1,57 @@
+name: Générer les PDF ADeL
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "texte-*.js"
+      - "matiere-*.js"
+      - "ajouts.json"
+      - "scripts/generer_pdfs_adel.py"
+      - ".github/workflows/generer-pdfs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-pdfs:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Configurer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Configurer Node.js (pour lire texte-*.js et matiere-*.js)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Installer WeasyPrint et les polices
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libcairo2 libpango-1.0-0 libpangocairo-1.0-0 libgdk-pixbuf-2.0-0 \
+            libffi-dev shared-mime-info fonts-liberation fonts-dejavu-core
+          pip install --no-cache-dir weasyprint
+
+      - name: Générer les PDF des codes et des fiches ADeL
+        run: python3 scripts/generer_pdfs_adel.py
+
+      - name: Enregistrer les PDF mis à jour dans le dépôt
+        run: |
+          git config user.name "ADeL Bot"
+          git config user.email "adel.etudiants@gmail.com"
+          git add pdf/
+          if git diff --cached --quiet; then
+            echo "Aucun changement PDF à publier."
+          else
+            git commit -m "chore(pdf): régénération automatique des PDF ADeL [skip ci]"
+            git push
+          fi

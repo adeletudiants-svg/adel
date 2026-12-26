@@ -674,7 +674,9 @@ d.fiches.forEach((f,i)=>f.f&&add('Fiche de cours',f.t,`${k}-fiches-${i+1}`,f.f))
 D.methode.forEach((x,i)=>RS.push({ty:'Méthode',t:x.t,h:'methode-'+(i+1),nv:'Méthodologie',c:'n3',m:'Toutes les matières',x:plat(x.t+' methode methodologie '+JSON.stringify(x))}));
 const E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let AJ=[];const CT={};
-const LI=(z,x)=>{const pdf=z.pdf||z.a?.pdf||z.p;const nom=pdf?pdf.split('/').pop():'document.pdf';const dl=`<a href="#article-${E(z.k)}" data-export-text="${E(z.k)}">Télécharger le PDF</a>`+(pdf?`<a href="${E(pdf)}" download="${E(nom)}" rel="noopener" style="font-size:14px;font-weight:400">Original</a>`:'');return `<li class="ln" data-adel-page-row style="--b:${x.b}"><div class="cov" aria-hidden="true">${E(z.c).replace(/Consti|Procé|commer|person|Socié/g,'$&\u00ad')}<i>${ic(x.i)}</i></div><div><b>${E(z.t)}</b><small>${E(z.d)}</small><div class="ac"><a href="#article-${E(z.k)}">Lire</a>${dl}</div></div></li>`};
+const PDFS={audcg:'acte-uniforme-droit-commercial-general',auscgie:'acte-uniforme-societes-commerciales',famille:'code-de-la-famille',cpc:'code-de-procedure-civile',cpp:'code-de-procedure-penale',cocc:'code-des-obligations-civiles-et-commerciales',penal:'code-penal',constitution:'constitution-du-senegal',donnees:'loi-sur-les-donnees-personnelles',traite:'traite-ohada'};
+const pdfDeCode=(k,z)=>{const obj=z||CT[k];const p=obj?.pdf||obj?.a?.pdf||obj?.p;return p||(PDFS[k]?'pdf/'+PDFS[k]+'.pdf':'')};
+const LI=(z,x)=>{const pdf=pdfDeCode(z.k,z);const nom=pdf?pdf.split('/').pop():(z.k||'document')+'.pdf';const dl=pdf?`<a href="${E(pdf)}" target="_blank" rel="noopener">Ouvrir PDF</a><a href="${E(pdf)}" download="${E(nom)}" data-export-text="${E(z.k)}" rel="noopener">Télécharger</a>`:`<a href="#article-${E(z.k)}" data-export-text="${E(z.k)}">Télécharger le PDF</a>`;return `<li class="ln" data-adel-page-row style="--b:${x.b}"><div class="cov" aria-hidden="true">${E(z.c).replace(/Consti|Procé|commer|person|Socié/g,'$&\u00ad')}<i>${ic(x.i)}</i></div><div><b>${E(z.t)}</b><small>${E(z.d)}</small><div class="ac"><a href="#article-${E(z.k)}">Lire</a>${dl}</div></div></li>`};
 const fusR=l=>{D.biblio=D.biblio.filter(b=>!b.perso);const i=D.biblio.findIndex(b=>b.k==='communautaire')+1;D.biblio.splice(i,0,...(l||[]).map((z,j)=>({k:z.k,t:z.t,d:z.d||'',i:'monde',b:['#0b6572','#8a1c6b','#b04a0c','#4b2bbf'][j%4],l:[],perso:true})))},visR=()=>D.biblio.filter(b=>!b.perso||proprio||titres(b).length);let AR={};const remp=k=>AJ.find(a=>a.type==='code'&&a.remplace===k),rayon=k=>D.biblio.find(b=>b.k===k),titres=x=>x.l.map(z=>{const a=remp(z.k);return a?{...z,t:a.titre,d:a.desc||z.d,v:a.date?'Version : '+a.date+'.':'',p:a.pdf||null,pdf:a.pdf||null,s:'',a}:z}).concat(AJ.filter(a=>a.type==='code'&&!a.remplace&&(a.rayon||'textes')===x.k).map(a=>({k:'aj'+a.id,c:a.titre,t:a.titre,d:a.desc||'',g:'Ajoutés récemment',p:a.pdf||null,pdf:a.pdf||null,a})));
 const majCT=()=>{for(const k in CT)delete CT[k];D.biblio.forEach(x=>titres(x).forEach(z=>CT[z.k]=z))};majCT();
 const RT={test:l=>/^[A-ZÀ-Þ]/.test(l)&&!/\.{4}|…{2}/.test(l)&&/^(?:(?:premi[eè]re|deuxi[eè]me|troisi[eè]me|quatri[eè]me)\s+partie|(?:partie|(?:sous[- ])?(?:livre|titre|chapitre|section)|paragraphe)\s+(?:premi[eè]re?|pr[eé]liminaire|unique|deuxi[eè]me|troisi[eè]me|quatri[eè]me|cinqui[eè]me|[ivxl]+|\d+)(?:\s*(?:bis|ter))?(?![a-zà-ÿ]))/i.test(l)};
@@ -721,7 +723,8 @@ const k=T.findIndex(a=>a[0]===q.toLowerCase());
 if(k>=0){const a=T[k],n=x=>nomA(x[0]);res.innerHTML=`<article class="txa" style="margin-top:32px"><span class="nt">${E(tt.t)}</span><h1>${a[0]==='texte'?'Le texte':'Article '+n(a)}</h1>${a[3]?`<h2 style="margin-top:10px">${E(a[3])}</h2>`:''}<div class="tx" data-ar="${c}|${a[0]}"></div>${proprio?`<p><button class="btn" data-ma="${c}|${a[0]}">Modifier cet article</button></p>`:''}${a[2]?`<p class="av">${E(a[2])}</p>`:''}<div class="row">${k?`<a class="btn" href="#article-${c}-${T[k-1][0]}">Article ${n(T[k-1])}</a>`:''}${k<T.length-1?`<a class="btn" href="#article-${c}-${T[k+1][0]}">Article ${n(T[k+1])}</a>`:''}</div><p class="nt" style="margin-top:22px">${ver} <a href="#article-${c}">Voir le plan du texte</a></p></article>`;res.querySelector('.tx').innerHTML=paras(a[1]);const an=annoDe(c,a[0]);if(an)res.querySelector('.tx').insertAdjacentHTML('afterend','<h2 style="font-size:24px;margin:30px 0 14px">L\'article annoté</h2>'+annoH(an));return}
 const w=mots(q),R0=/^\d/.test(q)?{l:[],tous:true}:trouve(T,q,a=>lisse(a[3]+' '+a[1]),a=>lisse(a[3])),l=q?R0.l:[];
 if(!q){const pl=T.map((a,k)=>(a[4]||[]).map(z=>`<li class="n${z[0]}"><a href="#lire-${c}-${k}"><span>${E(z[1])}</span><small>${a[0]==='texte'?'':'art. '+(a[0]==='1'?'1er':nomA(a[0]))}</small></a></li>`).join('')).join('');
-res.innerHTML=`<div style="margin-top:32px"><p>${E(tt.s?tt.s+'. ':'')}${T.length>1?T.length+' articles. ':''}${ver}</p><div class="tete">${T.length?`<a class="btn f" href="#lire-${c}-0">Lire depuis le début</a>`:''}${(tt.pdf||tt.p)?`<a class="btn" href="${E(tt.pdf||tt.p)}" download="${E((tt.pdf||tt.p).split('/').pop())}" rel="noopener">PDF original</a>`:''}<button type="button" class="btn" data-export-text="${E(c)}">Télécharger le PDF mis en page par ADeL</button></div>${pl?`<ul class="plan">${pl}</ul>`:''}</div>`;return}
+const urlPdf=pdfDeCode(c,tt),nomPdf=urlPdf?urlPdf.split('/').pop():c+'.pdf';
+res.innerHTML=`<div style="margin-top:32px"><p>${E(tt.s?tt.s+'. ':'')}${T.length>1?T.length+' articles. ':''}${ver}</p><div class="tete">${T.length?`<a class="btn f" href="#lire-${c}-0">Lire depuis le début</a>`:''}${urlPdf?`<a class="btn" href="${E(urlPdf)}" target="_blank" rel="noopener">Ouvrir le PDF</a><a class="btn" href="${E(urlPdf)}" download="${E(nomPdf)}" data-export-text="${E(c)}" rel="noopener">Télécharger le PDF</a>`:`<button type="button" class="btn" data-export-text="${E(c)}">Télécharger le PDF</button>`}</div>${urlPdf?`<details class="fiche" style="margin:18px 0 26px"><summary><span>Aperçu PDF sur cette page</span><span aria-hidden="true">+</span></summary><div class="in"><p class="aide" style="margin-bottom:10px">Sur téléphone, préfère le bouton <b>Ouvrir le PDF</b> ci-dessus pour un défilement plus fluide.</p><iframe title="${E(tt.t)}" src="${E(urlPdf)}#toolbar=1&navpanes=0&view=FitH" style="width:100%;height:min(78vh,920px);min-height:460px;border:1px solid var(--line);border-radius:12px;background:#fff" loading="lazy"></iframe></div></details>`:''}${pl?`<ul class="plan">${pl}</ul>`:''}</div>`;return}
 res.innerHTML=l.length?`<p class="nb">${l.length} article${l.length>1?'s':''} de ce texte${l.length>30?', les 30 premiers sont affichés':''}${R0.tous?'':'. Aucun ne contient tous ces mots, voici les plus proches'}</p><ul class="tr0">${l.slice(0,30).map(a=>{const p=plat(a[1]),o=Math.max(0,Math.min(...analyse(q).f.map(z=>p.indexOf(z)).filter(z=>z>=0).concat(9e9))%9e9-70);return `<li><a href="#article-${c}-${a[0]}"><b>Article ${a[0]==='1'?'premier':a[0]}${a[3]?'. '+E(a[3]):''}</b><small>${o?'… ':''}${a[1].slice(o,o+210).replace(/[<>&]/g,'')}…</small></a></li>`}).join('')}</ul>`:`<p style="margin-top:24px">${/^\d/.test(q)?'Cet article ne figure pas dans cette édition. Il a pu être abrogé ou remplacé, par exemple par un Acte uniforme de l\'OHADA.':'Rien pour cette recherche dans ce texte.'} Essaie un autre mot, ou choisis un autre code.</p>`}
 D.biblio.forEach(x=>x.l.forEach(z=>RS.push({ty:'Texte de loi',t:z.t,h:'article-'+z.k,nv:'Bibliothèque',c:'',m:x.t,x:plat([z.c,z.t,z.d].join(' ')+' '+x.t+' texte loi code')})));const RS0=()=>RS.length=RSN;let RSN=0;
 let typ='';
@@ -967,8 +970,6 @@ async function exporterDocPDF(id){
  await telechargerPDF(a.titre,[a.source,a.date,a.domaine,a.niveau].filter(Boolean).join(' · '),blocksTexte(t),'adel-'+(a.id||'document')+'.pdf');
 }
 document.addEventListener('click',e=>{
- const bt=e.target.closest('[data-export-text]');
- if(bt){e.preventDefault();exporterTextePDF(bt.dataset.exportText).catch(()=>alert("L'export PDF n'a pas pu démarrer. Vérifie ta connexion puis réessaie."));return}
  const bd=e.target.closest('[data-export-doc]');
  if(bd){e.preventDefault();exporterDocPDF(bd.dataset.exportDoc).catch(()=>alert("L'export PDF n'a pas pu démarrer. Vérifie ta connexion puis réessaie."));return}
 });
@@ -1252,10 +1253,29 @@ function logoPNG(){return new Promise(ok=>{try{const s=document.querySelector('h
   const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=1282;c.height=728;c.getContext('2d').drawImage(i,0,0,1282,728);ok(c.toDataURL('image/png'))};i.onerror=()=>ok(null);
   i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(s))}catch(e){ok(null)}})}
 function exporterFichesPDF(matKey,idx){
-  /* fiche de révision avec logo, téléchargée directement */
+  /* fiche de révision avec logo, téléchargée directement (PDF pré-généré prioritaire) */
   const d=D[matKey];if(!d||!Array.isArray(d.fiches))return;
   const liste=d.fiches.map((x,i)=>({x,i})).filter(o=>o.x?.f&&(idx==null||o.i===idx));if(!liste.length)return;
   bulle('Préparation du PDF…');
+  if(idx==null){
+    const slug=(typeof MAT!=='undefined'&&MAT[matKey]?.[2])||String(matKey).replace(/^m_/,'');
+    const url='pdf/fiches-'+slug+'.pdf';
+    fetch(url,{method:'HEAD',cache:'no-cache'}).then(r=>{
+      if(r.ok){
+        const a=document.createElement('a');
+        a.href=url;a.download='fiches-'+slug+'-ADeL.pdf';a.target='_blank';a.rel='noopener';
+        document.body.append(a);a.click();a.remove();
+        return true;
+      }
+      return false;
+    }).catch(()=>false).then(ok=>{
+      if(!ok)exporterFichesPDFLocal(matKey,idx,d,liste);
+    });
+    return;
+  }
+  exporterFichesPDFLocal(matKey,idx,d,liste);
+}
+function exporterFichesPDFLocal(matKey,idx,d,liste){
   const txt=s=>{const z=document.createElement('template');z.innerHTML=String(s??'');return pdfNettoie(z.content.textContent).trim()};
   Promise.all([jsPDFClass(),logoPNG()]).then(([J,logo])=>{
     const doc=new J({unit:'mm',format:'a4'}),M=18,L=174,BAS=278;let y=0;
@@ -1305,12 +1325,26 @@ document.addEventListener('click',e=>{const l=e.target.closest('#lavis');if(l){e
  const L=s.lastElementChild,go=async(action,id)=>{try{const r=await avis({action,id,cle:s.querySelector('input').value});L.innerHTML=r.liste.map(c=>`<p><small>${E(c.titre)} · <a href="${E(c.cible.startsWith('#')?c.cible:'#accueil')}">voir</a> · ${c.type==='commentaire'?(c.publie?'publié':'à valider'):'commentaire privé'}</small><br><b>${E(c.pseudo||'Anonyme')}</b> : ${E(c.texte)}<br>${c.type==='commentaire'&&!c.publie?`<button type="button" data-a1="publier" data-id="${+c.id}">Publier</button> `:''}<button type="button" data-a1="supprimer" data-id="${+c.id}">Supprimer</button></p>`).join('')||'<p>Aucun message.</p>'}catch(e){L.textContent=e.message}};
  s.querySelector('.btn').onclick=()=>go('attente');
  L.onclick=e=>{const b=e.target.closest('[data-a1]');if(b&&(b.dataset.a1!=='supprimer'||confirm('Supprimer ce message ?')))go(b.dataset.a1,+b.dataset.id)}}
-/* PDF des textes : le fichier du dossier pdf/ s'il existe, sinon génération */
-const PDFS={audcg:'acte-uniforme-droit-commercial-general',auscgie:'acte-uniforme-societes-commerciales',famille:'code-de-la-famille',cpc:'code-de-procedure-civile',cpp:'code-de-procedure-penale',cocc:'code-des-obligations-civiles-et-commerciales',penal:'code-penal',constitution:'constitution-du-senegal',donnees:'loi-sur-les-donnees-personnelles',traite:'traite-ohada'};
-const enregistrer=(blob,nom)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nom;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
-window.addEventListener('click',async e=>{const b=e.target.closest?.('[data-export-text]');if(!b||document.body.classList.contains('edite'))return;const c=b.dataset.exportText,n=PDFS[c];if(!n)return;e.preventDefault();e.stopPropagation();
- try{const r=await fetch('pdf/'+n+'.pdf');if(r.ok&&/pdf/.test(r.headers.get('content-type')||''))return enregistrer(await r.blob(),n+'.pdf')}catch(x){}
- exporterTextePDF(c).catch(()=>alert('Le PDF n’a pas pu être créé. Vérifie ta connexion puis réessaie.'))},true);
+/* Téléchargement PDF unifié : fichier réel (pdf/ ou joint), sinon génération jsPDF */
+const enregistrer=(blob,nom)=>{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=nom;a.rel='noopener';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
+window.addEventListener('click',async e=>{
+  const b=e.target.closest?.('[data-export-text]');
+  if(!b||document.body.classList.contains('edite'))return;
+  const c=b.dataset.exportText,url=pdfDeCode(c),nom=url?url.split('/').pop():(c||'texte')+'.pdf';
+  e.preventDefault();e.stopPropagation();
+  bulle('Préparation du PDF…');
+  if(url){
+    try{
+      const r=await fetch(url,{cache:'no-cache'});
+      const ct=(r.headers.get('content-type')||'').toLowerCase();
+      if(r.ok&&!ct.includes('text/html')){
+        const blob=await r.blob();
+        if(blob.size>500)return enregistrer(blob,nom);
+      }
+    }catch(x){}
+  }
+  exporterTextePDF(c).catch(()=>url?window.open(url,'_blank','noopener'):alert('Le PDF n’a pas pu être chargé. Vérifie ta connexion puis réessaie.'));
+},true);
 /* une flèche : vers le bas quand on descend, vers le haut quand on remonte */
 {const b=document.createElement('button');b.type='button';b.className='haut';b.hidden=true;document.body.append(b);let avant=scrollY,bas=false;
  const sens=v=>{bas=v;const t=v?'Aller tout en bas':'Remonter en haut';b.setAttribute('aria-label',t);b.title=t;b.innerHTML=ico(v?'<path d="M12 5v14M5 12l7 7 7-7"/>':'<path d="M12 19V5M5 12l7-7 7 7"/>')};sens(false);

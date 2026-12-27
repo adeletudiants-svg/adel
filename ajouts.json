@@ -696,5 +696,225 @@
  "textesFen": {
   "Un commentaire public apparaît après validation. Un commentaire privé n’est visible que par l’administrateur. N’écris aucune information personnelle.": "Un commentaire public apparaît après validation. Un commentaire privé n’est visible que par l’administrateur.",
   "Meilleur juriste du mois dernier": "Meilleur Juriste du mois"
+ },
+ "cartesMentales": {
+  "intro": [
+   "Introduction au droit",
+   [
+    [
+     "La règle de droit",
+     [
+      [
+       "Ses caractères",
+       [
+        "Générale et abstraite",
+        "Obligatoire",
+        "Permanente"
+       ]
+      ],
+      [
+       "Son critère",
+       [
+        "La sanction par l’État",
+        "Civile, pénale ou administrative"
+       ]
+      ],
+      [
+       "Ses voisines",
+       [
+        "Morale : sanction de la conscience",
+        "Religion : sanction de la foi",
+        "République laïque (Constitution, art. 1er)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Les branches",
+     [
+      [
+       "Droit public",
+       [
+        "Constitutionnel",
+        "Administratif",
+        "Fiscal"
+       ]
+      ],
+      [
+       "Droit privé",
+       [
+        "Civil",
+        "Commercial",
+        "Travail"
+       ]
+      ],
+      [
+       "Mixte",
+       [
+        "Droit pénal ",
+        "Droit fiscal",
+        "Droit du numérique "
+       ]
+      ]
+     ]
+    ],
+    [
+     "Les sources nationales",
+     [
+      [
+       "Constitution",
+       [
+        "22 janvier 2001",
+        "Contrôle par voie d’action (art. 74)",
+        "Contrôle par voie d’exception (art. 92)"
+       ]
+      ],
+      [
+       "Loi",
+       [
+        "Votée par l’Assemblée (art. 67)",
+        "Promulguée, puis publiée"
+       ]
+      ],
+      [
+       "Règlement",
+       [
+        "Tout ce qui n’est pas du domaine de la loi (art. 76)",
+        "Décrets, arrêtés"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Les sources internationales",
+     [
+      [
+       "Traités",
+       [
+        "Supérieurs aux lois (art. 98)",
+        "Ratifiés, publiés, appliqués par l’autre partie"
+       ]
+      ],
+      [
+       "OHADA",
+       [
+        "Droit des affaires",
+        "Actes uniformes d’application directe (Traité, art. 10)",
+        "Juge : la CCJA, à Abidjan"
+       ]
+      ],
+      [
+       "UEMOA",
+       [
+        "Intégration économique et monétaire",
+        "Règlement : effet direct",
+        "Directive : à transposer"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Les juridictions",
+     [
+      [
+       "Premier degré",
+       [
+        "Tribunaux d’instance",
+        "Tribunaux de grande instance",
+        "Tribunaux du travail et de commerce"
+       ]
+      ],
+      [
+       "Second degré",
+       [
+        "Cour d’appel : en fait et en droit"
+       ]
+      ],
+      [
+       "Cour suprême",
+       [
+        "Juge le droit, pas les faits",
+        "Pas un troisième degré"
+       ]
+      ],
+      [
+       "Conseil constitutionnel",
+       [
+        "Lois et engagements internationaux",
+        "Élections nationales"
+       ]
+      ]
+     ]
+    ],
+    [
+     "La preuve",
+     [
+      [
+       "Qui prouve ?",
+       [
+        "Celui qui réclame (COCC, art. 9)",
+        "La bonne foi est présumée (art. 10)"
+       ]
+      ],
+      [
+       "Comment ?",
+       [
+        "Écrit, témoignage, présomption",
+        "Aveu judiciaire, serment"
+       ]
+      ],
+      [
+       "Acte ou fait ?",
+       [
+        "Fait : preuve par tous moyens (art. 13)",
+        "Convention de plus de 20 000 francs : un écrit (art. 14)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Application et interprétation",
+     [
+      [
+       "Dans le temps et l’espace",
+       [
+        "Non-rétroactivité (sauf in mitius)",
+        "Survie de la loi ancienne (contrats)",
+        "Territorialité et conflits de lois"
+       ]
+      ],
+      [
+       "Sources non écrites",
+       [
+        "Coutume (usage + opinio necessitatis)",
+        "Jurisprudence et méthodes d’interprétation",
+        "Doctrine"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Droits subjectifs et procès",
+     [
+      [
+       "Titulaires et patrimoine",
+       [
+        "Personnes physiques et morales",
+        "Patrimoine (actif + passif)",
+        "Meubles et immeubles"
+       ]
+      ],
+      [
+       "Action et preuve",
+       [
+        "Intérêt et qualité à agir",
+        "Contradictoire et chose jugée",
+        "Actes vs faits juridiques (COCC)"
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
  }
 }

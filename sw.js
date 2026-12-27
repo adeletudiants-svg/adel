@@ -1,5 +1,5 @@
 /* ADeL : lecture hors connexion */
-const C='adel-v19';
+const C='adel-v20';
 const TEXTES=['audcg','auscgie','cocc','constitution','cpc','cpp','donnees','famille','penal','traite'].map(n=>'texte-'+n+'.js');
 const PDF=['acte-uniforme-droit-commercial-general','acte-uniforme-societes-commerciales','code-de-la-famille','code-de-procedure-civile','code-de-procedure-penale','code-des-obligations-civiles-et-commerciales','code-penal','constitution-du-senegal','loi-sur-les-donnees-personnelles','traite-ohada'].map(n=>'pdf/'+n+'.pdf');
 const bon=(req,r)=>r&&r.ok&&r.status===200&&!(/\.(js|txt|json|pdf)$/.test(new URL(req.url).pathname)&&/text\/html/.test(r.headers.get('content-type')||''));
@@ -36,6 +36,6 @@ self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);
   e.respondWith((async()=>{const c=await caches.open(C),cle=ici?new Request(u.origin+u.pathname):q;
     if(externe){const g=await c.match(cle);if(g)return g;const r=await fetch(q);if(r.ok||r.type==='opaque')c.put(cle,r.clone());return r}
     /* réseau d'abord, pour voir les mises à jour ; copie locale sinon */
-    const estActu=q.mode==='navigate'||/\.(html|js|json)$/i.test(u.pathname)||u.pathname.endsWith('/');
+    const estActu=q.mode==='navigate'||/\.(html|js|json|pdf)$/i.test(u.pathname)||u.pathname.endsWith('/');
     try{const r=await fetch(estActu?new Request(q,{cache:'no-cache'}):q);if(bon(q,r))e.waitUntil(c.put(cle,r.clone()));return r}
     catch(x){return await c.match(cle)||(q.mode==='navigate'&&await c.match(new URL('index.html',location).href))||Response.error()}})())});

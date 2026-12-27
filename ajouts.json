@@ -917,9 +917,10 @@
    ]
   ]
  },
- "ajoutsVisibles": [],
- "ajoutsMasques": [
-  "rmy2c0tif",
+ "ajoutsVisibles": [
   "rmy2c24ul"
+ ],
+ "ajoutsMasques": [
+  "rmy2c0tif"
  ]
 }

@@ -71,6 +71,15 @@ html{overflow-x:clip}.v{scroll-margin-top:600px}body{--c:light-dark(#fff3b0,#3a3
 .gan{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:22px;align-items:start}.ray:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:560px){.ray:has(>:nth-child(4)){grid-template-columns:minmax(0,1fr)}}
 .dir{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:light-dark(#fff3b0,#3a3412);border-radius:14px;padding:14px 18px;margin:16px 0}.dir b{font:800 19px Archivo,sans-serif;margin-right:6px}.mats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.mats button{min-height:42px;padding:6px 14px;font-size:16px;border:2px solid light-dark(#14121f33,#ffffff40);border-radius:30px;background:light-dark(#fff,#14121f);color:var(--ink)}.mats button[aria-pressed=true]{background:light-dark(#14121f,#ffe600);color:light-dark(#fff,#14121f)}.dmt{margin-top:34px}.dmt h2{font-size:26px;margin-bottom:14px}.dmt h2 small{font:600 16px Archivo,sans-serif;margin-left:10px;color:var(--soft)}.dec .vu{outline:3px solid #ffb800;outline-offset:3px}
 .edi label{display:block;font-weight:700;margin:14px 0 6px}.edi input[type=text]{width:100%;font:inherit;padding:10px 12px;border:2px solid;border-radius:8px;background:transparent;color:inherit}.edi [role=dialog]{max-height:94vh;overflow:auto}
+.fmt-bar{display:flex;flex-wrap:wrap;gap:6px;padding:6px;border:1.5px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:light-dark(#f4f2fa,#1f1b2e)}
+.fmt-bar button{min-height:36px;min-width:36px;padding:4px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font:700 14px/1.1 "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.fmt-bar button:hover{border-color:var(--link)}
+.fmt-bar+textarea{border-top-left-radius:0!important;border-top-right-radius:0!important;margin-top:0!important}
+.fmt-prev{border:1.5px dashed var(--line);border-radius:10px;padding:12px 14px;background:light-dark(#faf9fd,#1a1726);font-size:16px;line-height:1.5}
+.fmt-prev ul,.fmt-prev ol,[data-adel-custom-block] ul,[data-adel-custom-block] ol{margin:8px 0 8px 22px;padding:0}
+.fmt-prev li,[data-adel-custom-block] li{margin:3px 0}
+[data-adel-custom-block] a{color:var(--link);text-decoration:underline}
+[data-adel-custom-block] h3,[data-adel-custom-block] h4{margin:10px 0 6px}
 .tete{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 34px}.plan{list-style:none;margin:0;padding:0;max-width:860px}.plan a{display:flex;gap:14px;justify-content:space-between;color:var(--ink);text-decoration:none;padding:8px 0;border-bottom:1px solid var(--line)}.plan a:hover span{text-decoration:underline}.plan small{color:var(--soft);white-space:nowrap}.plan .n0 a,.plan .n1 a{font:800 21px/1.25 Archivo,sans-serif;padding:26px 0 10px;border-bottom:3px solid var(--ink)}.plan .n2 a{font-weight:700;padding-left:0;padding-top:14px}.plan .n3 a{padding-left:20px}.plan .n4 a{padding-left:44px}.plan .n5 a,.plan .n6 a{padding-left:68px;font-size:16px}
 .lec{max-width:760px}.lec h2{font-size:28px;margin:38px 0 16px}.lec h3.n{width:auto;color:inherit;font-size:19px;margin:28px 0 6px;display:block}.lec h3.n a{color:inherit;text-decoration:none}.txa .tx p,.lec .tx p{margin:0 0 .7em;max-width:68ch}.tx p.l{padding-left:1.6em;text-indent:-1em}.lec .tx{font-size:18px;line-height:1.65;max-width:68ch}.lec .av{color:var(--soft);font-size:15px;margin-top:6px}
 .liv button.la2{all:unset;cursor:pointer;font-weight:700;text-decoration:underline;color:var(--link)}.liv button.la2:focus-visible{outline:3px solid var(--ink)}.liv .ac{display:flex;flex-wrap:wrap;gap:4px 18px}
@@ -978,7 +987,7 @@ const recoit=(aj,mo,moi)=>{if(aj){const v={};AJ.forEach(a=>v[a.id]=a);AJ=aj.filt
 if(mo)MO=mo;if(moi)MOI=moi;appliqueTextesIndependants();appl(document.body);if(location.hash.match(/^#(intro|contrats|matiere)/)||MAT[location.hash.slice(1).split('-')[0]])ecoute();try{localStorage.setItem(CL,JSON.stringify({m:MO}))}catch(e){}};
 const rafr=()=>{const v=(location.hash.slice(1)||'accueil').split('-')[0];if(['niveau','l1','l2',...nivs(),'accueil','cours','ressources','bibliotheque','doc','gestion'].includes(v)&&!(v==='gestion'&&$('gt')?.value)||/^#niv/.test(location.hash)||/^#(article|lire)-/.test(location.hash)&&(proprio||Object.keys(AR).length||AJ.some(a=>a.type==='code')))route(true)};
 try{MO=JSON.parse(localStorage.getItem(CL)||'{}').m||{}}catch(e){}
-fetch('ajouts.json?v='+Date.now()).then(x=>x.ok?x.json():null).then(j=>{if(j&&!db){AR=j.articles||{};fusR(j.rayons);fusN(j.niveaux);window.ADEL_MASQUES=j.masques||[];window.ADEL_CM=j.cartesMentales||{};window.ADEL_BLOCS=j.blocsPerso||[];recoit(j.ajouts||[],j.textes||{},j.textesIndependants||{});window.adelApplBlocs?.();window.adelApplMasques?.();window.adelApplCM?.();rafr()}}).catch(()=>{});
+fetch('ajouts.json?v='+Date.now(),{cache:'no-store'}).then(x=>x.ok?x.json():null).then(j=>{if(j&&!db){AR=j.articles||{};fusR(j.rayons);fusN(j.niveaux);window.ADEL_MASQUES=j.masques||[];window.ADEL_CM=j.cartesMentales||{};window.ADEL_BLOCS=j.blocsPerso||[];recoit(j.ajouts||[],j.textes||{},j.textesIndependants||{});window.adelApplBlocs?.();window.adelApplMasques?.();window.adelApplCM?.();rafr()}}).catch(()=>{});
 const AC='adel-acces';let acces=null;try{localStorage.removeItem(AC);acces=JSON.parse(sessionStorage.getItem(AC)||'null')}catch(e){}
 const b64=t=>{const u=new TextEncoder().encode(t);let z='';for(let i=0;i<u.length;i+=30000)z+=String.fromCharCode(...u.subarray(i,i+30000));return btoa(z)};
 const gh=async(ch,o={})=>{const x=await fetch(`https://api.github.com/repos/${acces.d}${ch}`,{cache:'no-store',...o,headers:{Authorization:'Bearer '+acces.k,Accept:o.brut?'application/vnd.github.raw+json':'application/vnd.github+json'}});if(!x.ok){const e=new Error('GitHub '+x.status);e.s=x.status;throw e}return x};
@@ -1000,9 +1009,64 @@ const ouvreE=n=>{const o=n._o??norm(n.data),el=document.createElement('div');el.
 const fin=async g=>{const m={...MO};if(g==null||norm(g)===o)delete m[o];else m[o]=norm(g);$('edm').textContent='Enregistrement…';try{await enreg(j=>{if(m[o]==null)delete j.textes[o];else j.textes[o]=m[o]},'Texte du site modifié');el.remove()}catch(e){$('edm').textContent="L'enregistrement n'a pas fonctionné. Vérifie ta connexion, puis réessaie."}};
 $('edo').onclick=()=>{if(norm(t.value))fin(t.value)};const _bh=$('edm-hide');if(_bh)_bh.onclick=async()=>{if(!confirm('Masquer ce bloc sur le site ? (Tu pourras le réafficher à tout moment depuis #gestion.)'))return;$('edm').textContent='Masquage en cours…';const key=norm(n._o??n.data).slice(0,220);window.ADEL_MASQUES=window.ADEL_MASQUES||[];if(!window.ADEL_MASQUES.includes(key))window.ADEL_MASQUES.push(key);try{await enreg(j=>{j.masques=j.masques||[];if(!j.masques.includes(key))j.masques.push(key)},'Bloc masqué');window.adelApplMasques?.();el.remove()}catch(e){window.adelApplMasques?.();el.remove();bulle('Masqué localement. Connecte-toi dans Gestion pour sauvegarder en ligne.')}}; $('eda').onclick=()=>el.remove();if($('edr'))$('edr').onclick=()=>fin(null);el.onkeydown=e=>{if(e.key==='Escape')el.remove()}};
 document.addEventListener('click',e=>{if(!document.body.classList.contains('edite')||e.target.closest('.outil,.edi,header')&&!e.target.closest('.ruban'))return;const bl=e.target.closest('[data-adel-custom-block]');if(bl){e.preventDefault();e.stopPropagation();ouvreBloc(bl.dataset.adelCustomBlock);return}const tx=e.target.closest('[data-ar]');if(tx){e.preventDefault();e.stopPropagation();ouvreA(...tx.dataset.ar.split('|'));return}const instance=e.target.closest('[data-adel-instance]');if(instance){e.preventDefault();e.stopPropagation();ouvreInstance(instance);return}e.preventDefault();e.stopPropagation();if(e.target.closest(HORS))return;let n=null;const p=document.caretPositionFromPoint?.(e.clientX,e.clientY),q=p?p.offsetNode:document.caretRangeFromPoint?.(e.clientX,e.clientY)?.startContainer;if(q?.nodeType===3&&norm(q.data)&&e.target.contains(q))n=q;else{const w=document.createTreeWalker(e.target,4);while(w.nextNode())if(norm(w.currentNode.data)){n=w.currentNode;break}}if(n&&!n.parentElement.closest(HORS))ouvreE(n)},true);
-const ouvreBloc=cle=>{const b=(window.ADEL_BLOCS||[]).find(z=>z.key===cle),page=location.hash||'#accueil';if(!b&&page.startsWith('#gestion')){bulle('Ouvre d’abord la page où ajouter le bloc.');return}const el=document.createElement('div');el.className='edi';el.innerHTML=`<div role="dialog" aria-modal="true" aria-label="Bloc de texte"><h2 style="font-size:24px">${b?'Modifier ce bloc':'Nouveau bloc sur cette page'}</h2><p><label for="bk-t">Type</label> <select id="bk-t"><option value="p">Paragraphe</option><option value="h3">Sous-titre</option><option value="blockquote">Encadré</option></select> <label for="bk-p">Place</label> <select id="bk-p"><option value="fin">En bas de la page</option><option value="debut">En haut de la page</option></select></p><label for="bk-x">Texte</label><textarea id="bk-x" style="min-height:160px"></textarea><p class="aide" id="bk-m" aria-live="polite"></p><div class="row"><button class="btn f" id="bk-ok">Enregistrer</button>${b?'<button id="bk-del">Supprimer</button>':''}<button id="bk-non">Annuler</button></div></div>`;document.body.append(el);$('bk-t').value=b?.tag||'p';$('bk-p').value=b?.pos||'fin';$('bk-x').value=b?.text||'';$('bk-x').focus();
-const envoie=async f=>{$('bk-m').textContent='Enregistrement…';$('bk-ok').disabled=true;try{await enreg(j=>{j.blocsPerso=f(j.blocsPerso||[])},'Bloc de texte');el.remove()}catch(e){$('bk-ok').disabled=false;$('bk-m').textContent='L’enregistrement n’a pas fonctionné. Ton texte est toujours là : réessaie.'}};
-$('bk-ok').onclick=()=>{const text=$('bk-x').value.trim();if(!text){$('bk-m').textContent='Le texte est vide.';return}const n={...(b||{key:'blk-'+Date.now(),page}),tag:$('bk-t').value,pos:$('bk-p').value,text};envoie(L=>b?L.map(z=>z.key===b.key?n:z):[...L,n])};
+window.adelFormatTexte=raw=>{
+  const inl=s=>E(s)
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/__(.+?)__/g,'<u>$1</u>')
+    .replace(/(^|[^*])\*(?!\s)([^*\n]+?)(?<!\s)\*/g,'$1<em>$2</em>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+  const lines=String(raw||'').replace(/\r/g,'').split('\n');
+  let out='',mode=null;
+  const close=()=>{if(mode){out+=`</${mode}>`;mode=null}};
+  for(const line of lines){
+    const t=line.trim();
+    if(!t){close();continue}
+    let mm;
+    if((mm=t.match(/^[-•]\s+(.*)$/))){if(mode!=='ul'){close();out+='<ul>';mode='ul'}out+='<li>'+inl(mm[1])+'</li>';continue}
+    if((mm=t.match(/^\d+[.)]\s+(.*)$/))){if(mode!=='ol'){close();out+='<ol>';mode='ol'}out+='<li>'+inl(mm[1])+'</li>';continue}
+    close();
+    if((mm=t.match(/^###\s+(.*)$/)))out+='<h4>'+inl(mm[1])+'</h4>';
+    else if((mm=t.match(/^##\s+(.*)$/)))out+='<h3>'+inl(mm[1])+'</h3>';
+    else out+='<p style="margin:6px 0">'+inl(t)+'</p>';
+  }
+  close();
+  return out;
+};
+window.adelBarreFormat=(ta,onInput)=>{
+  const bar=document.createElement('div');
+  bar.className='fmt-bar';bar.setAttribute('role','toolbar');bar.setAttribute('aria-label','Mise en forme');
+  bar.innerHTML='<button type="button" data-fmt="b" title="Gras"><b>B</b></button><button type="button" data-fmt="i" title="Italique"><i>I</i></button><button type="button" data-fmt="u" title="Souligné"><u>S</u></button><button type="button" data-fmt="ul" title="Liste à puces">• Liste</button><button type="button" data-fmt="ol" title="Liste numérotée">1. Num</button><button type="button" data-fmt="h" title="Sous-titre">H</button><button type="button" data-fmt="link" title="Lien">Lien</button>';
+  const wrap=(pre,suf,ph)=>{
+    const s=ta.selectionStart,e=ta.selectionEnd,v=ta.value,sel=v.slice(s,e)||ph;
+    ta.value=v.slice(0,s)+pre+sel+suf+v.slice(e);
+    ta.focus();ta.setSelectionRange(s+pre.length,s+pre.length+sel.length);
+  };
+  const prefixLines=fn=>{
+    const s=ta.selectionStart,e=ta.selectionEnd,v=ta.value;
+    const ls=v.lastIndexOf('\n',s-1)+1;
+    const le=v.indexOf('\n',e);const end=le<0?v.length:le;
+    const chunk=v.slice(ls,end).split('\n').map((l,i)=>fn(l,i)).join('\n');
+    ta.value=v.slice(0,ls)+chunk+v.slice(end);
+    ta.focus();ta.setSelectionRange(ls,ls+chunk.length);
+  };
+  bar.onclick=ev=>{
+    const bt=ev.target.closest('[data-fmt]');if(!bt)return;
+    const f=bt.dataset.fmt;
+    if(f==='b')wrap('**','**','texte en gras');
+    else if(f==='i')wrap('*','*','texte en italique');
+    else if(f==='u')wrap('__','__','texte souligné');
+    else if(f==='ul')prefixLines(l=>l.replace(/^[-•]\s+/,'').replace(/^/,'- '));
+    else if(f==='ol')prefixLines((l,i)=>l.replace(/^\d+[.)]\s+/,'').replace(/^/,(i+1)+'. '));
+    else if(f==='h')prefixLines(l=>'## '+l.replace(/^#{1,3}\s+/,''));
+    else if(f==='link'){const u=prompt('Adresse du lien (https://…) :','https://');if(u&&/^https?:\/\//i.test(u.trim()))wrap('[',']('+u.trim()+')','texte du lien')}
+    onInput?.();
+  };
+  ta.parentNode.insertBefore(bar,ta);
+  return bar;
+};
+const ouvreBloc=cle=>{const b=(window.ADEL_BLOCS||[]).find(z=>z.key===cle),page=location.hash||'#accueil';if(!b&&page.startsWith('#gestion')){bulle('Ouvre d’abord la page où ajouter le bloc.');return}const el=document.createElement('div');el.className='edi';el.innerHTML=`<div role="dialog" aria-modal="true" aria-label="Bloc de texte"><h2 style="font-size:24px">${b?'Modifier ce bloc':'Nouveau bloc sur cette page'}</h2><p><label for="bk-t">Type</label> <select id="bk-t"><option value="p">Paragraphe</option><option value="h3">Sous-titre</option><option value="blockquote">Encadré</option></select> <label for="bk-p">Place</label> <select id="bk-p"><option value="fin">En bas de la page</option><option value="debut">En haut de la page</option></select></p><label for="bk-x">Texte</label><textarea id="bk-x" style="min-height:150px"></textarea><p style="margin:10px 0 4px;font-weight:700;font-size:14px">Aperçu</p><div class="fmt-prev" id="bk-prev"></div><p class="aide" id="bk-m" aria-live="polite"></p><div class="row"><button class="btn f" id="bk-ok">Enregistrer</button>${b?'<button id="bk-del">Supprimer</button>':''}<button id="bk-non">Annuler</button></div></div>`;document.body.append(el);$('bk-t').value=b?.tag||'p';$('bk-p').value=b?.pos||'fin';const ta=$('bk-x'),prev=$('bk-prev');ta.value=b?.text||'';const majPrev=()=>{prev.innerHTML=window.adelFormatTexte(ta.value)||'<span style="opacity:.6">Rien à afficher pour l’instant.</span>'};window.adelBarreFormat(ta,majPrev);ta.oninput=majPrev;majPrev();ta.focus();
+const envoie=async f=>{$('bk-m').textContent='Enregistrement…';$('bk-ok').disabled=true;try{await enreg(j=>{j.blocsPerso=f(j.blocsPerso||[])},'Bloc de texte');el.remove();bulle('Enregistré sur GitHub. Visible partout d’ici 1 minute.')}catch(e){$('bk-ok').disabled=false;$('bk-m').textContent='L’enregistrement n’a pas fonctionné. Ton texte est toujours là : réessaie.'}};
+$('bk-ok').onclick=()=>{const text=ta.value.trim();if(!text){$('bk-m').textContent='Le texte est vide.';return}const n={...(b||{key:'blk-'+Date.now(),page}),tag:$('bk-t').value,pos:$('bk-p').value,text};envoie(L=>b?L.map(z=>z.key===b.key?n:z):[...L,n])};
 if(b)$('bk-del').onclick=()=>{if(confirm('Supprimer définitivement ce bloc ?'))envoie(L=>L.filter(z=>z.key!==b.key))};$('bk-non').onclick=()=>el.remove();el.onkeydown=e=>{if(e.key==='Escape')el.remove()}};
 const lib=u=>new Promise((ok,ko)=>{const x=document.createElement('script');x.src=u;x.onload=ok;x.onerror=ko;document.head.append(x)}),CDN='https://cdnjs.cloudflare.com/ajax/libs/';
 let jsPDFPromise=null;
@@ -1192,6 +1256,7 @@ const ouvreEditeurAjout=async a=>{
     +`</div></div>`;
   document.body.append(el);
   const ta=el.querySelector('#ea-c'),ti=el.querySelector('#ea-t'),msg=el.querySelector('#ea-m');
+  window.adelBarreFormat?.(ta);
   const fermer=()=>el.remove();
   el.querySelectorAll('[data-x]').forEach(x=>x.onclick=fermer);
   el.onkeydown=ev=>{if(ev.key==='Escape')fermer()};
@@ -1237,16 +1302,19 @@ window.adelApplBlocs=function(){
   (window.ADEL_BLOCS||[]).forEach(b=>{
     let host;
     if(b.page){
-      if((location.hash||'#accueil')!==b.page)return;
+      const cur=location.hash||'#accueil';
+      const matchExact=cur===b.page;
+      const matchSub=!b.page.includes('-')&&cur.startsWith(b.page+'-');
+      if(!matchExact&&!matchSub)return;
       host=document.querySelector('.v:not([hidden])');
     }else host=document.querySelector(b.target||'#ncorps');
     if(!host)return;
-    const tag=['p','h3','blockquote'].includes(b.tag)?b.tag:'p';
+    const tag=b.tag==='h3'?'h3':b.tag==='blockquote'?'blockquote':'div';
     const el=document.createElement(tag);
     el.dataset.adelCustomBlock=b.key||'blk';
     if(b.page)el.className='w';
-    el.style.cssText='margin-block:18px;white-space:pre-wrap;overflow-wrap:anywhere'+(tag==='blockquote'?';border-left:5px solid currentColor;padding-left:14px':'');
-    el.textContent=b.text||'';
+    el.style.cssText='margin-block:18px;overflow-wrap:anywhere;line-height:1.55'+(tag==='blockquote'?';border-left:5px solid currentColor;padding:10px 14px;background:light-dark(#f8f6ff,#201c2e);border-radius:0 10px 10px 0':'');
+    el.innerHTML=tag==='h3'?E(b.text||''):(window.adelFormatTexte?window.adelFormatTexte(b.text||''):E(b.text||''));
     if(b.pos==='debut'){const t=host.querySelector(':scope>.top');t?t.after(el):host.prepend(el)}else host.appendChild(el);
   });
 };

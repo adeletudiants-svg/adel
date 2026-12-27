@@ -741,6 +741,101 @@ def render_external_pdf(pdf_path: Path, logo_svg: str, update_date: str, custom_
     return out_path, anomalies
 
 
+
+def render_external_text_file(txt_path: Path, logo_svg: str, update_date: str, custom_title: str = "", out_name: str = "") -> tuple[Path | None, list[str]]:
+    """Convertit un texte brut (.txt) ajouté via Gestion (ajouts/<id>.txt) en PDF ADeL."""
+    try:
+        raw = txt_path.read_text(encoding="utf-8", errors="replace")
+    except Exception as exc:
+        print(f"[AVERTISSEMENT] Texte ignoré ({txt_path.name}) : {exc}", flush=True)
+        return None, [f"- **{txt_path.name}** : erreur de lecture ({exc})"]
+
+    lines = [l.strip() for l in raw.replace("\r\n", "\n").splitlines()]
+    full_text = "\n".join(lines).strip()
+    if len(re.sub(r"\s+", "", full_text)) < 40:
+        return None, []
+
+    title = custom_title.strip() if custom_title.strip() else txt_path.stem
+    slug = slugify_fr(title)
+    out_path = PDF_DIR / (out_name if out_name else f"{slug}-ADeL.pdf")
+    anomalies = detect_anomalies(title, txt_path.name, full_text)
+
+    toc_items: list[str] = []
+    body_parts: list[str] = []
+    in_ul = False
+    sec_idx = 0
+
+    def close_ul():
+        nonlocal in_ul
+        if in_ul:
+            body_parts.append("</ul>")
+            in_ul = False
+
+    for st in lines:
+        if not st:
+            close_ul()
+            continue
+        if re.match(r"^(EXPOS[ÉE]\s+DES\s+MOTIFS)$", st, re.I):
+            close_ul()
+            sec_idx += 1
+            anchor = f"sec-{sec_idx}"
+            toc_items.append(f'<li class="toc-item"><a href="#{anchor}">{clean_typo(st)}</a></li>')
+            body_parts.append(f'<h1 class="bloc-title" id="{anchor}" style="font-size:12pt;border-bottom:1pt solid #14121f;margin-top:6mm">{clean_typo(st)}</h1>')
+        elif re.match(r"^(LIVRE|TITRE|CHAPITRE|SECTION)\s+([IVXLC0-9]+|PREMIER|PREMIÈRE)\b", st, re.I) and len(st) <= 130:
+            close_ul()
+            sec_idx += 1
+            anchor = f"sec-{sec_idx}"
+            toc_items.append(f'<li class="toc-item"><a href="#{anchor}">{clean_typo(st)}</a></li>')
+            body_parts.append(f'<h1 class="bloc-title" id="{anchor}" style="font-size:12pt;border-bottom:1pt solid #14121f;margin-top:6mm">{clean_typo(st)}</h1>')
+        elif re.match(r"^(Art\.|Article)\s*\d+", st, re.I) and len(st) <= 150:
+            close_ul()
+            body_parts.append(f'<h2 class="art-title">{clean_typo(st)}</h2>')
+        else:
+            bm = re.match(r"^[•\-\u2022]\s*(.+)$", st)
+            if bm:
+                if not in_ul:
+                    body_parts.append("<ul>")
+                    in_ul = True
+                body_parts.append(f"<li>{clean_typo(bm.group(1))}</li>")
+            else:
+                close_ul()
+                body_parts.append(f"<p>{clean_typo(st)}</p>")
+    close_ul()
+
+    toc_section = (
+        f'<section class="toc-page"><h1 class="toc-heading">Sommaire</h1>'
+        f'<ul class="toc-list">{"".join(toc_items[:60])}</ul></section>'
+        if len(toc_items) >= 2 else ""
+    )
+
+    update_label = f"Version reprise par ADeL, mise à jour du {update_date}"
+    css = base_css(title, update_label)
+
+    html_doc = f"""<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>{html.escape(title)} — ADeL</title><style>{css}</style></head>
+<body>
+  <section class="cover">
+    <div class="cover-logo">{logo_svg}</div>
+    <div>
+      <div class="cover-rule"></div>
+      <div class="cover-kicker">République du Sénégal · Bibliothèque ADeL</div>
+      <h1 class="cover-title">{clean_typo(title.upper())}</h1>
+      <p class="cover-subtitle">Édition mise en forme par l’Académie de droit en ligne</p>
+      <div class="cover-meta">
+        <p class="cover-update">{update_label}</p>
+        <p class="cover-status"><span class="status-pill">BIBLIOTHÈQUE</span>Document établi par ADeL. Vérifiez la version en vigueur dans les sources officielles.</p>
+      </div>
+    </div>
+    <div class="cover-footer"><strong>Document de travail établi par ADeL (Académie de droit en ligne).</strong><br>contact : adel.etudiants@gmail.com</div>
+  </section>
+  {toc_section}
+  <main>{''.join(body_parts)}</main>
+</body></html>"""
+
+    HTML(string=html_doc).write_pdf(str(out_path))
+    return out_path, anomalies
+
+
 def main() -> None:
     PDF_DIR.mkdir(parents=True, exist_ok=True)
     logo_svg = load_adel_logo_svg()
@@ -848,6 +943,34 @@ def main() -> None:
                 rel_out = str(out.relative_to(ROOT)).replace("\\", "/")
                 manifest[f"ajouts/{pdf_file.name}"] = rel_out
                 print(f"[OK GESTION PDF] {rel_out} ({custom_title or aid})", flush=True)
+                nb_ext += 1
+
+    # 4c. Textes bruts ajoutés via la page Gestion (ajouts/<id>.txt)
+    if ajouts_dir.is_dir():
+        for txt_file in sorted(ajouts_dir.glob("*.txt")):
+            if txt_file.name.lower() == "lisez-moi.txt":
+                continue
+            aid = txt_file.stem
+            item = ajouts_meta_by_id.get(aid, {})
+            custom_title = str(item.get("titre") or "").strip()
+            if not custom_title:
+                continue
+            clean_slug = slugify_fr(custom_title)
+            out_name = f"{clean_slug}-ADeL.pdf"
+            if (PDF_DIR / out_name).exists() and f"pdf/{out_name}" in manifest.values():
+                out_name = f"{clean_slug}-{aid.lower()}-ADeL.pdf"
+            out, txt_anoms = render_external_text_file(
+                txt_file, logo_svg, update_date,
+                custom_title=custom_title,
+                out_name=out_name,
+            )
+            anomalies.extend(txt_anoms)
+            if out:
+                rel_out = str(out.relative_to(ROOT)).replace("\\", "/")
+                manifest[f"ajouts/{txt_file.name}"] = rel_out
+                if item.get("pdf"):
+                    manifest[str(item["pdf"])] = rel_out
+                print(f"[OK GESTION TXT] {rel_out} ({custom_title})", flush=True)
                 nb_ext += 1
 
     # Sauvegarder le manifeste lu par index.html pour rediriger automatiquement vers les PDF ADeL

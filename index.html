@@ -369,6 +369,9 @@ header nav a[aria-current]{background:var(--k);color:#fff;font-weight:700}
 #meth details.fiche{border:2px solid var(--line);border-radius:16px;padding:4px clamp(14px,2.5vw,24px);background:var(--bg);box-shadow:0 4px 14px light-dark(#14121f08,#00000028)}
 #meth details.fiche[open]{border-color:var(--link)}
 /* Mode concentration sur Quiz, Flashcards, Cas pratique, Carte mentale : en-tête compact */
+/* Masquer tous les panneaux d’administration tant que le responsable n’est pas connecté */
+#gestion:not(.is-admin)>section.st{display:none!important}
+#gestion:not(.is-admin)>.top p{visibility:hidden;height:14px;padding:0!important}
 #matiere.is-focus .top{padding-top:12px}
 #matiere.is-focus #mc,#matiere.is-focus .scn{display:none!important}
 #matiere.is-focus .av2{min-height:0!important;padding-bottom:8px!important}
@@ -403,6 +406,7 @@ input[type=search],select{font:17px "Atkinson Hyperlegible",sans-serif;min-heigh
 <section class="acc cours-home" aria-labelledby="t-cours-home"><div class="w"><h2 id="t-cours-home">Les cours et la méthodologie</h2><p>Choisis ta promotion pour accéder aux fiches, flashcards, quiz, cas pratiques et à la méthodologie générale.</p></div><div class="pans" id="pans1"></div></section>
 <section class="acc t1"><div class="w dx"><div><h2>La bibliothèque</h2><p style="font-size:19px;margin:10px 0 18px">Les textes se lisent ici, article par article, et se téléchargent en PDF.</p><ul class="ryl" id="hbib"></ul><a class="btn f" href="#bibliotheque">Ouvrir la bibliothèque</a></div><div id="hano"></div></div></section>
 <section class="acc cher" style="padding-block:clamp(44px,6vw,84px)"><div class="w"><h2>Chercher</h2><p>Choisis une façon de réviser, ou cherche une notion, un article, un exercice.</p><div class="tls" id="htyp"></div><form class="ch" id="fch"><input type="search" aria-label="Chercher une ressource" placeholder="Exemple : fiche sur la nullité" id="q0"><button class="btn f">Chercher</button></form></div></section>
+<section class="acc" id="home-com" hidden><div class="w"></div></section>
 <section class="acc t2"><div class="w abo"><span data-prof="ok"></span><div><h2>Pourquoi ADeL ?</h2><p>Beaucoup d'étudiants révisent avec des manuels et des vidéos de droit français. ADeL part des textes sénégalais, les rassemble au même endroit et renvoie toujours à l'article, pour que chacun puisse vérifier.</p><div class="acts"><a class="btn f" href="#apropos">En savoir plus</a><a class="btn" href="mailto:adel.etudiants@gmail.com">Nous écrire</a></div></div></div></section>
 </main>
 <style>.cher .btn.f{background:var(--s);color:var(--st);border-color:var(--s)}</style>
@@ -1153,7 +1157,7 @@ $('meth').innerHTML=D.methode.map((x,i)=>`<details class="fiche" id="mm${i+1}" $
 function route(first){const raw=location.hash.slice(1)||'accueil';const a=raw.split('-')[0];let b='',c='';if(a==='article'||a==='lire'){const rest=raw.slice(a.length+1);const keys=Object.keys(CT).sort((x,y)=>y.length-x.length);const key=keys.find(k=>rest===k||rest.startsWith(k+'-'));if(key){b=key;c=rest===key?'':rest.slice(key.length+1)}else{const cut=rest.indexOf('-');b=cut<0?rest:rest.slice(0,cut);c=cut<0?'':rest.slice(cut+1)}}else if(a==='bibliotheque'){const rest=raw.slice('bibliotheque-'.length);const keys=D.biblio.map(x=>x.k).sort((x,y)=>y.length-x.length);const key=keys.find(k=>rest===k||rest.startsWith(k+'-'));if(key){b=key;c=rest===key?'':rest.slice(key.length+1)}else{const cut=rest.indexOf('-');b=cut<0?rest:rest.slice(0,cut);c=cut<0?'':rest.slice(cut+1)}}else if(a==='doc'){b=raw.slice(4)}else{const parts=raw.split('-');b=parts[1]||'';c=parts[2]||''}let v=a;
 if(a==='m_contrats')a='contrats';if(a==='intro'||a==='contrats'||MAT[a]){v='matiere';m=a;tab=TABS.some(t=>t[0]===b)?b:'fiches';draw();if(tab==='fiches'&&c)document.querySelectorAll('#corps>*').forEach((x,i)=>{if(x.open!=null)x.open=i===c-1})}
 else if(LV[a]){v='niveau';niveau(a)}
-else if(!['accueil','cours','ressources','bibliotheque','article','lire','doc','gestion','methode','apropos'].includes(a))v='accueil';
+else if(!['accueil','cours','ressources','bibliotheque','article','lire','doc','gestion','methode','apropos','communaute'].includes(a))v='accueil';
 if(v==='accueil'){pans('pans1');accueil()}if(v==='cours')pans('pans2');if(v==='ressources')chercher();if(v==='bibliotheque')rayons(b,c);if(v==='article')article(b,c);if(v==='lire'){v='article';$('btx').textContent=CT[b]?.t||'';lire(b,c)}if(v==='doc')docu(b);if(v==='communaute')window.adelDrawCom?.();if(v==='gestion')gestion();if(v!=='matiere')finC?.();
 document.body.dataset.m=v==='niveau'&&LV[a][4]?'cours':v==='niveau'&&(L3[a]||a==='l3')?'niv':v==='matiere'&&MAT[a]?(MAT[a][1]==='l1'?'intro':'contrats'):v==='matiere'||v==='niveau'?a:v;
 document.querySelectorAll('.v').forEach(x=>x.hidden=x.id!==v);sceneDe(v);document.querySelectorAll('.v[hidden] audio').forEach(x=>x.pause());
@@ -1198,7 +1202,7 @@ const lit=async()=>{try{return JSON.parse(await(await gh('/contents/ajouts.json'
 const enreg=async(f,msg)=>{const j=await lit();j.ajouts||=[];j.textes||={};f(j);await ecrit('ajouts.json',JSON.stringify(j,null,1),msg);AR=j.articles||{};fusR(j.rayons);fusN(j.niveaux);window.ADEL_MASQUES=j.masques||[];window.ADEL_CM=j.cartesMentales||{};window.ADEL_BLOCS=j.blocsPerso||[];window.ADEL_AJ_VIS=Array.isArray(j.ajoutsVisibles)?j.ajoutsVisibles:[];window.ADEL_AJ_MASQ=Array.isArray(j.ajoutsMasques)?j.ajoutsMasques:[];window.ADEL_COM=j.communaute||window.ADEL_COM_DEF;window.adelSyncComNav?.();recoit(j.ajouts.map(a=>({...a,texte:frais[a.id]||''})),j.textes,j.textesIndependants);window.adelApplBlocs?.();window.adelApplMasques?.();window.adelApplCM?.()};
 const frais={};
 const outils=()=>{if(!$('out'))document.body.insertAdjacentHTML('beforeend','<div class="outil" id="out"><a href="#gestion">Gérer le site</a><button id="bed">Modifier les textes</button><button id="bblk" hidden>+ Ajouter un bloc</button></div>');$('bed').onclick=()=>{const on=document.body.classList.toggle('edite');$('bed').textContent=on?'Terminer':'Modifier les textes';$('bblk').hidden=!on;$('bblk').onclick=()=>ouvreBloc();$('out').firstChild.textContent=on?'Touche un texte pour le changer':'Gérer le site'}};
-const entre=async()=>{const p=await(await gh('')).json();if(!p.permissions?.push){const e=new Error('droits');e.s=403;throw e}const j=await lit();db=1;proprio=true;etat='ok';AR=j.articles||{};fusR(j.rayons);fusN(j.niveaux);window.ADEL_MASQUES=j.masques||[];window.ADEL_CM=j.cartesMentales||{};window.ADEL_BLOCS=j.blocsPerso||[];window.ADEL_AJ_VIS=Array.isArray(j.ajoutsVisibles)?j.ajoutsVisibles:[];window.ADEL_AJ_MASQ=Array.isArray(j.ajoutsMasques)?j.ajoutsMasques:[];window.ADEL_COM=j.communaute||window.ADEL_COM_DEF;window.adelSyncComNav?.();recoit(j.ajouts||[],j.textes||{},j.textesIndependants||{});window.adelApplBlocs?.();window.adelApplMasques?.();window.adelApplCM?.();outils();rafr()};
+const entre=async()=>{const p=await(await gh('')).json();if(!p.permissions?.push){const e=new Error('droits');e.s=403;throw e}const j=await lit();db=1;proprio=true;etat='ok';$('gestion')?.classList.add('is-admin');AR=j.articles||{};fusR(j.rayons);fusN(j.niveaux);window.ADEL_MASQUES=j.masques||[];window.ADEL_CM=j.cartesMentales||{};window.ADEL_BLOCS=j.blocsPerso||[];window.ADEL_AJ_VIS=Array.isArray(j.ajoutsVisibles)?j.ajoutsVisibles:[];window.ADEL_AJ_MASQ=Array.isArray(j.ajoutsMasques)?j.ajoutsMasques:[];window.ADEL_COM=j.communaute||window.ADEL_COM_DEF;window.adelSyncComNav?.();recoit(j.ajouts||[],j.textes||{},j.textesIndependants||{});window.adelApplBlocs?.();window.adelApplMasques?.();window.adelApplCM?.();outils();rafr()};
 if(acces)entre().catch(e=>{etat=e.s===401?'cle':'erreur';rafr()});else etat='absent';
 const ouvreA=async(c,n)=>{const T=await brut(c),o=T.find(a=>a[0]===n),m=AR[c]?.[n];if(!o)return;const el=document.createElement('div');el.className='edi';el.innerHTML=`<div role="dialog" aria-modal="true" aria-label="Modifier cet article"><h2 style="font-size:24px">${E(CT[c].t)}${n==='texte'?'':', article '+nomA(n)}</h2><label for="eat">Titre de l'article (facultatif)</label><input type="text" id="eat" value="${E(m?.t??o[3])}"><label for="eax">Texte</label><textarea id="eax" style="min-height:240px"></textarea><label for="ean">Note sous l'article (facultatif)</label><input type="text" id="ean" value="${E(m?.n??o[2])}" placeholder="Exemple : modifié par la loi du…"><p class="aide" id="eam" aria-live="polite">Le PDF à télécharger et l'article expliqué gardent leur propre texte.</p><div class="row"><button class="btn f" id="eao">Enregistrer</button>${m?'<button id="ear">Remettre le texte d\'origine</button>':''}<button id="eaa">Annuler</button></div></div>`;document.body.append(el);$('eax').value=m?.x??o[1];$('eax').focus();
 const fin=async v=>{$('eam').textContent='Enregistrement…';try{await enreg(j=>{j.articles||={};const q=j.articles[c]||={};if(v)q[n]=v;else delete q[n];if(!Object.keys(q).length)delete j.articles[c]},`${CT[c].c}, article ${n}`);el.remove();route(true)}catch(e){$('eam').textContent="L'enregistrement n'a pas fonctionné. Vérifie ta connexion, puis réessaie."}};
@@ -1368,6 +1372,7 @@ document.addEventListener('click',e=>{
 
 let gNiv=null,gMat=null,gTyp=null,gRay=null,gEdit=null,gAj=null,gCas=null,gTexte=null,gExpl=null;
 function gestion(){
+$('gestion')?.classList.toggle('is-admin',!!proprio);
 const el=$('gcorps');
 if(!proprio){
  el.innerHTML=`<p>${etat==='cle'?'La clé enregistrée a été révoquée ou refusée.':etat==='erreur'?'La vérification n\'a pas abouti. Vérifie ta connexion, puis réessaie.':'Connecte-toi avec ton identifiant et ta clé GitHub pour ajouter des documents, modifier les textes ou gérer les niveaux.'}</p><label for="gd">Dépôt (propriétaire/nom)</label><input type="text" id="gd" value="${acces?.d||'adeletudiants-svg/adel'}"><label for="gk">Clé (fine-grained token, lecture et écriture sur Contents)</label><input type="password" id="gk" autocomplete="off"><div class="row"><button class="btn f" id="go">Connexion</button></div><p class="aide" id="gm" aria-live="polite"></p>`;
@@ -1620,16 +1625,38 @@ const COM_CATS=[
 ];
 const comCatLabel=k=>(COM_CATS.find(c=>c[0]===k)||['',k])[1];
 window.adelSyncComNav=function(){
-  const nav=document.querySelector('header nav');if(!nav)return;
-  const old=nav.querySelector('a[href="#communaute"]');
-  const show=!!window.ADEL_COM?.visible;
-  if(show&&!old){
-    const a=document.createElement('a');a.href='#communaute';a.textContent='Communauté';
-    const ref=nav.querySelector('a[href="#apropos"]');
-    if(ref)nav.insertBefore(a,ref);else nav.append(a);
-    if(location.hash==='#communaute')a.setAttribute('aria-current','page');
-  }else if(!show&&old){
-    old.remove();
+  const C=window.ADEL_COM||window.ADEL_COM_DEF;
+  const show=!!C?.visible;
+  const nav=document.querySelector('header nav');
+  if(nav){
+    const old=nav.querySelector('a[href="#communaute"]');
+    if(show&&!old){
+      const a=document.createElement('a');a.href='#communaute';a.textContent='Communauté';
+      const ref=nav.querySelector('a[href="#apropos"]');
+      if(ref)nav.insertBefore(a,ref);else nav.append(a);
+      if(location.hash==='#communaute')a.setAttribute('aria-current','page');
+    }else if(!show&&old){old.remove()}
+  }
+  const heroActs=document.querySelector('.hero .acts');
+  if(heroActs){
+    const hb=heroActs.querySelector('[data-hero-com]');
+    if(show&&!hb){
+      const a=document.createElement('a');a.className='btn';a.href='#communaute';a.dataset.heroCom='';a.textContent='Communauté';
+      heroActs.append(a);
+    }else if(!show&&hb){hb.remove()}
+  }
+  const hc=$('home-com');
+  if(hc){
+    hc.hidden=!show;
+    if(show){
+      const posts=(Array.isArray(C.posts)?C.posts:[]).slice(0,3);
+      const waOk=C.whatsappChaine&&/^https?:\/\//i.test(C.whatsappChaine);
+      const inner=hc.firstElementChild;
+      inner.innerHTML=`<h2>${E(C.titre||'Communauté')}</h2><p style="margin:6px 0 18px;font-size:18px">${E(C.chapeau||'Actualité juridique, cours de renforcement et opportunités.')}</p>`
+        +(waOk?`<div class="com-wa-card" style="margin-bottom:18px"><div><b>Chaîne WhatsApp ADeL</b><span>Alertes d’examens, cours de renforcement et veille juridique.</span></div><a class="com-wa-btn" href="${E(C.whatsappChaine)}" target="_blank" rel="noopener">Rejoindre</a></div>`:'')
+        +(posts.length?`<div class="com-grid" style="margin-bottom:18px">${posts.map(p=>`<article class="com-card"><div class="com-meta"><span class="com-badge" data-cat="${E(p.cat||'veille')}">${E(comCatLabel(p.cat||'veille'))}</span>${p.date?`<span>${E(p.date)}</span>`:''}${p.prix?`<span class="com-price">${E(p.prix)}</span>`:''}</div><h3>${E(p.titre||'')}</h3></article>`).join('')}</div>`:'')
+        +`<a class="btn f" href="#communaute">Ouvrir la page Communauté</a>`;
+    }
   }
 };
 let comFiltre='tout';

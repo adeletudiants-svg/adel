@@ -713,7 +713,7 @@
        ]
       ],
       [
-       "Son critère",
+       "Son critère distinctif",
        [
         "La sanction par l’État",
         "Civile, pénale ou administrative"
@@ -724,10 +724,11 @@
        [
         "Morale : sanction de la conscience",
         "Religion : sanction de la foi",
-        "République laïque (Constitution, art. 1er)"
+        "Point d’attention: République laïque (Constitution, art. 1er)"
        ]
       ]
-     ]
+     ],
+     "#2456e6"
     ],
     [
      "Les branches",
@@ -735,28 +736,29 @@
       [
        "Droit public",
        [
-        "Droit constitutionnel ",
-        "Droit administratif ",
+        "Droit constitutionnel",
+        "Droit administratif",
         "Droit international public"
        ]
       ],
       [
        "Droit privé",
        [
-        "Droit de la famille ",
-        "Droit commercial ",
+        "Droit de la famille",
+        "Droit commercial",
         "Droit du travail"
        ]
       ],
       [
        "Mixte",
        [
-        "Droit pénal ",
+        "Droit pénal",
         "Droit fiscal",
-        "Droit du numérique "
+        "Droit du numérique"
        ]
       ]
-     ]
+     ],
+     "#d9048e"
     ],
     [
      "Les sources nationales",
@@ -783,7 +785,8 @@
         "Décrets, arrêtés"
        ]
       ]
-     ]
+     ],
+     "#00804a"
     ],
     [
      "Les sources internationales",
@@ -804,14 +807,15 @@
        ]
       ],
       [
-       "UEMOA",
+       "UEMOA et CEDEAO",
        [
         "Intégration économique et monétaire",
         "Règlement : effet direct",
         "Directive : à transposer"
        ]
       ]
-     ]
+     ],
+     "#d14b00"
     ],
     [
      "Les juridictions",
@@ -843,8 +847,18 @@
         "Lois et engagements internationaux",
         "Élections nationales"
        ]
+      ],
+      [
+       "CCJA",
+       [
+        "Juridiction de l’OHADA",
+        "Juge les faits et le droit",
+        "Compétent sur les textes de l’OHADA",
+        "Possibilité de formation arbitrale"
+       ]
       ]
-     ]
+     ],
+     "#7b2ff2"
     ],
     [
      "La preuve",
@@ -867,10 +881,11 @@
        "Acte ou fait ?",
        [
         "Fait : preuve par tous moyens (art. 13)",
-        "Convention de plus de 20 000 francs : un écrit (art. 14)"
+        "Convention de plus de 20 000 francs ou autre acte : un écrit (art. 14)"
        ]
       ]
-     ]
+     ],
+     "#0a7690"
     ],
     [
      "Application et interprétation",
@@ -879,7 +894,7 @@
        "Dans le temps et l’espace",
        [
         "Non-rétroactivité (sauf in mitius)",
-        "Survie de la loi ancienne (contrats)",
+        "Survie de la loi ancienne (contrats), lois pénales plus douces, lois interprétatives et lois expressément rétroactives",
         "Territorialité et conflits de lois"
        ]
       ],
@@ -891,7 +906,8 @@
         "Doctrine"
        ]
       ]
-     ]
+     ],
+     "#2456e6"
     ],
     [
      "Droits subjectifs et procès",
@@ -912,7 +928,8 @@
         "Actes vs faits juridiques (COCC)"
        ]
       ]
-     ]
+     ],
+     "#d9048e"
     ]
    ]
   ]

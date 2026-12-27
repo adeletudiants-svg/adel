@@ -386,8 +386,18 @@ header nav a[aria-current]{background:var(--k);color:#fff;font-weight:700}
   .cm:not(.plein) .toile{pointer-events:none}
   .cm-open-btn{display:inline-flex!important}
 }
-.cm-open-btn{display:none;position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;align-items:center;gap:8px;padding:10px 18px;border:2px solid #14121f;border-radius:99px;background:#ffe600;color:#14121f;font:800 14.5px/1.1 Archivo,sans-serif;box-shadow:0 6px 18px #14121f33;cursor:pointer}
+.cm-open-btn{display:none;position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;align-items:center;gap:8px;padding:10px 18px;border:2px solid #14121f;border-radius:99px;background:#ffe600;color:#14121f;font:800 14.5px/1.1 Archivo,sans-serif;box-shadow:0 6px 18px #14121f33;cursor:pointer;white-space:nowrap}
 .cm.plein .cm-open-btn{display:none!important}
+@media(pointer:coarse){
+  .cm:not(.plein){touch-action:pan-y!important;cursor:default}
+  .cm:not(.plein) .toile{pointer-events:none}
+  .cm:not(.plein) .cmb{display:none!important}
+  .cm:not(.plein) .cm-open-btn{display:inline-flex!important}
+}
+.cm.plein .cmb [data-z=p]{background:#14121f!important;color:#ffe600!important;border-color:#14121f!important;font-weight:800}
+.cm.plein{touch-action:none!important}
+.cm-rot-tip{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:4;max-width:calc(100% - 28px);padding:9px 14px;border-radius:99px;background:#14121f;color:#ffe600;border:2px solid #ffe600;font:700 13.5px/1.25 "Atkinson Hyperlegible",sans-serif;text-align:center;box-shadow:0 6px 18px #00000044;cursor:pointer;display:none}
+.cm.plein .cm-rot-tip.show{display:block}
 input[type=search],select{font:17px "Atkinson Hyperlegible",sans-serif;min-height:48px;padding:10px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}input[type=search]{flex:1 1 260px}
 </style>
 <section class="acc cours-home" aria-labelledby="t-cours-home"><div class="w"><h2 id="t-cours-home">Les cours et la méthodologie</h2><p>Choisis ta promotion pour accéder aux fiches, flashcards, quiz, cas pratiques et à la méthodologie générale.</p></div><div class="pans" id="pans1"></div></section>
@@ -935,7 +945,7 @@ const COU=['#2456e6','#d9048e','#00804a','#d14b00','#7b2ff2','#0a7690'];
 function fete(n){const b=document.createElement('div');b.className='cfb';b.innerHTML=Array.from({length:n},()=>`<i style="left:${Math.random()*100}%;background:${['#ffe600','#db1420','#2456e6','#00a35c','#d9048e','#ff8a00'][Math.random()*6|0]};--x:${(Math.random()*240-120)|0}px;--r:${(Math.random()*1400-700)|0}deg;animation-duration:${(1.8+Math.random()*2).toFixed(2)}s;animation-delay:${(Math.random()*.7).toFixed(2)}s"></i>`).join('');document.body.append(b);setTimeout(()=>b.remove(),4800)}
 let ferme=new Set(),cle='',vueC=null,finC=null;
 function carteM(R){if(cle!==R[0]){cle=R[0];const savedCm=resOf(m).cm;ferme=Array.isArray(savedCm)?new Set(savedCm):new Set(['r',...R[1].flatMap((b,i)=>[''+i,...b[1].map((_,j)=>i+'.'+j)])]);vueC=null}
-$('corps').innerHTML=`<div class="cml"><div class="cm" id="cm"><div class="cmb"><button data-z="1.25" aria-label="Agrandir">+</button><button data-z=".8" aria-label="Réduire">−</button><button class="lg" data-z="d">Tout déplier</button><button class="lg" data-z="p">Plein écran</button></div><button type="button" class="cm-open-btn" data-z="p">Explorer en plein écran</button><div class="toile" id="toile"></div></div></div><p class="cma">Touche le titre du cours pour commencer, puis chaque bulle pour développer ou replier. Fais glisser la carte pour te déplacer.</p>`;
+$('corps').innerHTML=`<div class="cml"><div class="cm" id="cm"><div class="cmb"><button data-z="1.25" aria-label="Agrandir">+</button><button data-z=".8" aria-label="Réduire">−</button><button class="lg" data-z="d">Tout déplier</button><button class="lg" data-z="p">Plein écran</button></div><button type="button" class="cm-open-btn" data-z="p">Explorer en plein écran</button><div class="cm-rot-tip" id="cm-rot-tip" role="status">Astuce : tourne ton téléphone en paysage pour mieux explorer</div><div class="toile" id="toile"></div></div></div><p class="cma">Touche le titre du cours pour commencer, puis chaque bulle pour développer ou replier. Fais glisser la carte pour te déplacer.</p>`;
 const cm=$('cm'),t=$('toile');
 const dessine=()=>{const H=[],nb=t=>t.replace(/art\. /g,'art.\u00a0'),nd=(cls,x,i)=>`<${cls!=='f'?'button':'div'} class="nd ${cls}${ferme.has(i)?' plie':''}" data-n="${i}" ${x.c?`data-c="${x.c}" aria-expanded="${!ferme.has(i)}"`:''} style="--t:${x.k||''}">${nb(x.t)}</${cls!=='f'?'button':'div'}>`;
 H.push(nd('n0',{t:R[0],c:R[1].length},'r'));const RR=ferme.has('r')?[]:R[1];RR.forEach((b,i)=>{const k=b[2]||COU[i%6];H.push(nd('b1',{t:b[0],k,c:b[1].length},''+i));if(!ferme.has(''+i))b[1].forEach((s,j)=>{H.push(nd('b2',{t:s[0],k,c:s[1].length},i+'.'+j));if(!ferme.has(i+'.'+j))s[1].forEach((f,q)=>H.push(nd('f',{t:f,k},i+'.'+j+'.'+q)))})});
@@ -951,13 +961,79 @@ let B=dessine(),v=vueC;const app=()=>{t.style.transform=`translate(${v.x}px,${v.
 const lib=()=>{const x=cm.querySelector('[data-z=d]');if(x)x.textContent=ferme.size?'Tout déplier':'Tout replier'};
 const cadre=i=>{const L=[...t.querySelectorAll('.nd')].filter(n=>i==='r'?!n.classList.contains('f'):n.dataset.n===i||n.dataset.n.startsWith(i+'.')||n.dataset.n==='r'&&cm.clientWidth>=700);const X=L.map(n=>[n.offsetLeft,n.offsetTop,n.offsetLeft+n.offsetWidth,n.offsetTop+n.offsetHeight]),x0=Math.min(...X.map(q=>q[0])),y0=Math.min(...X.map(q=>q[1]))-(i==='r'?90:0),x1=Math.max(...X.map(q=>q[2])),y1=Math.max(...X.map(q=>q[3])),w=cm.clientWidth,h=cm.clientHeight-70,z=Math.max(.42,Math.min((w-28)/(x1-x0),(h-24)/(y1-y0),1.05));t.style.transition='transform .35s';v={z,x:w/2-z*(x0+x1)/2,y:70+h/2-z*(y0+y1)/2};app();setTimeout(()=>t.style.transition='',380)};
 if(v)app();else tout();lib();
-const PT=new Map();let bouge=0;cm.onpointerdown=e=>{if(e.target.closest('.cmb,.cm-open-btn'))return;if(matchMedia('(max-width:760px)').matches&&!cm.classList.contains('plein'))return;PT.set(e.pointerId,[e.clientX,e.clientY]);bouge=0};
-cm.onpointermove=e=>{const p=PT.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1],r=cm.getBoundingClientRect();if(PT.size===1){bouge+=Math.abs(dx)+Math.abs(dy);v={...v,x:v.x+dx,y:v.y+dy};if(bouge>6&&!cm.hasPointerCapture(e.pointerId))cm.setPointerCapture(e.pointerId);app()}else{const o=[...PT].find(q=>q[0]!==e.pointerId)[1],d0=Math.hypot(p[0]-o[0],p[1]-o[1]),d1=Math.hypot(e.clientX-o[0],e.clientY-o[1]);bouge=99;if(d0>0)zoom(d1/d0,(e.clientX+o[0])/2-r.left,(e.clientY+o[1])/2-r.top)}PT.set(e.pointerId,[e.clientX,e.clientY])};
-cm.onpointerup=cm.onpointercancel=e=>PT.delete(e.pointerId);
+const isTouch=()=>matchMedia('(pointer:coarse)').matches;
+const rotTip=cm.querySelector('#cm-rot-tip');
+let rotDismissed=false;
+const majRotTip=()=>{if(!rotTip)return;const show=cm.classList.contains('plein')&&isTouch()&&!rotDismissed&&innerHeight>innerWidth;rotTip.classList.toggle('show',show)};
+if(rotTip)rotTip.onclick=()=>{rotDismissed=true;majRotTip()};
+const PT=new Map();let bouge=0,lastPinch=null;
+const resetPT=()=>{PT.clear();lastPinch=null};
+const previewLocked=()=>isTouch()&&!cm.classList.contains('plein');
+cm.onpointerdown=e=>{
+  if(e.target.closest('.cmb,.cm-open-btn,.cm-rot-tip'))return;
+  if(previewLocked())return;
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  if(PT.size>=2)return;
+  PT.set(e.pointerId,[e.clientX,e.clientY]);
+  if(PT.size===1){bouge=0;lastPinch=null}
+  else if(PT.size===2){const pts=[...PT.values()];lastPinch=Math.hypot(pts[0][0]-pts[1][0],pts[0][1]-pts[1][1]);bouge=99}
+};
+cm.onpointermove=e=>{
+  const p=PT.get(e.pointerId);if(!p)return;
+  if(previewLocked()){resetPT();return}
+  const dx=e.clientX-p[0],dy=e.clientY-p[1];
+  PT.set(e.pointerId,[e.clientX,e.clientY]);
+  if(PT.size===1){
+    bouge+=Math.abs(dx)+Math.abs(dy);
+    v={...v,x:v.x+dx,y:v.y+dy};
+    if(bouge>6&&!cm.hasPointerCapture?.(e.pointerId)){try{cm.setPointerCapture(e.pointerId)}catch(_){}}
+    app();
+  }else if(PT.size===2){
+    const pts=[...PT.values()],r=cm.getBoundingClientRect();
+    const d=Math.hypot(pts[0][0]-pts[1][0],pts[0][1]-pts[1][1]);
+    const mx=(pts[0][0]+pts[1][0])/2-r.left,my=(pts[0][1]+pts[1][1])/2-r.top;
+    bouge=99;
+    if(lastPinch&&lastPinch>10&&d>10)zoom(d/lastPinch,mx,my);
+    lastPinch=d;
+  }
+};
+const upPT=e=>{PT.delete(e.pointerId);if(PT.size<2)lastPinch=null};
+cm.onpointerup=cm.onpointercancel=cm.onlostpointercapture=upPT;
 cm.onwheel=e=>{if(!e.ctrlKey&&!cm.classList.contains('plein'))return;e.preventDefault();const r=cm.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0022),e.clientX-r.left,e.clientY-r.top)};
-cm.onclick=e=>{const z=e.target.closest('[data-z]');if(z){const k=z.dataset.z;if(k==='p'){const on=cm.classList.toggle('plein');z.textContent=on?'Fermer':'Plein écran';document.body.style.overflow=on?'hidden':'';tout()}else if(k==='d'){if(ferme.size)ferme.clear();else ferme=new Set(['r',...R[1].flatMap((b,i)=>[''+i,...b[1].map((_,j)=>i+'.'+j)])]);saveCmRes();B=dessine();tout();lib()}else zoom(+k,cm.clientWidth/2,cm.clientHeight/2);return}
-const n=e.target.closest('button.nd');if(n&&bouge<=6&&!document.body.classList.contains('edite')){const i=n.dataset.n;ferme.has(i)?ferme.delete(i):ferme.add(i);saveCmRes();B=dessine();const m=t.querySelector(`[data-n="${i}"]`);lib();if(cm.clientWidth>=700&&(cm.clientHeight-86)/(B.h1-B.h0)>.5)tout(1);else cadre(i);m.focus({preventScroll:true})}};
-finC?.();document.fonts?.ready.then(()=>{if(document.contains(cm)&&!bouge){B=dessine();if(cm.clientWidth>=700)tout()}});const re=()=>{if(document.contains(cm)&&cm.clientWidth)tout()};addEventListener('resize',re);const esc=e=>{if(e.key==='Escape'&&cm.classList.contains('plein'))cm.querySelector('[data-z=p]').click()};addEventListener('keydown',esc);finC=()=>{removeEventListener('resize',re);removeEventListener('keydown',esc);document.body.style.overflow=''}}
+cm.onclick=e=>{
+  const z=e.target.closest('[data-z]');
+  if(z){
+    const k=z.dataset.z;
+    if(k==='p'){
+      resetPT();
+      const on=cm.classList.toggle('plein');
+      const topBtn=cm.querySelector('.cmb [data-z=p]');
+      if(topBtn)topBtn.textContent=on?'Retour':'Plein écran';const openBtn=cm.querySelector('.cm-open-btn');if(openBtn)openBtn.textContent='Explorer en plein écran';
+      document.body.style.overflow=on?'hidden':'';
+      if(on)rotDismissed=false;
+      majRotTip();
+      tout();
+    }else if(k==='d'){
+      if(ferme.size)ferme.clear();else ferme=new Set(['r',...R[1].flatMap((b,i)=>[''+i,...b[1].map((_,j)=>i+'.'+j)])]);
+      saveCmRes();B=dessine();tout();lib();
+    }else zoom(+k,cm.clientWidth/2,cm.clientHeight/2);
+    return;
+  }
+  const n=e.target.closest('button.nd');
+  if(n&&bouge<=6&&!document.body.classList.contains('edite')&&!previewLocked()){
+    const i=n.dataset.n;ferme.has(i)?ferme.delete(i):ferme.add(i);saveCmRes();B=dessine();const m=t.querySelector(`[data-n="${i}"]`);lib();
+    if(cm.clientWidth>=700&&(cm.clientHeight-86)/(B.h1-B.h0)>.5)tout(1);else cadre(i);
+    m.focus({preventScroll:true});
+  }
+};
+finC?.();
+document.fonts?.ready.then(()=>{if(document.contains(cm)&&!bouge){B=dessine();if(cm.clientWidth>=700)tout()}});
+const re=()=>{resetPT();majRotTip();if(document.contains(cm)&&cm.clientWidth)tout()};
+const vis=()=>{if(document.hidden)resetPT()};
+addEventListener('resize',re);addEventListener('orientationchange',re);document.addEventListener('visibilitychange',vis);
+const esc=e=>{if(e.key==='Escape'&&cm.classList.contains('plein'))cm.querySelector('.cmb [data-z=p]')?.click()};
+addEventListener('keydown',esc);
+finC=()=>{removeEventListener('resize',re);removeEventListener('orientationchange',re);document.removeEventListener('visibilitychange',vis);removeEventListener('keydown',esc);document.body.style.overflow=''}}
 const NV=[[1,'Les bases','Les définitions et les règles à connaître.'],[2,'Approfondir','Des situations courtes à résoudre.'],[3,'Aller plus loin','Des points précis, parfois absents des fiches.'],[4,'Texte en main','Reconnaître un article du COCC à sa lecture.'],[0,'Tout mélanger','Dix questions prises dans tous les niveaux.']];let nivQ=null;
 const banq=n=>D[m].quiz.filter(q=>!n||(q[3]||1)===n).map(q=>({q:q[0],r:q[1][0],o:q[1],e:q[2],n:q[3]||1})),su1=l=>l.filter(x=>S.q[clq(x)]===1).length;
 function newQz(){if(nivQ==null){qz=null;return}const rg=x=>S.q[clq(x)]==null?0:S.q[clq(x)]===0?1:2;const l=mix(banq(nivQ)).sort((a,b)=>rg(a)-rg(b)).slice(0,10);qz={l:mix(l).map(x=>({...x,o:mix(x.o)})),i:0,s:0,c:null,sel:null,ko:[]}}
@@ -1625,7 +1701,7 @@ const lancePaillettes=zone=>{if(!zone||matchMedia('(prefers-reduced-motion:reduc
 const avatar=p=>{let n=0;for(const c of p)n=(n*31+c.charCodeAt(0))%360;return `<i class="av-j" style="background:hsl(${n} 60% 35%)">${E([...p][0].toUpperCase())}</i>`};
 function classement(){espace('classement')}
 /* === Dernière mise à jour affichée dans Paramètres (changer version pour rallumer le point rouge) === */
-const ADEL_MAJ={version:'2026-12-27-ux',texte:'Améliorations : partage WhatsApp avec aperçu, mode hors ligne visible, invitation d’un ami et lecture mobile affinée.'};
+const ADEL_MAJ={version:'2026-12-27-partage',texte:'Nouveau : tu peux maintenant partager ADeL sur WhatsApp et inviter un ami directement depuis les paramètres.'};
 window.ADEL_MAJ=ADEL_MAJ;
 const moisActuel=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
 const majBadges=()=>{

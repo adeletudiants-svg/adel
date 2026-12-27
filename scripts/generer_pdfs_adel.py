@@ -127,7 +127,8 @@ _KNOWN_NOISE_LINE_RE = re.compile(
     r"^source\s*:\s*(?:https?://|www\.|journal\s+officiel|droit[-‐]afrique)|"
     r"^document\s+(?:g[ée]n[ée]r[ée]|mis\s+[àa]\s+jour)\s+par\b|"
     r"^(?:reproduction\s+interdite|tous\s+droits\s+r[ée]serv[ée]s)\b|"
-    r"^©\s*\d{4}"
+    r"(?:copyright\s*)?©\s*\d{4}|"
+    r"^cf\.?\s+loi\s+n[°o]?\s*[\d/\-\s]+du\b"
     r")",
     re.I,
 )
@@ -165,6 +166,19 @@ def is_noise_line(line: str, repeated_sigs: set[str] | None = None) -> bool:
     if len(st) <= 90 and re.match(r"^(?:journal\s+officiel|j\.?o\.?)\b", st, re.I) and re.search(r"\b(?:page|p\.|n°|\d{1,4}$)", st, re.I):
         return True
     if repeated_sigs and 3 <= len(st) <= 115 and _norm_margin_sig(st) in repeated_sigs:
+        return True
+    # Ligne de bruit OCR pur : quasi aucun caractère alphanumérique (ex: '~ ~', '","', ';.. ~ ~..')
+    alnum = sum(ch.isalnum() for ch in st)
+    if alnum == 0:
+        return True
+    if len(st) <= 3 and not st.isdigit() and not re.match(r"^[a-zA-Zà-ÿ]\)$", st):
+        # ex: '. f', 't', 'I'
+        if re.search(r"[^a-zA-Z0-9à-ÿÀ-Þ]", st) or len(st) == 1:
+            return True
+    if len(st) >= 5 and (alnum / len(st)) < 0.45:
+        return True
+    # Suite de tildes/astérisques typique d'un scan abîmé
+    if st.count("~") >= 2 or st.count("*") >= 3:
         return True
     return False
 
@@ -251,6 +265,15 @@ def _should_start_new_paragraph(prev_line: str, cur_line: str) -> bool:
     return False
 
 
+
+def format_article_heading_or_lead(st: str) -> str:
+    """Met en gras uniquement 'Article XX. -' et laisse le corps du texte normal et justifié."""
+    m = re.match(r"^((?:Art(?:icle)?\.?)\s*(?:premier|1er|\d+[A-Za-z0-9\-.]*)(?:\s*[.:\-–—]+)*)\s*(.*)$", st, re.I)
+    if m and m.group(2).strip():
+        head, body = clean_typo(m.group(1)), clean_typo(m.group(2))
+        return f'<p class="art-lead" style="margin-top:3.8mm;text-align:justify;hyphens:auto"><strong>{head}</strong> {body}</p>'
+    return f'<h2 class="art-title">{clean_typo(st)}</h2>'
+
 def reflow_lines_to_blocks(raw_lines: list[str]) -> list[dict[str, str]]:
     """Reconstitue des paragraphes complets, justifiables, et des titres propres à partir de lignes brutes."""
     blocks: list[dict[str, str]] = []
@@ -278,7 +301,8 @@ def reflow_lines_to_blocks(raw_lines: list[str]) -> list[dict[str, str]]:
             continue
         if _HEADING_H2_RE.match(st) and len(st) <= 160:
             flush()
-            blocks.append({"kind": "h2", "text": st})
+            buf_kind = "h2"
+            buf = st
             continue
         bm = re.match(r"^[•\-•]\s+(.+)$", st)
         if bm:
@@ -959,7 +983,7 @@ def render_external_text_file(txt_path: Path, logo_svg: str, update_date: str, c
             body_parts.append(f'<h1 class="bloc-title" id="{anchor}" style="font-size:12pt;border-bottom:1pt solid #14121f;margin-top:6mm">{clean_typo(st)}</h1>')
         elif kind == "h2":
             close_ul()
-            body_parts.append(f'<h2 class="art-title">{clean_typo(st)}</h2>')
+            body_parts.append(format_article_heading_or_lead(st))
         elif kind == "li":
             if not in_ul:
                 body_parts.append("<ul>")

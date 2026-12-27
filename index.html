@@ -345,12 +345,34 @@ header nav a[aria-current]{background:var(--k);color:#fff;font-weight:700}
 <div class="leaf-hint"><small>Touche un passage pour mettre en pause</small><span class="leaf-dots" id="hero-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span></div></div></div></div></section>
 
 <style>
-.pans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.pan{background:var(--c);color:var(--ct);padding:clamp(32px,4vw,56px) clamp(16px,3vw,40px);display:flex;flex-direction:column;gap:12px;align-items:start}
-.pan h2{font-size:clamp(28px,3vw,36px)}.pan ul{list-style:none;margin:10px 0 18px;padding:0;width:100%}.pan li{padding:10px 0;border-bottom:1px solid light-dark(#14121f33,#ffffff40)}.pan li a{color:inherit;font-weight:700}.pan li small{display:block;font-size:15px;color:var(--soft)}.pan .btn{margin-top:auto}
-@media(min-width:1200px){.pans .pan:first-child{padding-left:calc((100vw - 1120px)/2)}.pans .pan:last-child{padding-right:calc((100vw - 1120px)/2)}}
-@media(max-width:820px){.pans{grid-template-columns:minmax(0,1fr)}}
-.cher{padding-block:clamp(40px,6vw,76px)}.cher p{margin:10px 0 20px}.ch{display:flex;flex-wrap:wrap;gap:10px;max-width:760px}
+.pans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1120px;margin-inline:auto;padding:0 clamp(16px,3vw,24px) clamp(32px,4vw,52px)}
+.pan{background:var(--c);color:var(--ct);padding:clamp(24px,3vw,34px);border-radius:20px;border:2px solid light-dark(#14121f18,#ffffff22);box-shadow:0 8px 24px light-dark(#14121f0d,#00000033);display:flex;flex-direction:column;gap:12px;align-items:start;transition:transform .18s ease,box-shadow .18s ease}
+.pan:hover{transform:translateY(-2px);box-shadow:0 12px 28px light-dark(#14121f18,#00000044)}
+.pan h2{font-size:clamp(24px,2.5vw,30px)}.pan ul{list-style:none;margin:8px 0 16px;padding:0;width:100%}.pan li{padding:10px 0;border-bottom:1px solid light-dark(#14121f22,#ffffff33)}.pan li:last-child{border-bottom:0}.pan li a{color:inherit;font-weight:700}.pan li small{display:block;font-size:15px;color:var(--soft)}.pan .btn{margin-top:auto}
+@media(max-width:860px){.pans{grid-template-columns:minmax(0,1fr);gap:14px}}
+/* Cadres modernes pour Bibliothèque, Chercher, Méthodologie et Cours */
+.cours-home{background:light-dark(#f8f7fc,#161321);padding-bottom:clamp(28px,4vw,44px)}
+.acc.t1 .ryl{background:light-dark(#fff,#1e1a2c);border:2px solid light-dark(#14121f18,#ffffff22);border-radius:20px;padding:8px clamp(16px,2.5vw,26px);box-shadow:0 8px 24px light-dark(#14121f0d,#00000033);margin-bottom:22px}
+.acc.t1 .ryl li:last-child a{border-bottom:0}
+.cher{padding-block:clamp(40px,6vw,72px);background:light-dark(#f8f7fc,#161321)}
+.cher>.w{background:light-dark(#fff,#1f1b2f);border:2px solid light-dark(#14121f18,#ffffff22);border-radius:22px;padding:clamp(24px,4vw,42px);box-shadow:0 10px 28px light-dark(#14121f0d,#00000033)}
+.cher p{margin:10px 0 20px}.ch{display:flex;flex-wrap:wrap;gap:10px;max-width:760px}
+/* Boutons unifiés dans une matière déroulée */
+.mat-btns{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px;margin:10px 0 6px}
+.mat-btn{display:flex;align-items:center;gap:10px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);text-decoration:none;font-weight:700;min-height:52px;transition:border-color .16s ease,transform .14s ease,box-shadow .16s ease}
+.mat-btn:hover{border-color:var(--link);transform:translateY(-1px);box-shadow:0 4px 12px light-dark(#14121f0f,#00000033)}
+.mat-btn .mb-t{flex:1 1 auto;min-width:0;font-size:15.5px;line-height:1.25}
+.mat-btn .mb-c{flex:none;background:light-dark(#f0edf7,#2b263d);color:var(--ink);border-radius:99px;padding:3px 10px;font:700 13px/1.2 "Atkinson Hyperlegible",sans-serif}
+/* Méthodologie générale : accordéons encadrés */
+#meth{display:grid;gap:14px}
+#meth details.fiche{border:2px solid var(--line);border-radius:16px;padding:4px clamp(14px,2.5vw,24px);background:var(--bg);box-shadow:0 4px 14px light-dark(#14121f08,#00000028)}
+#meth details.fiche[open]{border-color:var(--link)}
+/* Mode concentration sur Quiz, Flashcards, Cas pratique, Carte mentale : en-tête compact */
+#matiere.is-focus .top{padding-top:14px}
+#matiere.is-focus #mc,#matiere.is-focus .scn{display:none!important}
+#matiere.is-focus .av2{min-height:0!important;padding-bottom:10px!important}
+#matiere.is-focus #mt{font-size:clamp(22px,2.8vw,30px);margin:4px 0 0}
+#matiere.is-focus .body{padding-block:18px 56px}
 input[type=search],select{font:17px "Atkinson Hyperlegible",sans-serif;min-height:48px;padding:10px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}input[type=search]{flex:1 1 260px}
 </style>
 <section class="acc cours-home" aria-labelledby="t-cours-home"><div class="w"><h2 id="t-cours-home">Les cours et la méthodologie</h2><p>Choisis ta promotion pour accéder aux fiches, flashcards, quiz, cas pratiques et à la méthodologie générale.</p></div><div class="pans" id="pans1"></div></section>
@@ -769,7 +791,7 @@ function blocMat(k){
     return `<div class="adel-fold--disabled" aria-disabled="true"><b>${E(d?.titre||k)}</b><em>En préparation</em></div>`;
   }
   const resume=stats.map(s=>s[3]).join(' · ');
-  return `<details class="adel-fold"><summary><b>${E(d.titre)}</b><small>${E(resume)}</small></summary><div data-adel-fold-content>${d.chapeau?`<p style="margin:8px 0 14px">${d.chapeau}</p>`:''}<ul class="ls">${stats.map(([slug,label,count])=>`<li><a href="#${k}-${slug}">${pas(TB[slug])}<b>${label}</b><span>${count}</span></a></li>`).join('')}</ul><p style="margin-top:14px"><a class="btn f" href="#${k}">Ouvrir le cours</a></p></div></details>`;
+  return `<details class="adel-fold"><summary><b>${E(d.titre)}</b><small>${E(resume)}</small></summary><div data-adel-fold-content>${d.chapeau?`<p style="margin:8px 0 14px">${d.chapeau}</p>`:''}<div class="mat-btns">${stats.map(([slug,label,count])=>`<a class="mat-btn" href="#${k}-${slug}">${pas(TB[slug])}<span class="mb-t">${label}</span><span class="mb-c">${count}</span></a>`).join('')}</div><p style="margin-top:14px"><a class="btn f" href="#${k}">Ouvrir le cours</a></p></div></details>`;
 }
 
 function niveau(l){
@@ -938,7 +960,7 @@ $('corps').innerHTML=`<div class="fc q"><div class="q-top"><div class="bar" styl
 let casI=0;const casL=()=>{const d=D[m];return d.cas_pratiques?.length?d.cas_pratiques:d.cas?[d.cas]:[]},casC=()=>casL()[casI]||casL()[0];
 function drawCas(){const L=casL(),c=casC(),supp=typeof AJ!=='undefined'?AJ.filter(a=>a.type==='cas'&&a.matiere&&plat(a.matiere)===plat(D[m].titre)):[];$('corps').innerHTML=`<div style="max-width:820px">${L.length>1?`<div class="row" style="flex-wrap:wrap;margin-bottom:18px">${L.map((x,i)=>`<button${i===casI?' class="btn f"':''} data-cas="${i}" aria-pressed="${i===casI}" title="${x.titre}">Cas ${i+1}</button>`).join('')}</div>`:''}<h2 style="margin-bottom:18px">${c.titre}</h2><div class="en"><p>${c.enonce}</p><p><b>${c.question}</b></p></div><p style="margin:18px 0">Rédige d'abord ta réponse sur une feuille, puis découvre le corrigé étape par étape.</p>${c.etapes.slice(0,vus-1).map(e=>`<div class="st"><h3>${e[0]}</h3><p>${e[1]}</p></div>`).join('')}<div class="row">${vus<=c.etapes.length?`<button class="btn f" data-a="etape">${vus===1?'Voir la première étape':'Étape suivante : '+c.etapes[vus-1][0].toLowerCase()}</button><button data-a="toutes">Tout afficher</button>`:'<button data-a="cacher">Masquer le corrigé</button>'}</div>${supp.length?`<section class="st" style="margin-top:38px"><h2>Autres cas pratiques</h2><ul class="ls">${supp.map(a=>`<li><a href="#doc-${E(a.id)}"><b>${E(a.titre)}</b><span>${E(a.desc||'Cas pratique corrigé')}</span></a></li>`).join('')}</ul></section>`:''}</div>`}
 
-function draw(){const d=D[m];setTimeout(ecoute);$('mt').textContent=d.titre;$('mc').textContent=d.chapeau;const lv=MAT[m]?.[1]||(m==='intro'?'l1':'l2');$('mfil').innerHTML=`<a href="#cours">Cours</a><span><a href="#${lv}">${LV[lv][0]}</a></span>`;
+function draw(){const d=D[m];$('matiere').classList.toggle('is-focus',tab!=='fiches');setTimeout(ecoute);$('mt').textContent=d.titre;$('mc').textContent=d.chapeau;const lv=MAT[m]?.[1]||(m==='intro'?'l1':'l2');$('mfil').innerHTML=`<a href="#cours">Cours</a><span><a href="#${lv}">${LV[lv][0]}</a></span>`;
 $('tabs').innerHTML=TABS.map(t=>`<button role="tab" aria-selected="${t[0]===tab}" data-t="${t[0]}">${ic(TB[t[0]])}<span>${t[1]}</span></button>`).join('');requestAnimationFrame(()=>window.adelUpdateTabsOverflow?.());
 if(!plein(m,tab)){$('corps').innerHTML='<p>En préparation.</p>';return}
 if(tab==='fiches'){$('corps').innerHTML=d.fiches.map(fiche).join('');if(m==='contrats')lier($('corps'))}

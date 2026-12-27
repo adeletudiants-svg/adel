@@ -1020,7 +1020,7 @@ el.innerHTML=`
 </section>
 <section class="st">
   <h2>Ressources enregistrées (${AJ.length})</h2>
-  <ul class="liste" id="gliste">${AJ.map(a=>`<li><span><b>${E(a.titre)}</b> <small>${E(TYA[a.type]?.[0]||a.type)} · ${E(a.matiere||a.niveau||'')}</small></span><button data-supp="${E(a.id)}">Supprimer</button></li>`).join('')}</ul>
+  <ul class="liste" id="gliste">${AJ.map(a=>`<li><span><b>${E(a.titre)}</b> <small>${E(TYA[a.type]?.[0]||a.type)} · ${E(a.matiere||a.niveau||'')}${a.texteDisponible?' · texte':''}</small></span><span style="display:flex;gap:6px;flex-wrap:wrap">${a.type!=='audio'?`<button type="button" data-edit="${E(a.id)}">Modifier le texte</button>`:''}<button type="button" data-supp="${E(a.id)}">Supprimer</button></span></li>`).join('')}</ul>
 </section>`;
 $('gdeco').onclick=()=>{sessionStorage.removeItem(AC);acces=null;proprio=false;db=null;location.hash='accueil';location.reload()};
 $('gpub').onclick=async()=>{$('gmsg').textContent='Actualisation…';try{await entre();$('gmsg').textContent='À jour.'}catch(e){$('gmsg').textContent='Erreur.'}};
@@ -1050,7 +1050,57 @@ $('gaj').onclick=async()=>{
     gestion();
   }catch(e){$('gajm').textContent="Erreur lors de l'enregistrement."}
 };
-$('gliste').onclick=async e=>{const b=e.target.closest('[data-supp]');if(!b)return;const id=b.dataset.supp;const a=AJ.find(z=>z.id===id);if(!confirm('Supprimer « '+(a?.titre||id)+' » ?'))return;try{await enreg(j=>{j.ajouts=j.ajouts.filter(z=>z.id!==id)},'Suppression '+id);if(a?.texteDisponible)await efface(`ajouts/${id}.txt`).catch(()=>{});if(a?.fichierOriginal)await efface(a.fichierOriginal).catch(()=>{});gestion()}catch(err){alert('Erreur suppression.')}};
+const ouvreEditeurAjout=async a=>{
+  const el=document.createElement('div');el.className='edi';
+  el.innerHTML=`<div role="dialog" aria-modal="true" aria-label="Modifier le texte" style="width:min(880px,96vw);max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:10px">`
+    +`<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h2 style="margin:0;font-size:21px">Modifier la version texte</h2><button type="button" class="croix" data-x aria-label="Fermer">✕</button></div>`
+    +`<label for="ea-t" style="margin:0">Titre (sert aussi à nommer le PDF)</label><input type="text" id="ea-t" value="${E(a.titre||'')}">`
+    +`<label for="ea-c" style="margin:0">Contenu texte modifiable (<code>ajouts/${E(a.id)}.txt</code>)</label>`
+    +`<textarea id="ea-c" style="min-height:46vh;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;line-height:1.5;white-space:pre-wrap" placeholder="Chargement du texte…"></textarea>`
+    +`<p class="aide" id="ea-m" aria-live="polite" style="margin:0">Chargement…</p>`
+    +`<div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px">`
+    +`<button type="button" class="btn" id="ea-dl">Télécharger en .txt</button>`
+    +`<span style="display:flex;gap:8px"><button type="button" class="btn" data-x>Annuler</button><button type="button" class="btn f" id="ea-ok">Enregistrer sur GitHub</button></span>`
+    +`</div></div>`;
+  document.body.append(el);
+  const ta=el.querySelector('#ea-c'),ti=el.querySelector('#ea-t'),msg=el.querySelector('#ea-m');
+  const fermer=()=>el.remove();
+  el.querySelectorAll('[data-x]').forEach(x=>x.onclick=fermer);
+  el.onkeydown=ev=>{if(ev.key==='Escape')fermer()};
+  try{
+    let txt='';
+    if(frais[a.id]!=null)txt=frais[a.id];
+    else if(a.texteDisponible){
+      const r=await fetch(`ajouts/${encodeURIComponent(a.id)}.txt?v=${Date.now()}`,{cache:'no-cache'});
+      txt=r.ok?await r.text():await corpsAj(a.id).catch(()=>'');
+    }
+    ta.value=txt;
+    msg.textContent=txt?'Prêt. Chaque enregistrement met aussi à jour le PDF automatiquement via GitHub Actions.':'Aucun fichier texte enregistré pour l’instant : colle ou saisis le texte ici pour créer une version modifiable.';
+  }catch(err){msg.textContent='Impossible de charger le texte existant. Tu peux le coller ici et enregistrer.'}
+  el.querySelector('#ea-dl').onclick=()=>{
+    const blob=new Blob([ta.value],{type:'text/plain;charset=utf-8'});
+    const u=URL.createObjectURL(blob),ln=document.createElement('a');
+    ln.href=u;ln.download=(ti.value.trim()||a.id).replace(/[^a-zA-Z0-9À-ÿ _-]+/g,'').trim()+'.txt';
+    document.body.append(ln);ln.click();ln.remove();setTimeout(()=>URL.revokeObjectURL(u),20000);
+  };
+  el.querySelector('#ea-ok').onclick=async()=>{
+    const nvTitre=ti.value.trim();if(!nvTitre){msg.textContent='Le titre est requis.';return}
+    const nvTexte=ta.value;
+    msg.textContent='Enregistrement sur GitHub…';
+    try{
+      await ecrit(`ajouts/${a.id}.txt`,nvTexte,'Texte modifié : '+nvTitre);
+      frais[a.id]=nvTexte;
+      await enreg(j=>{const z=(j.ajouts||[]).find(x=>x.id===a.id);if(z){z.titre=nvTitre;z.texteDisponible=!!nvTexte.trim();z.maj=Date.now()}},'Mise à jour '+nvTitre);
+      if(typeof bulle==='function')bulle('Texte enregistré ! Le PDF va se régénérer automatiquement.');
+      fermer();gestion();
+    }catch(err){msg.textContent='Erreur lors de la sauvegarde sur GitHub. Vérifie ta connexion et ta clé.'}
+  };
+};
+$('gliste').onclick=async e=>{
+  const be=e.target.closest('[data-edit]');
+  if(be){const a=AJ.find(z=>z.id===be.dataset.edit);if(a)ouvreEditeurAjout(a);return}
+  const b=e.target.closest('[data-supp]');if(!b)return;const id=b.dataset.supp;const a=AJ.find(z=>z.id===id);if(!confirm('Supprimer « '+(a?.titre||id)+' » ?'))return;try{await enreg(j=>{j.ajouts=j.ajouts.filter(z=>z.id!==id)},'Suppression '+id);if(a?.texteDisponible)await efface(`ajouts/${id}.txt`).catch(()=>{});if(a?.fichierOriginal)await efface(a.fichierOriginal).catch(()=>{});gestion()}catch(err){alert('Erreur suppression.')}
+};
 }
 
 window.ADEL_BLOCS=window.ADEL_BLOCS||[];

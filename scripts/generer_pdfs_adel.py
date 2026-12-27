@@ -101,12 +101,225 @@ def load_adel_logo_svg() -> str:
     )
 
 
+from collections import Counter
+
+_LEGAL_KEEP_PREFIX_RE = re.compile(
+    r"^(?:art(?:icle)?\.?\s*\d|livre|titre|chapitre|section|sous-section|paragraphe|"
+    r"expos[ée]\s+des\s+motifs|vu\b|consid[ée]rant\b|la\s+loi|le\s+pr[ée]sent|"
+    r"les\s+dispositions|il\s+est|en\s+cas|toute?\b|\d+[°.)]\s+[A-ZÀ-Þa-zà-ÿ])",
+    re.I,
+)
+
+_PAGE_NUM_RE = re.compile(
+    r"^(?:[-–—·•\s]*\d{1,4}[-–—·•\s]*|"
+    r"\[\s*\d{1,4}\s*\]|"
+    r"(?:page|p\.)\s*\d{1,4}(?:\s*(?:/|sur|de|of)\s*\d{1,4})?|"
+    r"\d{1,4}\s*/\s*\d{1,4})$",
+    re.I,
+)
+
+_KNOWN_NOISE_LINE_RE = re.compile(
+    r"(?:"
+    r"droit[-‐–—]afrique\.com|"
+    r"^(?:https?://|www\.)\S+$|"
+    r"^imprimerie\s+nationale\b|"
+    r"^t[ée]l[ée]charg[ée]\s+(?:sur|depuis)\b|"
+    r"^source\s*:\s*(?:https?://|www\.|journal\s+officiel|droit[-‐]afrique)|"
+    r"^document\s+(?:g[ée]n[ée]r[ée]|mis\s+[àa]\s+jour)\s+par\b|"
+    r"^(?:reproduction\s+interdite|tous\s+droits\s+r[ée]serv[ée]s)\b|"
+    r"^©\s*\d{4}"
+    r")",
+    re.I,
+)
+
+_SHORT_FOOTER_URL_RE = re.compile(
+    r"\b(?:sec\.gouv\.sn|jo\.gouv\.sn|sgg\.sn|ohada\.(?:com|org)|legis\.sn|droit[-‐]afrique\.com)\b",
+    re.I,
+)
+
+
+def _norm_margin_sig(line: str) -> str:
+    s = re.sub(r"\s+", " ", line.strip().lower())
+    s = re.sub(r"\d+", "#", s)
+    return s
+
+
+def strip_invisible_chars(text: str) -> str:
+    return re.sub(r"[\f\u00ad\u200b\u200c\u200d\ufeff]", "", text)
+
+
+def is_noise_line(line: str, repeated_sigs: set[str] | None = None) -> bool:
+    st = strip_invisible_chars(line).strip()
+    if not st:
+        return False
+    # Ne jamais supprimer un début d'article, titre juridique ou alinéa numéroté
+    if _LEGAL_KEEP_PREFIX_RE.match(st):
+        return False
+    if _PAGE_NUM_RE.match(st):
+        return True
+    if _KNOWN_NOISE_LINE_RE.search(st) and len(st) <= 130:
+        return True
+    if len(st) <= 95 and _SHORT_FOOTER_URL_RE.search(st):
+        return True
+    # Mention courte "Journal officiel ... p. 12" ou "JO n° 7696 du ... - 14"
+    if len(st) <= 90 and re.match(r"^(?:journal\s+officiel|j\.?o\.?)\b", st, re.I) and re.search(r"\b(?:page|p\.|n°|\d{1,4}$)", st, re.I):
+        return True
+    if repeated_sigs and 3 <= len(st) <= 115 and _norm_margin_sig(st) in repeated_sigs:
+        return True
+    return False
+
+
+def detect_repeated_page_margins(pages_lines: list[list[str]]) -> set[str]:
+    """Repère les en-têtes/pieds de page répétés dans les 2 premières/dernières lignes des pages."""
+    if len(pages_lines) < 3:
+        return set()
+    counts: Counter[str] = Counter()
+    for lines in pages_lines:
+        non_empty = [strip_invisible_chars(l).strip() for l in lines if strip_invisible_chars(l).strip()]
+        if not non_empty:
+            continue
+        candidates = non_empty[:2] + non_empty[-2:]
+        seen_on_page: set[str] = set()
+        for c in candidates:
+            if 3 <= len(c) <= 115 and not _LEGAL_KEEP_PREFIX_RE.match(c):
+                sig = _norm_margin_sig(c)
+                if sig not in seen_on_page:
+                    counts[sig] += 1
+                    seen_on_page.add(sig)
+    threshold = max(3, int(len(pages_lines) * 0.4))
+    return {sig for sig, cnt in counts.items() if cnt >= threshold}
+
+
+def detect_repeated_text_noise(lines: list[str]) -> set[str]:
+    """Repère dans un fichier .txt brut les lignes courtes répétées >= 4 fois (en-têtes/pieds résiduels)."""
+    counts: Counter[str] = Counter()
+    for l in lines:
+        st = strip_invisible_chars(l).strip()
+        if 6 <= len(st) <= 100 and not _LEGAL_KEEP_PREFIX_RE.match(st):
+            if re.match(r"^(?:oui|non|néant|abrogé|sans objet|alinéa|exemple)\.?$", st, re.I):
+                continue
+            counts[_norm_margin_sig(st)] += 1
+    return {sig for sig, cnt in counts.items() if cnt >= 4}
+
+
+_COMPOUND_HYPHEN_PREFIXES = {
+    "sous", "non", "avant", "après", "apres", "extra", "semi", "anti", "co",
+    "auto", "contre", "ex", "haut", "bas", "inter", "mini", "multi", "para",
+    "post", "pré", "pre", "quasi", "sur", "vice", "mi", "demi", "hors", "sans",
+    "sud", "nord", "est", "ouest", "saint", "sainte", "franc", "franco", "afro",
+    "euro", "néo", "neo", "micro", "macro", "mono", "bi", "tri", "pluri", "poly",
+}
+
+_LIST_START_RE = re.compile(r"^(?:[•\-•–—]\s+|\d+[°.)]\s+|[a-z]\)\s+|[ivx]+\)\s+)", re.I)
+_HEADING_H1_RE = re.compile(
+    r"^(?:EXPOS[ÉE]\s+DES\s+MOTIFS|"
+    r"(?:LIVRE|TITRE|CHAPITRE|SECTION|SOUS[- ]SECTION|PARAGRAPHE|PARTIE)\s+"
+    r"(?:[IVXLC0-9]+|PREMIER|PREMI[ÈE]RE|PR[ÉE]LIMINAIRE|UNIQUE)\b)",
+    re.I,
+)
+_HEADING_H2_RE = re.compile(r"^(?:Art(?:icle)?\.?)\s*(?:premier|1er|\d+[A-Za-z0-9\-.]*)", re.I)
+
+
+def join_reflow_pair(prev: str, nxt: str) -> str:
+    """Assemble deux lignes consécutives d'un même paragraphe en réparant les mots coupés par un tiret."""
+    a = prev.rstrip()
+    b = nxt.lstrip()
+    if not a:
+        return b
+    if not b:
+        return a
+    if a.endswith("-") and len(a) >= 3 and re.match(r"^[a-zà-ÿ]", b):
+        m = re.search(r"([A-Za-zÀ-Þà-ÿ]+)-$", a)
+        if m:
+            prefix = m.group(1).lower()
+            if prefix in _COMPOUND_HYPHEN_PREFIXES:
+                return f"{a}{b}"
+            return f"{a[:-1]}{b}"
+    return f"{a} {b}"
+
+
+def _should_start_new_paragraph(prev_line: str, cur_line: str) -> bool:
+    if not prev_line:
+        return True
+    p_end = prev_line.rstrip()
+    if p_end.endswith((".", ";", ":", "!", "?", "»")):
+        if re.match(r"^[A-ZÀ-Þ«\d]", cur_line):
+            return True
+    # Ligne précédente nettement courte se terminant par un point/deux-points/point-virgule
+    if len(p_end) < 62 and p_end.endswith((".", ";", ":", "!", "?")):
+        return True
+    return False
+
+
+def reflow_lines_to_blocks(raw_lines: list[str]) -> list[dict[str, str]]:
+    """Reconstitue des paragraphes complets, justifiables, et des titres propres à partir de lignes brutes."""
+    blocks: list[dict[str, str]] = []
+    buf: str = ""
+    buf_kind: str = "p"
+
+    def flush():
+        nonlocal buf, buf_kind
+        txt = buf.strip()
+        if txt:
+            # Nettoyer les espaces multiples créés par l'extraction
+            txt = re.sub(r"[ \t]{2,}", " ", txt)
+            blocks.append({"kind": buf_kind, "text": txt})
+        buf = ""
+        buf_kind = "p"
+
+    for raw in raw_lines:
+        st = strip_invisible_chars(raw).strip()
+        if not st:
+            flush()
+            continue
+        if _HEADING_H1_RE.match(st) and len(st) <= 140:
+            flush()
+            blocks.append({"kind": "h1", "text": st})
+            continue
+        if _HEADING_H2_RE.match(st) and len(st) <= 160:
+            flush()
+            blocks.append({"kind": "h2", "text": st})
+            continue
+        bm = re.match(r"^[•\-•]\s+(.+)$", st)
+        if bm:
+            flush()
+            buf_kind = "li"
+            buf = bm.group(1).strip()
+            continue
+        # Alinéa numéroté (ex: "1° ...", "a) ...", "1. ...")
+        if _LIST_START_RE.match(st):
+            flush()
+            buf_kind = "p"
+            buf = st
+            continue
+        if not buf:
+            buf_kind = "p"
+            buf = st
+            continue
+        if buf_kind == "li":
+            if _should_start_new_paragraph(buf, st):
+                flush()
+                buf_kind = "p"
+                buf = st
+            else:
+                buf = join_reflow_pair(buf, st)
+            continue
+        if _should_start_new_paragraph(buf, st):
+            flush()
+            buf = st
+        else:
+            buf = join_reflow_pair(buf, st)
+
+    flush()
+    return blocks
+
+
 def strip_html_tags(raw: str) -> str:
     return re.sub(r"<[^>]+>", "", str(raw or ""))
 
 
 def clean_typo(text: str) -> str:
-    text = strip_html_tags(text)
+    text = strip_invisible_chars(strip_html_tags(text))
     text = re.sub(r"[\uf0b7\u2022]", "•", text)
     text = re.sub(r"[\uf000-\uf8ff]", " ", text)
     text = re.sub(r"[ \t]+", " ", text).strip()
@@ -297,7 +510,9 @@ def base_css(header_left: str, update_label: str, footer_flag: str = "", badge_b
 
 
 def format_paragraphs(body: str) -> str:
-    lines = [l.strip() for l in body.replace("\r\n", "\n").split("\n")]
+    lines = [strip_invisible_chars(l).strip() for l in body.replace("\r\n", "\n").split("\n")]
+    lines = [l for l in lines if not l or not is_noise_line(l)]
+    blocks = reflow_lines_to_blocks(lines)
     out = []
     in_ul = False
 
@@ -307,19 +522,16 @@ def format_paragraphs(body: str) -> str:
             out.append("</ul>")
             in_ul = False
 
-    for line in lines:
-        if not line:
-            close_ul()
-            continue
-        m = re.match(r"^[•\-\u2022]\s+(.+)$", line)
-        if m:
+    for b in blocks:
+        kind, txt = b["kind"], clean_typo(b["text"])
+        if kind == "li":
             if not in_ul:
                 out.append("<ul>")
                 in_ul = True
-            out.append(f"<li>{clean_typo(m.group(1))}</li>")
+            out.append(f"<li>{txt}</li>")
         else:
             close_ul()
-            out.append(f"<p>{clean_typo(line)}</p>")
+            out.append(f"<p>{txt}</p>")
 
     close_ul()
     return "\n".join(out)
@@ -582,77 +794,41 @@ def extract_external_pdf_blocks(pdf_path: Path) -> tuple[str, list[dict[str, str
 
     stem_clean = re.sub(r"\s+", " ", pdf_path.stem).strip()
     stem_norm = stem_clean.lower()
-    raw_lines: list[str] = []
+    pages_lines: list[list[str]] = []
 
     with pdfplumber.open(str(pdf_path)) as pdf:
-        for idx, page in enumerate(pdf.pages, 1):
+        for page in pdf.pages:
             txt = page.extract_text() or ""
+            cleaned_page: list[str] = []
             for line in txt.splitlines():
-                l = line.replace("\u2010", "-")
+                l = strip_invisible_chars(line).replace("\u2010", "-")
                 l = re.sub(r"[\uf0b7\u2022]", "•", l)
                 l = re.sub(r"[\uf000-\uf8ff]", " ", l)
-                st = l.strip()
-                if not st:
-                    raw_lines.append("")
-                    continue
-                low = st.lower()
-                # Retirer en-têtes/pieds de page externes fréquents
-                if "droit-afrique.com" in low or "droit‐afrique.com" in low:
-                    continue
-                if idx > 1 and low in ("sénégal", "senegal"):
-                    continue
-                if re.match(r"^\d{1,4}$", st):
-                    continue
-                if stem_norm and low.startswith(stem_norm[:18]) and re.search(r"\s\d{1,4}$", st):
-                    continue
-                raw_lines.append(st)
-            raw_lines.append("")
+                cleaned_page.append(l.strip())
+            pages_lines.append(cleaned_page)
+
+    repeated_sigs = detect_repeated_page_margins(pages_lines)
+    raw_lines: list[str] = []
+    for idx, page_lines in enumerate(pages_lines, 1):
+        for st in page_lines:
+            if not st:
+                raw_lines.append("")
+                continue
+            low = st.lower()
+            if idx > 1 and low in ("sénégal", "senegal"):
+                continue
+            if stem_norm and low.startswith(stem_norm[:18]) and re.search(r"\s\d{1,4}$", st):
+                continue
+            if is_noise_line(st, repeated_sigs):
+                continue
+            raw_lines.append(st)
+        raw_lines.append("")
 
     full_text = "\n".join(raw_lines).strip()
     if len(re.sub(r"\s+", "", full_text)) < 40:
         return "", []
 
-    # Regrouper en blocs sémantiques simples (titre, chapitre, article, puce, paragraphe)
-    blocks: list[dict[str, str]] = []
-    buf: list[str] = []
-    buf_kind = "p"
-
-    def flush():
-        nonlocal buf, buf_kind
-        if buf:
-            joined = " ".join(x.strip() for x in buf if x.strip())
-            if joined:
-                blocks.append({"kind": buf_kind, "text": joined})
-            buf = []
-        buf_kind = "p"
-
-    for st in raw_lines:
-        if not st:
-            flush()
-            continue
-        if re.match(r"^(EXPOS[ÉE]\s+DES\s+MOTIFS)$", st, re.I):
-            flush()
-            blocks.append({"kind": "h1", "text": st})
-            continue
-        if re.match(r"^(LIVRE|TITRE|CHAPITRE|SECTION)\s+([IVXLC0-9]+|PREMIER|PREMIÈRE)\b", st, re.I) and len(st) <= 130:
-            flush()
-            blocks.append({"kind": "h1", "text": st})
-            continue
-        if re.match(r"^(Art\.|Article)\s*\d+", st, re.I) and len(st) <= 150:
-            flush()
-            blocks.append({"kind": "h2", "text": st})
-            continue
-        bm = re.match(r"^[•\-]\s*(.+)$", st)
-        if bm:
-            flush()
-            buf_kind = "li"
-            buf.append(bm.group(1))
-            continue
-        if buf and buf_kind == "p" and buf[-1].endswith((".", ";", ":")) and re.match(r"^[A-ZÀÂÇÉÈÊËÎÏÔÛÙÜŸ]", st):
-            flush()
-        buf.append(st)
-
-    flush()
+    blocks = reflow_lines_to_blocks(raw_lines)
     return full_text, blocks
 
 
@@ -750,7 +926,9 @@ def render_external_text_file(txt_path: Path, logo_svg: str, update_date: str, c
         print(f"[AVERTISSEMENT] Texte ignoré ({txt_path.name}) : {exc}", flush=True)
         return None, [f"- **{txt_path.name}** : erreur de lecture ({exc})"]
 
-    lines = [l.strip() for l in raw.replace("\r\n", "\n").splitlines()]
+    raw_lines_txt = [strip_invisible_chars(l).strip() for l in raw.replace("\r\n", "\n").splitlines()]
+    repeated_txt_sigs = detect_repeated_text_noise(raw_lines_txt)
+    lines = [l for l in raw_lines_txt if not l or not is_noise_line(l, repeated_txt_sigs)]
     full_text = "\n".join(lines).strip()
     if len(re.sub(r"\s+", "", full_text)) < 40:
         return None, []
@@ -771,35 +949,25 @@ def render_external_text_file(txt_path: Path, logo_svg: str, update_date: str, c
             body_parts.append("</ul>")
             in_ul = False
 
-    for st in lines:
-        if not st:
-            close_ul()
-            continue
-        if re.match(r"^(EXPOS[ÉE]\s+DES\s+MOTIFS)$", st, re.I):
+    for b in reflow_lines_to_blocks(lines):
+        kind, st = b["kind"], b["text"]
+        if kind == "h1":
             close_ul()
             sec_idx += 1
             anchor = f"sec-{sec_idx}"
             toc_items.append(f'<li class="toc-item"><a href="#{anchor}">{clean_typo(st)}</a></li>')
             body_parts.append(f'<h1 class="bloc-title" id="{anchor}" style="font-size:12pt;border-bottom:1pt solid #14121f;margin-top:6mm">{clean_typo(st)}</h1>')
-        elif re.match(r"^(LIVRE|TITRE|CHAPITRE|SECTION)\s+([IVXLC0-9]+|PREMIER|PREMIÈRE)\b", st, re.I) and len(st) <= 130:
-            close_ul()
-            sec_idx += 1
-            anchor = f"sec-{sec_idx}"
-            toc_items.append(f'<li class="toc-item"><a href="#{anchor}">{clean_typo(st)}</a></li>')
-            body_parts.append(f'<h1 class="bloc-title" id="{anchor}" style="font-size:12pt;border-bottom:1pt solid #14121f;margin-top:6mm">{clean_typo(st)}</h1>')
-        elif re.match(r"^(Art\.|Article)\s*\d+", st, re.I) and len(st) <= 150:
+        elif kind == "h2":
             close_ul()
             body_parts.append(f'<h2 class="art-title">{clean_typo(st)}</h2>')
+        elif kind == "li":
+            if not in_ul:
+                body_parts.append("<ul>")
+                in_ul = True
+            body_parts.append(f"<li>{clean_typo(st)}</li>")
         else:
-            bm = re.match(r"^[•\-\u2022]\s*(.+)$", st)
-            if bm:
-                if not in_ul:
-                    body_parts.append("<ul>")
-                    in_ul = True
-                body_parts.append(f"<li>{clean_typo(bm.group(1))}</li>")
-            else:
-                close_ul()
-                body_parts.append(f"<p>{clean_typo(st)}</p>")
+            close_ul()
+            body_parts.append(f"<p>{clean_typo(st)}</p>")
     close_ul()
 
     toc_section = (

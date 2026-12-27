@@ -419,7 +419,28 @@ input[type=search],select{font:17px "Atkinson Hyperlegible",sans-serif;min-heigh
 table{border-collapse:collapse;width:100%;max-width:820px}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}thead th{border-bottom:3px solid var(--ink);font-family:Archivo}
 @media(max-width:600px){.in{padding-left:0}table{font-size:14px}}
 .fc{max-width:760px;margin-inline:auto}.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:16px;color:var(--soft)}.bar button{min-height:44px;padding:8px 14px;font-size:15px}.bar span:last-child{margin-left:auto}
-.card{width:100%;min-height:330px;border:0;border-radius:14px;padding:clamp(24px,5vw,52px);flex-direction:column;align-items:start;justify-content:space-between;gap:20px;text-align:left;background:var(--c);color:var(--ct);font-size:clamp(23px,3.4vw,32px);line-height:1.25}
+.fc-wrap,.q-card{position:relative}
+.coin-abs{position:absolute;top:8px;right:8px;z-index:3;display:flex;align-items:center}
+.coin-abs .coeur.petit{width:38px;height:38px;min-width:38px;min-height:38px;background:light-dark(#ffffffb3,#14121f80)}
+.q-card .cs{padding-right:42px}
+.card{width:100%;min-height:260px;border:0;border-radius:16px;padding:clamp(18px,4vw,36px);padding-right:clamp(48px,7vw,60px);flex-direction:column;align-items:start;justify-content:space-between;gap:14px;text-align:left;background:var(--c);color:var(--ct);font-size:clamp(20px,3vw,28px);line-height:1.28}
+@media(max-width:760px){
+  .card{min-height:clamp(190px,34vh,250px);padding:16px 46px 16px 18px;font-size:clamp(18px,4.5vw,23px);gap:10px}
+  .q-top{margin-bottom:8px;gap:6px 10px}
+  .q .pr{margin-bottom:12px}
+  .q-card{padding:14px 16px;margin-bottom:12px;border-radius:14px}
+  .q-card .cs{margin-bottom:4px;font-size:11.5px}
+  .q h2{font-size:clamp(17px,4.2vw,21px);line-height:1.28}
+  .q h2.lg{font-size:clamp(15.5px,3.8vw,19px);line-height:1.32}
+  .q-opts{gap:7px}
+  .q .o{padding:10px 12px;gap:10px;border-radius:12px;font-size:15.5px;line-height:1.32}
+  .q-rad{width:22px;height:22px;font-size:13px}
+  .q-acts{margin-top:12px}
+  .q-acts .btn-rev,.q-acts .btn-next{min-height:44px;padding:8px 14px;font-size:14.5px}
+  #corps .fc .bar{margin-bottom:8px;font-size:13.5px}
+  #corps .fc .pcs{margin-bottom:8px}
+  #corps .fc .pcs button{min-height:36px;padding:4px 12px;font-size:13.5px}
+}
 .card.b{background:#fff3b0;color:#14121f;font:400 clamp(19px,2.6vw,23px)/1.5 "Atkinson Hyperlegible",sans-serif}.card small{font:400 15px/1.4 "Atkinson Hyperlegible",sans-serif}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}.row>*{flex:1 1 180px}
 .q-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-bottom:12px}
@@ -1682,8 +1703,8 @@ const ITEMS={},C='<path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.50
 const coeur=(k,o)=>{ITEMS[k]=o;const on=!!S.fav[k],l=on?'Retirer des favoris':'Ajouter aux favoris';return `<button type="button" class="coeur petit" data-x="item" data-k="${E(k)}" aria-pressed="${on}" aria-label="${l}" title="${l}">${ico(C)}</button>`};
 const nom=s=>D[m].titre+' : '+s,brut1=s=>{const d=document.createElement('div');d.innerHTML=s;return d.textContent};
 const dr0=draw;draw=function(){dr0();if(tab==='fiches')document.querySelectorAll('#corps>details.fiche').forEach(x=>{const i=[...$('corps').children].indexOf(x),f=D[m].fiches[i],inn=x.querySelector('.in');if(!f||!inn)return;inn.insertAdjacentHTML('afterbegin',`<div class="fav-fiche"><small>Mettre cette fiche en favori</small>${coeur(m+'|f|'+i,{t:nom('fiche « '+brut1(f.t)+' »'),h:'#'+m+'-fiches-'+(i+1),r:f.f?.idee||''})}</div>`);const blocs=f.f?.blocs||[];inn.querySelectorAll(':scope>div>h3').forEach((h3,j)=>{const b=blocs[j];if(!b)return;const w=document.createElement('div');w.className='fav-hd';h3.parentNode.insertBefore(w,h3);w.append(h3);w.insertAdjacentHTML('beforeend',coeur(m+'|f|'+i+'|b|'+j,{t:nom('fiche « '+brut1(f.t)+' » — '+brut1(b[0])),h:'#'+m+'-fiches-'+(i+1),r:'<ul>'+b[1].map(l=>'<li>'+l+'</li>').join('')+'</ul>'}))})})};
-const dqf=drawQz;drawQz=function(){dqf();if(!qz||qz.i>=qz.l.length)return;const x=qz.l[qz.i];$('corps').querySelector('.fc h2')?.insertAdjacentHTML('beforebegin','<div class="coin">'+coeur(cleQ(x),{t:nom('question de quiz'),h:'#'+m+'-quiz',q:x.q,r:x.r})+'</div>')};
-const dff=drawFc;drawFc=function(){dff();const c=$('corps').querySelector('.fc .card');if(!c)return;const i=fc.l[fc.i],z=D[m].cartes[i];c.insertAdjacentHTML('beforebegin','<div class="coin">'+coeur(cleC(i),{t:nom('flashcard'),h:'#'+m+'-cartes',q:z[1],r:z[2]})+'</div>')};
+const dqf=drawQz;drawQz=function(){dqf();if(!qz||qz.i>=qz.l.length)return;const x=qz.l[qz.i];const qc=$('corps').querySelector('.q-card');if(qc){qc.querySelector('.coin-abs')?.remove();qc.insertAdjacentHTML('afterbegin','<div class="coin-abs">'+coeur(cleQ(x),{t:nom('question de quiz'),h:'#'+m+'-quiz',q:x.q,r:x.r})+'</div>')}};
+const dff=drawFc;drawFc=function(){dff();const c=$('corps').querySelector('.fc .card');if(!c)return;const i=fc.l[fc.i],z=D[m].cartes[i];let w=c.parentElement;if(!w.classList.contains('fc-wrap')){w=document.createElement('div');w.className='fc-wrap';c.replaceWith(w);w.append(c)}w.querySelector('.coin-abs')?.remove();w.insertAdjacentHTML('beforeend','<div class="coin-abs">'+coeur(cleC(i),{t:nom('flashcard'),h:'#'+m+'-cartes',q:z[1],r:z[2]})+'</div>')};
 const dcf=drawCas;drawCas=function(){dcf();const c=casC(),kk=m+'|cas'+(casI?'|'+casI:'');if(!c)return;const h2=$('corps').querySelector('h2');if(h2){const w=document.createElement('div');w.className='fav-hd';w.style.marginBottom='18px';h2.style.marginBottom='0';h2.parentNode.insertBefore(w,h2);w.append(h2);w.insertAdjacentHTML('beforeend',coeur(kk,{t:nom('cas pratique « '+brut1(c.titre)+' »'),h:'#'+m+'-cas',q:c.question,r:''}))}$('corps').querySelectorAll('.st').forEach((st,j)=>{const e=c.etapes?.[j],h3=st.querySelector('h3');if(!e||!h3)return;const w=document.createElement('div');w.className='fav-hd';h3.parentNode.insertBefore(w,h3);w.append(h3);w.insertAdjacentHTML('beforeend',coeur(kk+'|e|'+j,{t:nom('cas pratique — '+brut1(e[0])),h:'#'+m+'-cas',q:c.question,r:e[1]}))})};
 const cmf=carteM;carteM=function(R){cmf(R);const li=(k,t,r)=>`<li><span>${t}</span>${coeur(m+'|carte|'+k,{t:nom('carte mentale, '+brut1(t)),h:'#'+m+'-carte',r})}</li>`,ul=L=>'<ul>'+L.map(f=>'<li>'+f+'</li>').join('')+'</ul>';
  $('corps').insertAdjacentHTML('beforeend',`<details class="parts"><summary>Mettre en favori</summary><ul class="liste">${li('tout','Toute la carte','')}${R[1].map((b,i)=>li(i,b[0],ul(b[1].map(s=>s[0])))+b[1].map((s,j)=>li(i+'.'+j,'↳ '+s[0],ul(s[1]))).join('')).join('')}</ul></details>`)};

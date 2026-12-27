@@ -11,6 +11,7 @@ on:
       - "*.pdf"
       - "sources-pdf/*.pdf"
       - "ajouts/*.pdf"
+      - "ajouts/*.txt"
       - "scripts/generer_pdfs_adel.py"
       - ".github/workflows/generer-pdfs.yml"
   workflow_dispatch:

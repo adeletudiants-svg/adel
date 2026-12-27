@@ -1196,7 +1196,7 @@ const lancePaillettes=zone=>{if(!zone||matchMedia('(prefers-reduced-motion:reduc
 const avatar=p=>{let n=0;for(const c of p)n=(n*31+c.charCodeAt(0))%360;return `<i class="av-j" style="background:hsl(${n} 60% 35%)">${E([...p][0].toUpperCase())}</i>`};
 function classement(){espace('classement')}
 /* === Dernière mise à jour affichée dans Paramètres (changer version pour rallumer le point rouge) === */
-const ADEL_MAJ={version:'2026-12-26',texte:'Nouveau : Mon espace regroupe le classement, tes à revoir, tes favoris et ta progression.'};
+const ADEL_MAJ={version:'2026-12-27',texte:'Nouveau : tu peux maintenant inviter un ami sur ADeL depuis Paramètres.'};
 window.ADEL_MAJ=ADEL_MAJ;
 const moisActuel=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
 const majBadges=()=>{
@@ -1554,7 +1554,7 @@ b.addEventListener('click',function(){
         +'<button type="button" data-t="dark" aria-pressed="'+(cur==='dark')+'">Sombre</button>'
       +'</div>'
     +'</div>'
-    +'<div class="pm-sec"><h3><span class="pm-info-i" aria-hidden="true">i</span><span>Installer ADeL</span></h3>'
+    +'<div class="pm-sec"><h3>Inviter un ami</h3>'+'<p style="margin:0 0 10px;font-size:14px;line-height:1.45;color:var(--soft)">Partage ADeL avec un camarade pour réviser ensemble (cours, quiz, codes et fiches PDF).</p>'+'<button type="button" class="btn f" data-inviter style="width:100%;justify-content:center">Inviter un ami sur ADeL</button>'+'</div>'+'<div class="pm-sec"><h3><span class="pm-info-i" aria-hidden="true">i</span><span>Installer ADeL</span></h3>'
       +'<ul class="pm-list">'
         +'<li><b>Accessible hors ligne :</b> une fois les pages ouvertes, tes cours, fiches, cartes et quiz restent disponibles même sans connexion Internet (seul le classement du mois nécessite du réseau).</li>'
         +'<li><b>Sur ton écran d’accueil :</b> ajoute ADeL comme une application pour l’ouvrir en un geste et profiter du plein écran.</li>'
@@ -1568,7 +1568,8 @@ b.addEventListener('click',function(){
   +'</div>';
   document.body.append(el);
   var close=function(){el.remove()};
-  el.querySelector('[data-f]').onclick=close;
+    var btnInv=el.querySelector('[data-inviter]');if(btnInv)btnInv.onclick=async function(){var url=location.origin+location.pathname;var msg='Rejoins-moi sur ADeL (Académie de droit en ligne) pour réviser le droit sénégalais et OHADA : cours, quiz, codes et fiches PDF gratuits ! ';if(navigator.share){try{await navigator.share({title:'ADeL — Académie de droit en ligne',text:msg,url:url});return}catch(e){if(e&&e.name==='AbortError')return}}try{await navigator.clipboard.writeText(msg+url);if(typeof bulle==='function')bulle('Lien copié ! Envoie-le à un ami.');else alert('Lien copié : '+url)}catch(e){window.prompt('Copie ce lien pour inviter un ami :',msg+url)}};
+el.querySelector('[data-f]').onclick=close;
   el.onclick=function(e){if(e.target===el)close()};
   el.onkeydown=function(e){if(e.key==='Escape')close()};
   el.querySelectorAll('[data-t]').forEach(function(bt){

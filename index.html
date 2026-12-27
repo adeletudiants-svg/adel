@@ -12,6 +12,15 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#FFE600">
 <meta name="apple-mobile-web-app-title" content="ADeL">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_SN">
+<meta property="og:site_name" content="ADeL">
+<meta property="og:title" content="ADeL — Académie de droit en ligne">
+<meta property="og:description" content="Révise le droit sénégalais et OHADA gratuitement : cours, quiz, flashcards, cas pratiques et codes PDF à lire hors ligne.">
+<meta property="og:image" content="apple-touch-icon.png?v=2">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ADeL — Académie de droit en ligne">
+<meta name="twitter:description" content="Cours, quiz, flashcards et codes de loi sénégalais et OHADA gratuits pour les étudiants en droit.">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Archivo:wght@600;800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#14121f);--ink:light-dark(#14121f,#f6f4ff);--soft:light-dark(#5b5869,#bcb8cc);--line:light-dark(#dcdae3,#3d394d);--pane:light-dark(#f3f2f6,#231f31);--fluo:#ffe600;--link:light-dark(#14121f,#ffe600);--red:light-dark(#db1420,#ff7478);--k:#14121f}
@@ -78,9 +87,9 @@ body.edite main :is(p,h1,h2,h3,li,span,b,a,small,td,th,button,div,summary):hover
 .cl-top:active{transform:scale(.97)}
 .cl-top svg,.coupe-c{width:20px;height:20px;flex:none;display:inline-block;vertical-align:middle}
 @media(min-width:901px){html body header .w .cl-top,html body header .w .th{position:relative}}
-.adel-dot{position:absolute;top:-3px;right:-3px;min-width:11px;height:11px;padding:0 3px;border-radius:99px;background:#db1420;color:#fff;font:800 9.5px/11px Archivo,sans-serif;border:2px solid #fff;display:inline-flex;align-items:center;justify-content:center;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.28)}
+.adel-dot{position:absolute;top:-3px;right:-3px;min-width:12px;height:12px;padding:0 3px;border-radius:99px;background:#db1420;color:#fff;font:800 10px/12px Archivo,sans-serif;border:2px solid #fff;display:inline-flex;align-items:center;justify-content:center;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.28)}
 [data-theme="dark"] .adel-dot{border-color:#14121f}
-.adel-dot.num{min-width:18px;height:18px;top:-5px;right:-5px;font-size:10px;line-height:1}@media(max-width:900px){html body header .w .cl-top .adel-dot,html body header .w .th .adel-dot{display:inline-flex}}
+.adel-dot.num{min-width:20px;height:20px;top:-6px;right:-6px;font-size:12px;line-height:1}@media(max-width:900px){html body header .w .cl-top .adel-dot,html body header .w .th .adel-dot{display:inline-flex}}
 .esp-tip{position:fixed;left:14px;right:14px;bottom:14px;z-index:880;max-width:480px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:2px solid #14121f;background:light-dark(#fff,#1e1c2e);color:light-dark(#14121f,#f4f3fa);box-shadow:0 10px 28px rgba(0,0,0,.22);animation:pwaSlide .28s ease-out}
 [data-theme="dark"] .esp-tip{border-color:#ffe600}
 .esp-tip-ico{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:light-dark(#fff7d6,#3d2e00);color:light-dark(#14121f,#ffe600);flex:none}
@@ -258,8 +267,8 @@ html body .tyb .pas.viv{flex:none;width:30px;height:30px}
 .edi [role=dialog] .croix{position:sticky;top:0;float:right;z-index:5;width:44px;height:44px;min-height:44px;padding:0;margin:0 0 8px 8px;border-radius:50%;justify-content:center;background:light-dark(#fff,#14121f);color:light-dark(#14121f,#fff);font-size:20px}
 .coeur{display:inline-flex;justify-content:center;width:46px;height:46px;min-height:46px;padding:0;margin-left:10px;vertical-align:middle;border-radius:50%;background:#fff;color:#14121f;border-color:#14121f}
 .coeur[aria-pressed=true]{color:#db1420}.coeur[aria-pressed=true] svg{fill:currentColor}
-.bulle{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99;background:#14121f;color:#fff;border:2px solid #ffe600;border-radius:99px;padding:10px 18px;font-weight:700;white-space:nowrap}
-.onglets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:10px 0 18px;border-bottom:2px solid var(--line)}.onglets button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:56px;padding:8px 4px 10px;border:0;border-bottom:3px solid transparent;border-radius:8px 8px 0 0;background:transparent;color:var(--soft);font:700 12.5px/1.15 Archivo,sans-serif;white-space:nowrap;margin-bottom:-2px;transition:color .15s,background .15s,border-color .15s}.onglets button:hover{color:var(--ink);background:var(--pane)}.onglets button svg{width:19px;height:19px;flex:none}.onglets [aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink);background:transparent}[data-theme="dark"] .onglets [aria-pressed=true]{color:#ffe600;border-bottom-color:#ffe600}.prog-card{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--pane);margin-bottom:10px}.prog-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}.prog-hd b{font:800 15.5px/1.25 Archivo,sans-serif}.prog-hd span{font:800 14px/1 Archivo,sans-serif;color:var(--link);white-space:nowrap}.prog-card .pr{margin-bottom:6px;background:var(--bg)}.prog-card small{color:var(--soft);font-size:13.5px}.prog-hl{margin-top:14px;font-size:13.5px;color:var(--soft)}.onglets button span{max-width:100%;overflow:hidden;text-overflow:ellipsis}@media(max-width:420px){.onglets button{font-size:11px;padding:8px 2px 9px}}
+.bulle{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:990;max-width:min(92vw,440px);text-align:center;background:#14121f;color:#fff;border:2px solid #ffe600;border-radius:16px;padding:10px 18px;font-weight:700;font-size:14.5px;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.onglets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:10px 0 18px;border-bottom:2px solid var(--line)}.onglets button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:56px;padding:8px 4px 10px;border:0;border-bottom:3px solid transparent;border-radius:8px 8px 0 0;background:transparent;color:var(--soft);font:700 12.5px/1.15 Archivo,sans-serif;white-space:nowrap;margin-bottom:-2px;transition:color .15s,background .15s,border-color .15s}.onglets button:hover{color:var(--ink);background:var(--pane)}.onglets button svg{width:19px;height:19px;flex:none}.onglets [aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink);background:transparent}[data-theme="dark"] .onglets [aria-pressed=true]{color:#ffe600;border-bottom-color:#ffe600}.prog-card{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--pane);margin-bottom:10px}.prog-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}.prog-hd b{font:800 15.5px/1.25 Archivo,sans-serif}.prog-hd span{font:800 14px/1 Archivo,sans-serif;color:var(--link);white-space:nowrap}.prog-card .pr{margin-bottom:6px;background:var(--bg)}.prog-card small{color:var(--soft);font-size:13.5px}.prog-hl{margin-top:14px;font-size:13.5px;color:var(--soft)}.onglets button span{max-width:100%;overflow:hidden;text-overflow:ellipsis}@media(max-width:420px){.onglets button{font-size:12px;padding:8px 2px 9px}}
 .rang{width:100%;border-collapse:collapse;margin:12px 0}.rang th,.rang td{padding:8px 4px;border-bottom:1px solid #8884;text-align:left}.rang th:last-child,.rang td:last-child{text-align:right}.rang tr.moi{font-weight:700;background:#ffe60033}
 .av-j{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;margin-right:8px;border-radius:50%;color:#fff;font-style:normal;font-weight:700;vertical-align:middle}
 .coeur.petit{width:42px;height:42px;min-width:42px;min-height:42px;flex:none;margin:0;border:0;border-radius:50%;background:transparent;color:var(--soft,#646070);box-shadow:none;transition:color .15s,background .15s,transform .12s}.coeur.petit:hover{background:#8882;color:var(--ink,#14121f)}.coeur.petit:focus-visible{outline:2px solid var(--link,#0b57d0);outline-offset:1px}.coeur.petit:active{transform:scale(.92)}.coeur.petit[aria-pressed=true]{color:#db1420;background:transparent}.coeur.petit svg{width:20px;height:20px}.coin{display:flex;justify-content:flex-end;margin:4px 0}.fav-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}.fav-hd>h2,.fav-hd>h3{margin:0;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}.fiche .in>.fav-fiche{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.fiche .in>.fav-fiche small{color:var(--soft,#646070);font-weight:700}.fav-filtres{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}.fav-filtres button{min-height:36px;padding:6px 11px;font-size:13px;border-radius:99px;white-space:nowrap}.fav-filtres [aria-pressed=true]{background:#14121f;color:#fff;border-color:#14121f}.parts{margin-top:16px}.parts summary{font-weight:700;cursor:pointer;margin:12px 0;min-height:44px;display:flex;align-items:center}.parts li{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}@media(max-width:600px){.fav-filtres{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.fav-filtres::-webkit-scrollbar{display:none}.coeur.petit{width:44px;height:44px;min-width:44px;min-height:44px}}
@@ -270,6 +279,11 @@ html body .tyb .pas.viv{flex:none;width:30px;height:30px}
 @media(max-width:600px){[data-barre]{flex-wrap:wrap}[data-barre] .btn.fav{order:9;flex:1 1 100%;flex-direction:row;min-height:48px}
 [data-barre] .btn{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:4px;min-height:58px;padding:6px 4px;font-size:13px;text-align:center;border-radius:12px}
 #corps .fc>.row>*{flex-direction:column;gap:4px;min-height:60px;padding:6px 4px;font-size:13px}}
+</style>
+<style id="adel-ux-polish">
+.adel-offline{position:sticky;top:0;z-index:960;background:#14121f;color:#ffe600;text-align:center;font:700 13.5px/1.35 Archivo,sans-serif;padding:7px 14px;border-bottom:2px solid #ffe600}
+@media(max-width:359px){html body header .w>a svg{height:46px!important}html body header .w .cl-top{right:98px!important;width:36px!important;height:36px!important}html body header .w .chl{right:56px!important;width:36px!important;height:36px!important}html body header .w .th{right:12px!important;width:36px!important;height:36px!important}}
+[aria-busy="true"]{opacity:.72;transition:opacity .15s}
 </style>
 </head><body>
 
@@ -832,6 +846,11 @@ const g=['matiere','niveau','methode'].includes(v)?'cours':v==='article'||v==='d
 document.querySelectorAll('header nav a').forEach(x=>x.getAttribute('href')==='#'+g?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
 window.adelApplBlocs?.();window.adelApplMasques?.();
 const cible=v==='methode'&&b?$('mm'+b):v==='matiere'&&c?document.querySelectorAll('#corps>*')[c-1]:null;
+const _tMap={accueil:'ADeL, Académie de droit en ligne',cours:'Cours — ADeL',ressources:'Rechercher — ADeL',bibliotheque:'Bibliothèque — ADeL',methode:'Méthodologie — ADeL',apropos:'À propos — ADeL',gestion:'Gestion — ADeL'};
+if(v==='matiere'&&MAT[a])document.title=MAT[a][0]+' — ADeL';
+else if(v==='niveau'&&LV[a])document.title=LV[a][0]+' — ADeL';
+else if(v==='article'&&CT[b])document.title=CT[b].t+(c?' · art. '+c:'')+' — ADeL';
+else document.title=_tMap[v]||'ADeL, Académie de droit en ligne';
 if(cible){if(cible.open!=null)cible.open=true;cible.scrollIntoView()}else if(first!==true)scrollTo(0,0)}
 const CL='adel-site';let db=null,MO={},MOI={},proprio=false,etat='Connexion…';
 const corpsAj=async id=>{if(frais[id])return frais[id];const a=AJ.find(z=>z.id===id);if(!a)throw 0;if(a.texteDisponible===false)return frais[id]='';if(proprio)return frais[id]=await(await gh(`/contents/ajouts/${id}.txt`,{brut:1})).text();const x=await fetch(`ajouts/${id}.txt?v=${a.maj||0}`);if(!x.ok)throw 0;return frais[id]=await x.text()};
@@ -870,9 +889,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ma]');if(b
 const ouvreInstance=el=>{const key=el.dataset.adelInstance,initial=MOI[key]??el.innerText.replace(/\n{3,}/g,'\n\n').trim(),dlg=document.createElement('div');dlg.className='edi';dlg.innerHTML='<div role="dialog" aria-modal="true" aria-label="Modifier ce texte"><h2 style="font-size:24px">Modifier ce texte indépendamment</h2><textarea id="edi-instance" style="min-height:190px"></textarea><p class="aide" id="edi-instance-msg">Cette modification ne changera pas les autres mentions du fondateur.</p><div class="row"><button class="btn f" id="edi-instance-save">Enregistrer</button><button id="edi-instance-reset">Rétablir le texte d’origine</button><button id="edi-instance-cancel">Annuler</button></div></div>';document.body.append(dlg);const ta=dlg.querySelector('#edi-instance');ta.value=initial;ta.focus();const close=()=>dlg.remove();const save=async value=>{const next={...MOI};if(value==null)delete next[key];else next[key]=value.trim();dlg.querySelector('#edi-instance-msg').textContent='Enregistrement…';try{await enreg(j=>{j.textesIndependants||={};if(value==null)delete j.textesIndependants[key];else j.textesIndependants[key]=value.trim()},'Texte indépendant : '+key);MOI=next;appliqueTextesIndependants();close()}catch(e){dlg.querySelector('#edi-instance-msg').textContent="L’enregistrement n’a pas fonctionné. Réessaie."}};dlg.querySelector('#edi-instance-save').onclick=()=>{if(ta.value.trim())save(ta.value);else dlg.querySelector('#edi-instance-msg').textContent='Le texte ne peut pas être vide.'};dlg.querySelector('#edi-instance-reset').onclick=()=>save(null);dlg.querySelector('#edi-instance-cancel').onclick=close;dlg.onkeydown=e=>{if(e.key==='Escape')close()}};
 const ouvreE=n=>{const o=n._o??norm(n.data),el=document.createElement('div');el.className='edi';el.innerHTML='<div role="dialog" aria-modal="true" aria-label="Modifier ce texte"><h2 style="font-size:24px">Modifier ce texte</h2><textarea id="edt"></textarea><p class="aide" id="edm" aria-live="polite">Le même texte sera changé partout où il apparaît sur le site.</p><div class="row"><button class="btn f" id="edo">Enregistrer</button>'+(n._o?'<button id="edr">Remettre le texte d\'origine</button>':'')+'<button id="edm-hide" style="color:#a12622;border-color:#d99a98">Masquer / Supprimer ce bloc</button><button id="eda">Annuler</button></div></div>';document.body.append(el);const t=$('edt');t.value=norm(n.data);t.focus();
 const fin=async g=>{const m={...MO};if(g==null||norm(g)===o)delete m[o];else m[o]=norm(g);$('edm').textContent='Enregistrement…';try{await enreg(j=>{if(m[o]==null)delete j.textes[o];else j.textes[o]=m[o]},'Texte du site modifié');el.remove()}catch(e){$('edm').textContent="L'enregistrement n'a pas fonctionné. Vérifie ta connexion, puis réessaie."}};
-$('edo').onclick=()=>{if(norm(t.value))fin(t.value)};const _bh=$('edm-hide');if(_bh)_bh.onclick=async()=>{if(!confirm('Masquer ce bloc sur le site ? (Tu pourras le réafficher à tout moment depuis #gestion.)'))return;$('edm').textContent='Masquage en cours…';const key=norm(n._o??n.data).slice(0,220);window.ADEL_MASQUES=window.ADEL_MASQUES||[];if(!window.ADEL_MASQUES.includes(key))window.ADEL_MASQUES.push(key);try{await enreg(j=>{j.masques=j.masques||[];if(!j.masques.includes(key))j.masques.push(key)},'Bloc masqué');window.adelApplMasques?.();el.remove()}catch(e){window.adelApplMasques?.();el.remove();alert('Masqué localement (enregistre ta clé GitHub dans #gestion pour sauvegarder en ligne).')}}; $('eda').onclick=()=>el.remove();if($('edr'))$('edr').onclick=()=>fin(null);el.onkeydown=e=>{if(e.key==='Escape')el.remove()}};
+$('edo').onclick=()=>{if(norm(t.value))fin(t.value)};const _bh=$('edm-hide');if(_bh)_bh.onclick=async()=>{if(!confirm('Masquer ce bloc sur le site ? (Tu pourras le réafficher à tout moment depuis #gestion.)'))return;$('edm').textContent='Masquage en cours…';const key=norm(n._o??n.data).slice(0,220);window.ADEL_MASQUES=window.ADEL_MASQUES||[];if(!window.ADEL_MASQUES.includes(key))window.ADEL_MASQUES.push(key);try{await enreg(j=>{j.masques=j.masques||[];if(!j.masques.includes(key))j.masques.push(key)},'Bloc masqué');window.adelApplMasques?.();el.remove()}catch(e){window.adelApplMasques?.();el.remove();bulle('Masqué localement. Connecte-toi dans Gestion pour sauvegarder en ligne.')}}; $('eda').onclick=()=>el.remove();if($('edr'))$('edr').onclick=()=>fin(null);el.onkeydown=e=>{if(e.key==='Escape')el.remove()}};
 document.addEventListener('click',e=>{if(!document.body.classList.contains('edite')||e.target.closest('.outil,.edi,header')&&!e.target.closest('.ruban'))return;const bl=e.target.closest('[data-adel-custom-block]');if(bl){e.preventDefault();e.stopPropagation();ouvreBloc(bl.dataset.adelCustomBlock);return}const tx=e.target.closest('[data-ar]');if(tx){e.preventDefault();e.stopPropagation();ouvreA(...tx.dataset.ar.split('|'));return}const instance=e.target.closest('[data-adel-instance]');if(instance){e.preventDefault();e.stopPropagation();ouvreInstance(instance);return}e.preventDefault();e.stopPropagation();if(e.target.closest(HORS))return;let n=null;const p=document.caretPositionFromPoint?.(e.clientX,e.clientY),q=p?p.offsetNode:document.caretRangeFromPoint?.(e.clientX,e.clientY)?.startContainer;if(q?.nodeType===3&&norm(q.data)&&e.target.contains(q))n=q;else{const w=document.createTreeWalker(e.target,4);while(w.nextNode())if(norm(w.currentNode.data)){n=w.currentNode;break}}if(n&&!n.parentElement.closest(HORS))ouvreE(n)},true);
-const ouvreBloc=cle=>{const b=(window.ADEL_BLOCS||[]).find(z=>z.key===cle),page=location.hash||'#accueil';if(!b&&page.startsWith('#gestion')){alert('Ouvre d’abord la page où ajouter le bloc.');return}const el=document.createElement('div');el.className='edi';el.innerHTML=`<div role="dialog" aria-modal="true" aria-label="Bloc de texte"><h2 style="font-size:24px">${b?'Modifier ce bloc':'Nouveau bloc sur cette page'}</h2><p><label for="bk-t">Type</label> <select id="bk-t"><option value="p">Paragraphe</option><option value="h3">Sous-titre</option><option value="blockquote">Encadré</option></select> <label for="bk-p">Place</label> <select id="bk-p"><option value="fin">En bas de la page</option><option value="debut">En haut de la page</option></select></p><label for="bk-x">Texte</label><textarea id="bk-x" style="min-height:160px"></textarea><p class="aide" id="bk-m" aria-live="polite"></p><div class="row"><button class="btn f" id="bk-ok">Enregistrer</button>${b?'<button id="bk-del">Supprimer</button>':''}<button id="bk-non">Annuler</button></div></div>`;document.body.append(el);$('bk-t').value=b?.tag||'p';$('bk-p').value=b?.pos||'fin';$('bk-x').value=b?.text||'';$('bk-x').focus();
+const ouvreBloc=cle=>{const b=(window.ADEL_BLOCS||[]).find(z=>z.key===cle),page=location.hash||'#accueil';if(!b&&page.startsWith('#gestion')){bulle('Ouvre d’abord la page où ajouter le bloc.');return}const el=document.createElement('div');el.className='edi';el.innerHTML=`<div role="dialog" aria-modal="true" aria-label="Bloc de texte"><h2 style="font-size:24px">${b?'Modifier ce bloc':'Nouveau bloc sur cette page'}</h2><p><label for="bk-t">Type</label> <select id="bk-t"><option value="p">Paragraphe</option><option value="h3">Sous-titre</option><option value="blockquote">Encadré</option></select> <label for="bk-p">Place</label> <select id="bk-p"><option value="fin">En bas de la page</option><option value="debut">En haut de la page</option></select></p><label for="bk-x">Texte</label><textarea id="bk-x" style="min-height:160px"></textarea><p class="aide" id="bk-m" aria-live="polite"></p><div class="row"><button class="btn f" id="bk-ok">Enregistrer</button>${b?'<button id="bk-del">Supprimer</button>':''}<button id="bk-non">Annuler</button></div></div>`;document.body.append(el);$('bk-t').value=b?.tag||'p';$('bk-p').value=b?.pos||'fin';$('bk-x').value=b?.text||'';$('bk-x').focus();
 const envoie=async f=>{$('bk-m').textContent='Enregistrement…';$('bk-ok').disabled=true;try{await enreg(j=>{j.blocsPerso=f(j.blocsPerso||[])},'Bloc de texte');el.remove()}catch(e){$('bk-ok').disabled=false;$('bk-m').textContent='L’enregistrement n’a pas fonctionné. Ton texte est toujours là : réessaie.'}};
 $('bk-ok').onclick=()=>{const text=$('bk-x').value.trim();if(!text){$('bk-m').textContent='Le texte est vide.';return}const n={...(b||{key:'blk-'+Date.now(),page}),tag:$('bk-t').value,pos:$('bk-p').value,text};envoie(L=>b?L.map(z=>z.key===b.key?n:z):[...L,n])};
 if(b)$('bk-del').onclick=()=>{if(confirm('Supprimer définitivement ce bloc ?'))envoie(L=>L.filter(z=>z.key!==b.key))};$('bk-non').onclick=()=>el.remove();el.onkeydown=e=>{if(e.key==='Escape')el.remove()}};
@@ -971,14 +990,14 @@ async function exporterDocPDF(id){
 }
 document.addEventListener('click',e=>{
  const bd=e.target.closest('[data-export-doc]');
- if(bd){e.preventDefault();exporterDocPDF(bd.dataset.exportDoc).catch(()=>alert("L'export PDF n'a pas pu démarrer. Vérifie ta connexion puis réessaie."));return}
+ if(bd){e.preventDefault();exporterDocPDF(bd.dataset.exportDoc).catch(()=>bulle('L’export PDF n’a pas pu démarrer. Vérifie ta connexion.'));return}
 });
 
 let gNiv=null,gMat=null,gTyp=null,gRay=null,gEdit=null,gAj=null,gCas=null,gTexte=null,gExpl=null;
 function gestion(){
 const el=$('gcorps');
 if(!proprio){
- el.innerHTML=`<p>${etat==='cle'?'La clé enregistrée a été révoquée ou refusée.':etat==='erreur'?'La vérification n\'a pas abouti. Vérifie ta connexion, puis réessaie.':'Connecte-toi avec ton identifiant et ta clé GitHub pour ajouter des documents, modifier les textes ou gérer les niveaux.'}</p><label for="gd">Dépôt (propriétaire/nom)</label><input type="text" id="gd" value="${acces?.d||'adel-etudiants/adel-etudiants.github.io'}"><label for="gk">Clé (fine-grained token, lecture et écriture sur Contents)</label><input type="password" id="gk" autocomplete="off"><div class="row"><button class="btn f" id="go">Connexion</button></div><p class="aide" id="gm" aria-live="polite"></p>`;
+ el.innerHTML=`<p>${etat==='cle'?'La clé enregistrée a été révoquée ou refusée.':etat==='erreur'?'La vérification n\'a pas abouti. Vérifie ta connexion, puis réessaie.':'Connecte-toi avec ton identifiant et ta clé GitHub pour ajouter des documents, modifier les textes ou gérer les niveaux.'}</p><label for="gd">Dépôt (propriétaire/nom)</label><input type="text" id="gd" value="${acces?.d||'adeletudiants-svg/adel'}"><label for="gk">Clé (fine-grained token, lecture et écriture sur Contents)</label><input type="password" id="gk" autocomplete="off"><div class="row"><button class="btn f" id="go">Connexion</button></div><p class="aide" id="gm" aria-live="polite"></p>`;
  $('go').onclick=async()=>{const d=$('gd').value.trim(),k=$('gk').value.trim();if(!d||!k)return;$('gm').textContent='Vérification…';acces={d,k};try{await entre();sessionStorage.setItem(AC,JSON.stringify(acces))}catch(e){acces=null;$('gm').textContent=e.s===403?'Cette clé n\'a pas le droit d\'écrire sur le dépôt.':'Identifiant ou clé refusé.'}};
  return;
 }
@@ -1026,7 +1045,7 @@ $('gdeco').onclick=()=>{sessionStorage.removeItem(AC);acces=null;proprio=false;d
 $('gpub').onclick=async()=>{$('gmsg').textContent='Actualisation…';try{await entre();$('gmsg').textContent='À jour.'}catch(e){$('gmsg').textContent='Erreur.'}};
 const paintMasques=()=>{const ul=$('adel-masques-list');if(!ul)return;const L=window.ADEL_MASQUES||[];ul.innerHTML=L.length?L.map((k,i)=>`<li><span>${E(k)}</span><button data-unmask="${i}">Réafficher</button></li>`).join(''):'<li><span>Aucun bloc masqué.</span></li>'};
 paintMasques();
-$('adel-masques-list').onclick=async e=>{const b=e.target.closest('[data-unmask]');if(!b)return;const idx=+b.dataset.unmask;window.ADEL_MASQUES.splice(idx,1);try{await enreg(j=>{j.masques=window.ADEL_MASQUES},'Bloc réaffiché')}catch(err){alert('Le bloc n’a pas pu être réaffiché en ligne. Recharge la page et réessaie.')}window.adelApplMasques?.();paintMasques()};
+$('adel-masques-list').onclick=async e=>{const b=e.target.closest('[data-unmask]');if(!b)return;const idx=+b.dataset.unmask;window.ADEL_MASQUES.splice(idx,1);try{await enreg(j=>{j.masques=window.ADEL_MASQUES},'Bloc réaffiché')}catch(err){bulle('Réaffichage impossible en ligne. Recharge la page et réessaie.')}window.adelApplMasques?.();paintMasques()};
 $('gaj').onclick=async()=>{
   const titre=$('gt').value.trim();if(!titre){$('gajm').textContent='Titre requis.';return}
   const type=$('gtype').value,niveau=$('gniv').value,matiere=$('gmat').value.trim(),domaine=$('gdom').value.trim(),desc=$('gdesc').value.trim(),source=$('gsource').value.trim(),date=$('gdate').value.trim(),rayonK=$('gray').value,remplace=$('gremp').value.trim();
@@ -1074,7 +1093,7 @@ const ouvreEditeurAjout=async a=>{
       const r=await fetch(`ajouts/${encodeURIComponent(a.id)}.txt?v=${Date.now()}`,{cache:'no-cache'});
       txt=r.ok?await r.text():await corpsAj(a.id).catch(()=>'');
     }
-    ta.value=txt;
+    ta.value=txt;el.removeAttribute('aria-busy');
     msg.textContent=txt?'Prêt. Chaque enregistrement met aussi à jour le PDF automatiquement via GitHub Actions.':'Aucun fichier texte enregistré pour l’instant : colle ou saisis le texte ici pour créer une version modifiable.';
   }catch(err){msg.textContent='Impossible de charger le texte existant. Tu peux le coller ici et enregistrer.'}
   el.querySelector('#ea-dl').onclick=()=>{
@@ -1099,7 +1118,7 @@ const ouvreEditeurAjout=async a=>{
 $('gliste').onclick=async e=>{
   const be=e.target.closest('[data-edit]');
   if(be){const a=AJ.find(z=>z.id===be.dataset.edit);if(a)ouvreEditeurAjout(a);return}
-  const b=e.target.closest('[data-supp]');if(!b)return;const id=b.dataset.supp;const a=AJ.find(z=>z.id===id);if(!confirm('Supprimer « '+(a?.titre||id)+' » ?'))return;try{await enreg(j=>{j.ajouts=j.ajouts.filter(z=>z.id!==id)},'Suppression '+id);if(a?.texteDisponible)await efface(`ajouts/${id}.txt`).catch(()=>{});if(a?.fichierOriginal)await efface(a.fichierOriginal).catch(()=>{});gestion()}catch(err){alert('Erreur suppression.')}
+  const b=e.target.closest('[data-supp]');if(!b)return;const id=b.dataset.supp;const a=AJ.find(z=>z.id===id);if(!confirm('Supprimer « '+(a?.titre||id)+' » ?'))return;try{await enreg(j=>{j.ajouts=j.ajouts.filter(z=>z.id!==id)},'Suppression '+id);if(a?.texteDisponible)await efface(`ajouts/${id}.txt`).catch(()=>{});if(a?.fichierOriginal)await efface(a.fichierOriginal).catch(()=>{});gestion()}catch(err){bulle('Erreur lors de la suppression. Vérifie ta connexion.')}
 };
 }
 
@@ -1189,7 +1208,7 @@ function barre(){document.querySelector('[data-barre]')?.remove();const v=docume
  window.adelOuvrirRevisions=o=>espace(o||'revoir');
  window.adelNbRevoir=()=>Object.keys(S.rev||{}).length;
  window.adelNbFav=()=>Object.keys(S.fav||{}).length;}
-function bulle(t){document.querySelector('.bulle')?.remove();const d=document.createElement('div');d.className='bulle';d.setAttribute('role','status');d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2200)}
+function bulle(t,ms=3200){document.querySelector('.bulle')?.remove();const d=document.createElement('div');d.className='bulle';d.setAttribute('role','status');d.setAttribute('aria-live','polite');d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),ms)}
 function espace(onglet='classement'){const el=document.createElement('div');el.className='edi';
  const avIco=`<svg class="coupe-c" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" fill="currentColor" fill-opacity=".18"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>`;
  el.innerHTML=`<div class="cl-dlg" role="dialog" aria-modal="true" aria-label="Mon espace" data-espace style="max-height:85vh;overflow:auto"><button type="button" class="croix" data-x="non" aria-label="Fermer">✕</button><h2 class="cl-titre">${avIco}<span>Mon espace</span></h2><div class="onglets"></div><div data-z></div></div>`;
@@ -1246,7 +1265,7 @@ const lancePaillettes=zone=>{if(!zone||matchMedia('(prefers-reduced-motion:reduc
 const avatar=p=>{let n=0;for(const c of p)n=(n*31+c.charCodeAt(0))%360;return `<i class="av-j" style="background:hsl(${n} 60% 35%)">${E([...p][0].toUpperCase())}</i>`};
 function classement(){espace('classement')}
 /* === Dernière mise à jour affichée dans Paramètres (changer version pour rallumer le point rouge) === */
-const ADEL_MAJ={version:'2026-12-27',texte:'Nouveau : tu peux maintenant inviter un ami sur ADeL depuis Paramètres.'};
+const ADEL_MAJ={version:'2026-12-27-ux',texte:'Améliorations : partage WhatsApp avec aperçu, mode hors ligne visible, invitation d’un ami et lecture mobile affinée.'};
 window.ADEL_MAJ=ADEL_MAJ;
 const moisActuel=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
 const majBadges=()=>{
@@ -1351,7 +1370,7 @@ function exporterFichesPDFLocal(matKey,idx,d,liste){
     const total=doc.getNumberOfPages();for(let p=1;p<=total;p++){doc.setPage(p);police(8,false,[99,103,112]);doc.text('ADeL · Académie de droit en ligne',M,289);doc.text(p+' / '+total,192,289,{align:'right'})}
     const nom=(d.titre+(liste.length>1?' fiches de revision':' fiche '+(liste[0].i+1))).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,'-').toLowerCase();
     doc.save(nom+'.pdf');
-  }).catch(e=>{console.error(e);alert('Le PDF n’a pas pu être créé. Vérifie ta connexion puis réessaie.')});
+  }).catch(e=>{console.error(e);bulle('Le PDF n’a pas pu être créé. Vérifie ta connexion.')});
 }
 document.addEventListener('click',e=>{
   const bt=e.target.closest('[data-pdf]');
@@ -1393,7 +1412,7 @@ window.addEventListener('click',async e=>{
       }
     }catch(x){}
   }
-  exporterTextePDF(c).catch(()=>url?window.open(url,'_blank','noopener'):alert('Le PDF n’a pas pu être chargé. Vérifie ta connexion puis réessaie.'));
+  exporterTextePDF(c).catch(()=>url?window.open(url,'_blank','noopener'):bulle('Le PDF n’a pas pu être chargé. Vérifie ta connexion.'));
 },true);
 /* une flèche : vers le bas quand on descend, vers le haut quand on remonte */
 {const b=document.createElement('button');b.type='button';b.className='haut';b.hidden=true;document.body.append(b);let avant=scrollY,bas=false;
@@ -1618,7 +1637,7 @@ b.addEventListener('click',function(){
   +'</div>';
   document.body.append(el);
   var close=function(){el.remove()};
-    var btnInv=el.querySelector('[data-inviter]');if(btnInv)btnInv.onclick=async function(){var url=location.origin+location.pathname;var msg='Rejoins-moi sur ADeL (Académie de droit en ligne) pour réviser le droit sénégalais et OHADA : cours, quiz, codes et fiches PDF gratuits ! ';if(navigator.share){try{await navigator.share({title:'ADeL — Académie de droit en ligne',text:msg,url:url});return}catch(e){if(e&&e.name==='AbortError')return}}try{await navigator.clipboard.writeText(msg+url);if(typeof bulle==='function')bulle('Lien copié ! Envoie-le à un ami.');else alert('Lien copié : '+url)}catch(e){window.prompt('Copie ce lien pour inviter un ami :',msg+url)}};
+    var btnInv=el.querySelector('[data-inviter]');if(btnInv)btnInv.onclick=async function(){var url=location.origin+location.pathname;var msg='Rejoins-moi sur ADeL (Académie de droit en ligne) pour réviser le droit sénégalais et OHADA : cours, quiz, codes et fiches PDF gratuits ! ';if(navigator.share){try{await navigator.share({title:'ADeL — Académie de droit en ligne',text:msg,url:url});return}catch(e){if(e&&e.name==='AbortError')return}}try{await navigator.clipboard.writeText(msg+url);if(typeof bulle==='function')bulle('Lien copié ! Envoie-le à un ami.');else bulle('Lien copié ! Envoie-le à un ami.')}catch(e){window.prompt('Copie ce lien pour inviter un ami :',msg+url)}};
 el.querySelector('[data-f]').onclick=close;
   el.onclick=function(e){if(e.target===el)close()};
   el.onkeydown=function(e){if(e.key==='Escape')close()};
@@ -1650,6 +1669,44 @@ el.querySelector('[data-f]').onclick=close;
     }
   };
 });
+})();
+</script>
+<script id="adel-ux-runtime">
+(function(){
+  /* Bandeau hors ligne discret */
+  function majReseau(){
+    var b=document.getElementById('adel-offline-ban');
+    if(!navigator.onLine){
+      if(!b){b=document.createElement('div');b.id='adel-offline-ban';b.className='adel-offline';b.setAttribute('role','status');b.textContent='Mode hors ligne — contenu enregistré sur l’appareil';document.body.prepend(b)}
+    }else if(b){b.remove()}
+  }
+  addEventListener('offline',majReseau);
+  addEventListener('online',function(){majReseau();if(typeof bulle==='function')bulle('Connexion rétablie.')});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',majReseau);else majReseau();
+  /* Restauration du focus à la fermeture des modales + support clavier Escape global */
+  var lastTrigger=null;
+  document.addEventListener('click',function(e){
+    var btn=e.target&&e.target.closest&&e.target.closest('button,a');
+    if(btn&&!btn.closest('.edi'))lastTrigger=btn;
+  },true);
+  var mo=new MutationObserver(function(muts){
+    muts.forEach(function(m){
+      m.removedNodes.forEach(function(n){
+        if(n.nodeType===1&&n.classList&&n.classList.contains('edi')&&lastTrigger&&lastTrigger.isConnected){
+          try{lastTrigger.focus({preventScroll:true})}catch(err){}
+          lastTrigger=null;
+        }
+      });
+    });
+  });
+  if(document.body)mo.observe(document.body,{childList:true});
+  else document.addEventListener('DOMContentLoaded',function(){mo.observe(document.body,{childList:true})});
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    var open=[...document.querySelectorAll('.edi')];
+    var top=open[open.length-1];
+    if(top){var x=top.querySelector('.croix,[data-f],[data-x="non"],[data-x]');if(x)x.click();else top.remove()}
+  });
 })();
 </script>
 </body></html>

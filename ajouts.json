@@ -718,5 +718,9 @@
    "pos": "debut",
    "text": "La bibliothèque est encore en chantier👷‍♂️🙂‍↕️"
   }
- ]
+ ],
+ "textesFen": {
+  "Un commentaire public apparaît après validation. Un commentaire privé n’est visible que par l’administrateur. N’écris aucune information personnelle.": "Un commentaire public apparaît après validation. Un commentaire privé n’est visible que par l’administrateur.",
+  "Meilleur juriste du mois dernier": "Meilleur Juriste du mois"
+ }
 }

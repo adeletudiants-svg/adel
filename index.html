@@ -412,6 +412,19 @@ header nav a[aria-current]{background:var(--k);color:#fff;font-weight:700}
 .cm-edraw-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .cm-edraw-act button{min-height:36px;padding:6px 12px;border-radius:8px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:700 13px/1.1 "Atkinson Hyperlegible",sans-serif;cursor:pointer}
 .cm-edraw-act button.del{border-color:#b42318;color:#b42318;margin-left:auto}
+.avis-sec{background:light-dark(#f3effe,#1b172b);padding-block:clamp(40px,5.5vw,70px)}
+.avis-sec p.avis-sub{font-size:17.5px;margin:8px 0 22px;max-width:62ch}
+.avis-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin:0 0 24px}
+.avis-card{background:light-dark(#fff,#252038);border:2px solid light-dark(#14121f18,#ffffff22);border-radius:18px;padding:18px 20px;box-shadow:0 6px 20px light-dark(#14121f0c,#00000033);display:flex;flex-direction:column;gap:8px}
+.avis-stars{color:#c97a00;font-size:16px;letter-spacing:1px}
+.avis-txt{margin:0;font-size:15.5px;line-height:1.5;color:var(--ink)}
+.avis-meta{margin-top:auto;font-size:13.5px;color:var(--soft);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.avis-tag{display:inline-block;padding:2px 8px;border-radius:99px;background:light-dark(#fff3b0,#3a3412);color:var(--ink);font:700 12px/1.2 "Atkinson Hyperlegible",sans-serif}
+.avis-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:99px;background:#db1420;color:#fff;font:800 12px/1 "Atkinson Hyperlegible",sans-serif}
+.avis-alert{margin:0 0 16px;padding:12px 14px;border-radius:12px;border:2px solid #db1420;background:light-dark(#fff0f0,#3a1518);color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
+.av-stars-pick{display:flex;gap:6px;margin:6px 0 12px}
+.av-stars-pick button{min-width:42px;min-height:42px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:#94a3b8;font-size:20px;cursor:pointer}
+.av-stars-pick button.on{border-color:#c97a00;background:light-dark(#fff8db,#3a3110);color:#c97a00}
 #gliste li[data-gitem]{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .g-menu{position:relative;flex:none}
 .g-menu>summary{list-style:none;cursor:pointer;min-width:40px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:800 20px/1 sans-serif;user-select:none}
@@ -460,6 +473,7 @@ input[type=search],select{font:17px "Atkinson Hyperlegible",sans-serif;min-heigh
 <section class="acc t1"><div class="w dx"><div><h2>La bibliothèque</h2><p style="font-size:19px;margin:10px 0 18px">Les textes se lisent ici, article par article, et se téléchargent en PDF.</p><ul class="ryl" id="hbib"></ul><a class="btn f" href="#bibliotheque">Ouvrir la bibliothèque</a></div><div id="hano"></div></div></section>
 <section class="acc cher" style="padding-block:clamp(44px,6vw,84px)"><div class="w"><h2>Chercher</h2><p>Choisis un mode de révision ou cherche une notion, un article ou un exercice.</p><div class="tls" id="htyp"></div><form class="ch" id="fch"><input type="search" aria-label="Chercher une ressource" placeholder="Exemple : fiche sur la nullité" id="q0"><button class="btn f">Chercher</button></form></div></section>
 <section class="acc" id="home-com" hidden><div class="w"></div></section>
+<section class="acc avis-sec" id="avis-home" aria-labelledby="t-avis-home"><div class="w"><h2 id="t-avis-home">Avis de la phase test</h2><p class="avis-sub">Avis recueillis pendant la phase test. Vos retours nous aident à améliorer ADeL avant le déploiement.</p><div class="avis-grid" id="avis-home-grid"></div><div class="acts"><button type="button" class="btn f" id="avis-home-btn">Donner mon avis</button></div></div></section>
 <section class="acc t2"><div class="w abo"><span data-prof="ok"></span><div><h2>Pourquoi ADeL ?</h2><p>Beaucoup d'étudiants révisent encore avec des supports de droit français. ADeL réunit les textes sénégalais au même endroit et renvoie toujours à l'article.</p><div class="acts"><a class="btn f" href="#apropos">En savoir plus</a><a class="btn" href="mailto:adel.etudiants@gmail.com">Nous écrire</a></div></div></div></section>
 </main>
 <style>.cher .btn.f{background:var(--s);color:var(--st);border-color:var(--s)}</style>
@@ -1713,8 +1727,9 @@ el.innerHTML=`
   <button type="button" role="tab" data-gtab="biblio" aria-selected="${curTab==='biblio'}">Bibliothèque (${allAJ.length})</button>
   <button type="button" role="tab" data-gtab="cours" aria-selected="${curTab==='cours'}">Cours &amp; Cartes</button>
   <button type="button" role="tab" data-gtab="com" aria-selected="${curTab==='com'}">Communauté</button>
-  <button type="button" role="tab" data-gtab="reglages" aria-selected="${curTab==='reglages'}">Réglages</button>
+  <button type="button" role="tab" data-gtab="reglages" aria-selected="${curTab==='reglages'}">Réglages<span class="avis-badge" id="g-avis-badge" hidden>0</span></button>
 </nav>
+<div class="avis-alert" id="g-avis-alert" hidden><span id="g-avis-alert-txt"></span><button type="button" class="btn f" id="g-avis-open" style="min-height:36px;padding:6px 12px">Voir les avis</button></div>
 <section class="st" data-gsec="reglages"><h2>Modifier les textes sur place</h2><p class="aide">Ouvre la page voulue, touche « Modifier les textes » puis « + Ajouter un bloc ». Pour une carte mentale, ouvre-la puis touche « Modifier » en plein écran.</p></section>
 <section class="st" data-gsec="biblio">
   <details class="g-add">
@@ -1778,6 +1793,14 @@ const applyGTab=t=>{
 };
 el.querySelectorAll('[data-gtab]').forEach(b=>b.onclick=()=>applyGTab(b.dataset.gtab));
 setTimeout(()=>applyGTab(window._adelGTab||'biblio'),0);
+if(typeof avis==='function'){
+  avis({action:'stats'}).then(r=>{
+    const n=Number(r.non_vus||0),bd=$('g-avis-badge'),al=$('g-avis-alert'),tx=$('g-avis-alert-txt');
+    if(bd){bd.textContent=String(n);bd.hidden=!n}
+    if(al&&tx){tx.textContent=n>1?`Vous avez ${n} nouveaux avis ou messages privés non lus.`:'Vous avez 1 nouvel avis ou message privé non lu.';al.hidden=!n}
+  }).catch(()=>{});
+}
+if($('g-avis-open'))$('g-avis-open').onclick=()=>{applyGTab('reglages');$('ad-c')?.scrollIntoView({behavior:'smooth',block:'center'});$('ad-c')?.focus()};
 let gFilt='tout',gPage=1;
 const G_PER_PAGE=10;
 const applyGFilt=(resetPage)=>{
@@ -2457,18 +2480,61 @@ document.addEventListener('click',e=>{
 });
 const br0=barre;barre=function(){br0();const v=document.querySelector('.v:not([hidden])');if(v?.id!=='matiere'||tab!=='fiches'||!D[m]?.fiches?.some(x=>x&&x.f))return;const d=document.createElement('div');d.className='w';d.dataset.barre='';const p=document.createElement('button');p.type='button';p.className='btn';p.innerHTML=pdfIco+'<span>Fiches en PDF</span>';p.onclick=()=>exporterFichesPDF(m,null);d.append(p);const t=v.querySelector(':scope>.top,:scope>.hero');t?t.after(d):v.prepend(d)};
 /* commentaires et suggestions, validés dans Gestion */
-const avis=async o=>{const r=await fetch('api/avis',{method:'POST',body:JSON.stringify(o)}).catch(()=>{throw new Error('Connecte-toi à Internet, puis réessaie.')}),j=await r.json().catch(()=>({erreur:'Les commentaires ne sont pas encore activés.'}));if(!r.ok||j.erreur)throw new Error(j.erreur||'Indisponible.');return j};
+const avis=async o=>{const r=await fetch('/api/avis',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).catch(()=>{throw new Error('Connecte-toi à Internet, puis réessaie.')}),j=await r.json().catch(()=>({erreur:'Le serveur d’avis n’est pas encore activé.'}));if(!r.ok||j.erreur)throw new Error(j.erreur||'Indisponible.');return j};
+const chargeAvisPublics=async()=>{
+  const grid=$('avis-home-grid');if(!grid)return;
+  try{
+    const r=await avis({action:'liste'});
+    const L=Array.isArray(r.liste)?r.liste:[];
+    if(!L.length){grid.innerHTML='<p class="aide" style="margin:0">Aucun avis publié pour le moment. Sois le premier à partager ton retour !</p>';return}
+    grid.innerHTML=L.slice(0,9).map(c=>{
+      const n=Math.min(5,Math.max(1,Number(c.note)||5));
+      const stars='★'.repeat(n)+'☆'.repeat(5-n);
+      return `<article class="avis-card"><div class="avis-stars" aria-label="${n} sur 5">${stars}</div><p class="avis-txt">${E(c.texte)}</p><div class="avis-meta"><b>${E(c.pseudo||'Anonyme')}</b>${c.niveau?`<span>· ${E(c.niveau)}</span>`:''}<span class="avis-tag">Phase test</span></div></article>`;
+    }).join('');
+  }catch(_){
+    grid.innerHTML='<p class="aide" style="margin:0">Les avis s’afficheront ici dès l’activation du serveur Cloudflare.</p>';
+  }
+};
+setTimeout(chargeAvisPublics,400);
 function commentaires(){const h=location.hash||'#accueil',v=document.querySelector('.v:not([hidden])');
  const titre=v?.id==='matiere'?D[m].titre+' : '+tab:(cible()?.[1]||v?.querySelector('h1')?.textContent.trim()||'ADeL');
  const sujet=encodeURIComponent('Avis ADeL : '+titre);
+ let note=5;
  const el=document.createElement('div');el.className='edi';
- el.innerHTML=`<div role="dialog" aria-modal="true" aria-label="Donner mon avis" style="max-height:85vh;overflow:auto"><button type="button" class="croix" data-x="non" aria-label="Fermer">✕</button><h2>Donner mon avis</h2><p style="margin:12px 0">Les avis et commentaires en ligne ne sont pas encore activés.</p><p style="margin:0 0 18px">En attendant, tu peux nous écrire directement par e-mail (remarque, erreur repérée, suggestion ou message) à l’adresse : <a href="mailto:adel.etudiants@gmail.com?subject=${sujet}"><b>adel.etudiants@gmail.com</b></a></p><div class="row"><a class="btn f" href="mailto:adel.etudiants@gmail.com?subject=${sujet}">Écrire par e-mail</a><button type="button" class="btn" data-x="non">Fermer</button></div></div>`;
- document.body.append(el);el.onclick=e=>{if(e.target===el)el.remove()};el.onkeydown=e=>{if(e.key==='Escape')el.remove()};el.querySelector('.croix')?.focus()}
+ el.innerHTML=`<div role="dialog" aria-modal="true" aria-label="Donner mon avis" style="max-height:90vh;overflow:auto"><button type="button" class="croix" data-x="non" aria-label="Fermer">✕</button><h2>Donner mon avis</h2><p style="margin:8px 0 12px">Ton retour en phase test nous aide à améliorer ADeL avant le déploiement.</p>
+ <label for="av-ps">Prénom ou pseudo (optionnel)</label><input type="text" id="av-ps" placeholder="Ex. Fatou (ou laisse vide pour Anonyme)">
+ <label for="av-niv">Niveau</label><select id="av-niv"><option value="">Choisir...</option><option value="L1">Licence 1</option><option value="L2">Licence 2</option><option value="L3">Licence 3</option><option value="Master">Master</option><option value="Autre">Autre</option></select>
+ <label>Note globale</label><div class="av-stars-pick" id="av-stars">${[1,2,3,4,5].map(i=>`<button type="button" data-n="${i}" class="on" aria-label="${i} étoile${i>1?'s':''}">★</button>`).join('')}</div>
+ <label for="av-txt">Ton avis ou ta suggestion</label><textarea id="av-txt" style="min-height:110px" placeholder="Ce qui t’aide, ce qui te gêne, ou une erreur repérée..."></textarea>
+ <label style="display:flex;align-items:center;gap:8px;font-weight:400;margin:10px 0"><input type="checkbox" id="av-priv" style="width:20px;height:20px;min-height:20px"> Garder ce message privé (ne pas afficher publiquement)</label>
+ <input type="text" id="av-hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+ <p class="aide" id="av-msg" aria-live="polite" style="margin:6px 0"></p>
+ <div class="row"><button type="button" class="btn f" id="av-send">Envoyer mon avis</button><button type="button" class="btn" data-x="non">Fermer</button></div>
+ <p class="aide" style="margin-top:10px">Besoin d’envoyer une capture d’écran ? <a href="mailto:adel.etudiants@gmail.com?subject=${sujet}">Écris par e-mail</a>.</p></div>`;
+ document.body.append(el);
+ const paintStars=()=>el.querySelectorAll('#av-stars button').forEach(b=>b.classList.toggle('on',+b.dataset.n<=note));
+ el.querySelector('#av-stars').onclick=e=>{const b=e.target.closest('[data-n]');if(b){note=+b.dataset.n;paintStars()}};
+ el.querySelector('#av-send').onclick=async()=>{
+   const texte=el.querySelector('#av-txt').value.trim(),msg=el.querySelector('#av-msg'),btn=el.querySelector('#av-send');
+   if(texte.length<5){msg.textContent='Écris au moins quelques mots avant d’envoyer.';return}
+   btn.disabled=true;msg.textContent='Envoi en cours...';
+   try{
+     const r=await avis({action:'envoyer',pseudo:el.querySelector('#av-ps').value,niveau:el.querySelector('#av-niv').value,note,texte,type:el.querySelector('#av-priv').checked?'prive':'commentaire',cible:h,titre,website:el.querySelector('#av-hp').value});
+     msg.textContent=r.message||'Merci pour ton avis !';
+     el.querySelector('#av-txt').value='';
+     if(r.publie)chargeAvisPublics();
+     setTimeout(()=>el.remove(),1500);
+   }catch(err){
+     btn.disabled=false;msg.textContent=err.message||'Erreur lors de l’envoi.';
+   }
+ };
+ el.onclick=e=>{if(e.target===el)el.remove()};el.onkeydown=e=>{if(e.key==='Escape')el.remove()};el.querySelector('.croix')?.focus()}
 window.adelOuvrirAvis=commentaires;
-document.addEventListener('click',e=>{const l=e.target.closest('#lavis');if(l){e.preventDefault();commentaires()}});
+document.addEventListener('click',e=>{const l=e.target.closest('#lavis,#avis-home-btn');if(l){e.preventDefault();commentaires()}});
 /* validation dans la page Gestion */
 {const s=document.createElement('section');s.className='w st';s.innerHTML='<h2>Commentaires et suggestions</h2><label for="ad-c">Mot de passe des commentaires</label><input type="password" id="ad-c" autocomplete="off"><div class="row"><button type="button" class="btn">Afficher les messages</button></div><div aria-live="polite"></div>';$('gestion').append(s);
- const L=s.lastElementChild,go=async(action,id)=>{try{const r=await avis({action,id,cle:s.querySelector('input').value});L.innerHTML=r.liste.map(c=>`<p><small>${E(c.titre)} · <a href="${E(c.cible.startsWith('#')?c.cible:'#accueil')}">voir</a> · ${c.type==='commentaire'?(c.publie?'publié':'à valider'):'commentaire privé'}</small><br><b>${E(c.pseudo||'Anonyme')}</b> : ${E(c.texte)}<br>${c.type==='commentaire'&&!c.publie?`<button type="button" data-a1="publier" data-id="${+c.id}">Publier</button> `:''}<button type="button" data-a1="supprimer" data-id="${+c.id}">Supprimer</button></p>`).join('')||'<p>Aucun message.</p>'}catch(e){L.textContent=e.message}};
+ const L=s.lastElementChild,go=async(action,id)=>{try{const r=await avis({action,id,cle:s.querySelector('input').value});const nv=Number(r.non_vus||0),bd=$('g-avis-badge'),al=$('g-avis-alert');if(bd){bd.textContent=String(nv);bd.hidden=!nv}if(al)al.hidden=!nv;L.innerHTML=r.liste.map(c=>`<p><small>${E(c.titre)} · <a href="${E(c.cible.startsWith('#')?c.cible:'#accueil')}">voir</a> · ${c.type==='commentaire'?(c.publie?'public':'masqué'):'privé'}</small><br><b>${E(c.pseudo||'Anonyme')}</b>${c.niveau?' ('+E(c.niveau)+')':''} : ${E(c.texte)}<br>${c.type==='prive'||!c.publie?`<button type="button" data-a1="publier" data-id="${+c.id}">Rendre public</button> `:''}<button type="button" data-a1="supprimer" data-id="${+c.id}">Supprimer</button></p>`).join('')||'<p>Aucun message.</p>'}catch(e){L.textContent=e.message}};
  s.querySelector('.btn').onclick=()=>go('attente');
  L.onclick=e=>{const b=e.target.closest('[data-a1]');if(b&&(b.dataset.a1!=='supprimer'||confirm('Supprimer ce message ?')))go(b.dataset.a1,+b.dataset.id)}}
 /* Téléchargement PDF unifié : fichier réel (pdf/ ou joint), sinon génération jsPDF */

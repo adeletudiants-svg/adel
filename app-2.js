@@ -51,7 +51,7 @@ function showBanner(){
     };
   }else{
     ban.innerHTML='<span class="pwa-ban-i" aria-hidden="true">A</span>'
-      +'<div class="pwa-ban-txt"><b>ADeL sur ton écran d’accueil</b>Appuie sur <b>Partager</b> <svg class="ios-sh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-label="Partager"><path d="M12 3v12"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> en bas de l’écran, puis sur <b>« Sur l’écran d’accueil »</b>.</div>'
+      +'<div class="pwa-ban-txt"><b>ADeL sur ton écran d’accueil</b>Appuie sur <b>Partager</b> <svg class="ios-sh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-label="Partager"><path d="M12 3v12"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> en bas de l’écran, puis sur <b>« Sur l’écran d’accueil »</b>.</div>'
       +'<button type="button" class="pwa-x" data-no aria-label="Fermer">×</button>';
   }
   ban.querySelector('[data-no]').onclick=hideLater;
@@ -104,7 +104,7 @@ b.addEventListener('click',function(){
       +'</ul>'
       +'<div class="pm-guide">'
         +'<div><b>Android (Chrome) :</b> appuie sur le menu <b>⋮</b> en haut à droite, puis sur <b>« Installer l’application »</b> ou <b>« Ajouter à l’écran d’accueil »</b>.</div>'
-        +'<div><b>iPhone / iPad (Safari) :</b> appuie sur l’icône <b>Partager</b> <svg class="ios-sh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-label="Partager"><path d="M12 3v12"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> (le carré avec une flèche vers le haut) en bas de l’écran, puis sur <b>« Sur l’écran d’accueil »</b>.</div>'
+        +'<div><b>iPhone / iPad (Safari) :</b> appuie sur l’icône <b>Partager</b> <svg class="ios-sh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-label="Partager"><path d="M12 3v12"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> (le carré avec une flèche vers le haut) en bas de l’écran, puis sur <b>« Sur l’écran d’accueil »</b>.</div>'
       +'</div>'
       +(standalone?'<p class="aide" style="margin:10px 0 0"><b>Déjà installée :</b> ADeL est déjà lancée comme une application.</p>':'<button type="button" class="btn f pm-inst" data-inst>Installer ADeL sur mon appareil</button><p class="aide" data-inst-msg style="margin:8px 0 0"></p>')
     +'</div>'
@@ -140,7 +140,7 @@ el.querySelector('[data-f]').onclick=close;
     }
     if(imsg){
       imsg.textContent=isIOS()
-        ?'Sur iPhone / iPad, utilise l’icône Partager (carré avec une flèche vers le haut) en bas de Safari, puis « Sur l’écran d’accueil ».'
+        ?'Sur iPhone / iPad, utilise l’icône Partager (carré avec une flèche vers le haut) en bas de Safari, puis « Sur l’écran d’accueil ».'
         :'Si l’invite directe n’apparaît pas encore, recharge la page ou ouvre le menu ⋮ de ton navigateur puis « Installer l’application ».';
     }
   };

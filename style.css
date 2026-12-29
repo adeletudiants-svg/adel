@@ -694,3 +694,20 @@ html body .tyb .pas.viv{flex:none;width:30px;height:30px}
 
 @media(min-width:360px) and (max-width:900px){html body header .w .cl-top{right:116px!important}}
 @media(max-width:600px){html body .ruban .w{min-height:52px;padding-block:4px}html body .ruban a,html body .ruban a q{font-size:16px!important}}
+
+/* Fenêtre d'installation : seul le titre passe à la ligne */
+html body .pwa-ban .pwa-ban-txt b{display:inline;font-size:inherit;margin:0}
+html body .pwa-ban .pwa-ban-txt>b:first-child{display:block;font-size:14.5px;margin-bottom:2px}
+html body .pwa-ban .pwa-ban-txt svg{display:inline-block;width:16px;height:16px;vertical-align:-3px}
+/* À propos : une carte par rubrique */
+html body #apropos .ab{display:grid;gap:14px;margin-top:40px}
+html body #apropos .ab>section{margin:0;padding:18px;border:1px solid var(--line);border-left:6px solid #4b2bbf;border-radius:16px;background:var(--pane)}
+html body #apropos .ab>section:nth-child(2){border-left-color:#1f4fd1}
+html body #apropos .ab>section:nth-child(3){border-left-color:#0b6674}
+html body #apropos .ab>section:nth-child(4){border-left-color:#8c1c6b}
+html body #apropos .ab h2{margin:0 0 10px;font-size:21px}
+html body #apropos .ab p:last-child{margin-bottom:0}
+/* Méthodologie en bas d'un cours */
+html body article.cr.meth-carte{display:block;margin-top:24px;padding:20px 18px;border:2px solid var(--line);border-left:6px solid #d94f00;border-radius:16px;background:var(--pane)}
+html body .meth-carte h2{margin:0 0 8px;font-size:21px}
+html body .meth-carte p{margin:0 0 14px}

@@ -211,7 +211,7 @@ function niveau(l){
     return;
   }
   const aj=AJ.filter(a=>!['code','decision','quiz','cartes','annot'].includes(a.type)&&a.niveau===v[0]);
-  $('ncorps').innerHTML=foldTools()+'<div class="adel-fold-zone" data-adel-fold-zone>'+[v[1],...matsDe(l)].map(blocMat).join('')+'</div>'+D.bientot[l].map(b=>`<div class="adel-fold--disabled" aria-disabled="true"><b>${E(b[0])}</b><em>En préparation</em></div>`).join('')+(aj.length?`<article class="cr"><div><h2>Autres ressources</h2><p>Ajoutées récemment.</p></div>${lisAj(aj)}</article>`:'')+`<article class="cr" style="border:0"><div><h2>Méthodologie générale</h2></div><div><p>Cas pratique, fiche d'arrêt, dissertation, commentaire : les règles de forme comptent dans chaque matière.</p><a class="btn" href="#methode">Voir la méthodologie</a></div></article>`;
+  $('ncorps').innerHTML=foldTools()+'<div class="adel-fold-zone" data-adel-fold-zone>'+[v[1],...matsDe(l)].map(blocMat).join('')+'</div>'+D.bientot[l].map(b=>`<div class="adel-fold--disabled" aria-disabled="true"><b>${E(b[0])}</b><em>En préparation</em></div>`).join('')+(aj.length?`<article class="cr"><div><h2>Autres ressources</h2><p>Ajoutées récemment.</p></div>${lisAj(aj)}</article>`:'')+`<article class="cr meth-carte"><div><h2>Méthodologie générale</h2></div><div><p>Cas pratique, fiche d'arrêt, dissertation, commentaire : les règles de forme comptent dans chaque matière.</p><a class="btn" href="#methode">Voir la méthodologie</a></div></article>`;
 }
 
 const plat=x=>String(x).replace(/<[^>]+>/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ').toLowerCase();

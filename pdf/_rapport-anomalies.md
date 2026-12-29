@@ -1,6 +1,6 @@
 # Rapport automatique de vérification PDF ADeL (29 décembre 2026)
 
-Codes/lois (`texte-*.js` / Gestion) : **10** · Packs de fiches (`matiere-*.js`) : **21** · PDF externes convertis : **58** · Anomalies détectées : **15**
+Codes/lois (`texte-*.js` / Gestion) : **10** · Packs de fiches (`matiere-*.js`) : **22** · PDF externes convertis : **58** · Anomalies détectées : **15**
 
 - **Code gazier 2020.pdf** : PDF scanné (aucun texte extractible automatiquement — à traiter par OCR ou manuellement).
 - **Code pastoral 2023 (JO 7696).pdf** : PDF scanné (aucun texte extractible automatiquement — à traiter par OCR ou manuellement).

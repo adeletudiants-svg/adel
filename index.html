@@ -422,6 +422,11 @@ header nav a[aria-current]{background:var(--k);color:#fff;font-weight:700}
 .avis-tag{display:inline-block;padding:2px 8px;border-radius:99px;background:light-dark(#fff3b0,#3a3412);color:var(--ink);font:700 12px/1.2 "Atkinson Hyperlegible",sans-serif}
 .avis-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:99px;background:#db1420;color:#fff;font:800 12px/1 "Atkinson Hyperlegible",sans-serif}
 .avis-alert{margin:0 0 16px;padding:12px 14px;border-radius:12px;border:2px solid #db1420;background:light-dark(#fff0f0,#3a1518);color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
+.avis-fab{position:fixed;left:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid light-dark(#14121f,#ffe600);background:light-dark(#14121f,#ffe600);color:light-dark(#fff,#14121f);display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 22px #00000033;cursor:pointer;padding:0;transition:transform .16s ease}
+.avis-fab:hover{transform:translateY(-2px)}
+.avis-fab[hidden]{display:none!important}
+.pm-sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;font-size:14.5px}
+.pm-sw input[type=checkbox]{width:22px;height:22px;min-height:22px;accent-color:var(--ink);cursor:pointer}
 .av-stars-pick{display:flex;gap:6px;margin:6px 0 12px}
 .av-stars-pick button{min-width:42px;min-height:42px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:#94a3b8;font-size:20px;cursor:pointer}
 .av-stars-pick button.on{border-color:#c97a00;background:light-dark(#fff8db,#3a3110);color:#c97a00}
@@ -473,7 +478,7 @@ input[type=search],select{font:17px "Atkinson Hyperlegible",sans-serif;min-heigh
 <section class="acc t1"><div class="w dx"><div><h2>La bibliothèque</h2><p style="font-size:19px;margin:10px 0 18px">Les textes se lisent ici, article par article, et se téléchargent en PDF.</p><ul class="ryl" id="hbib"></ul><a class="btn f" href="#bibliotheque">Ouvrir la bibliothèque</a></div><div id="hano"></div></div></section>
 <section class="acc cher" style="padding-block:clamp(44px,6vw,84px)"><div class="w"><h2>Chercher</h2><p>Choisis un mode de révision ou cherche une notion, un article ou un exercice.</p><div class="tls" id="htyp"></div><form class="ch" id="fch"><input type="search" aria-label="Chercher une ressource" placeholder="Exemple : fiche sur la nullité" id="q0"><button class="btn f">Chercher</button></form></div></section>
 <section class="acc" id="home-com" hidden><div class="w"></div></section>
-<section class="acc avis-sec" id="avis-home" aria-labelledby="t-avis-home"><div class="w"><h2 id="t-avis-home">Avis de la phase test</h2><p class="avis-sub">Avis recueillis pendant la phase test. Vos retours nous aident à améliorer ADeL avant le déploiement.</p><div class="avis-grid" id="avis-home-grid"></div><div class="acts"><button type="button" class="btn f" id="avis-home-btn">Donner mon avis</button></div></div></section>
+<section class="acc avis-sec" id="avis-home" aria-labelledby="t-avis-home"><div class="w"><h2 id="t-avis-home">Avis des étudiants</h2><p class="avis-sub">Vos retours nous aident à améliorer ADeL.</p><div class="avis-grid" id="avis-home-grid"></div><div class="acts"><button type="button" class="btn f" id="avis-home-btn">Donner mon avis</button><button type="button" class="btn" id="avis-all-btn" hidden>Voir tous les avis</button></div></div></section>
 <section class="acc t2"><div class="w abo"><span data-prof="ok"></span><div><h2>Pourquoi ADeL ?</h2><p>Beaucoup d'étudiants révisent encore avec des supports de droit français. ADeL réunit les textes sénégalais au même endroit et renvoie toujours à l'article.</p><div class="acts"><a class="btn f" href="#apropos">En savoir plus</a><a class="btn" href="mailto:adel.etudiants@gmail.com">Nous écrire</a></div></div></div></section>
 </main>
 <style>.cher .btn.f{background:var(--s);color:var(--st);border-color:var(--s)}</style>
@@ -1482,7 +1487,7 @@ $('corps').onclick=e=>{const o=e.target.closest('[data-o]'),b=e.target.closest('
 if(o&&qz&&qz.c==null){const idx=+o.dataset.o;qz.sel=idx;o.closest('.q-opts')?.querySelectorAll('.o').forEach((el,k)=>{const on=k===idx;el.classList.toggle('sel',on);el.setAttribute('aria-pressed',on)});const val=$('qval');if(val){val.disabled=false;val.focus({preventScroll:true})}return}
 const kc=e.target.closest('[data-cas]');if(kc){casI=+kc.dataset.cas;vus=1;saveCasRes();drawCas();return}
 if(!b)return;const a=b.dataset.a,set=v=>{S.su[m+fc.l[fc.i]]=v;fc.i++;fc.b=false;saveFcRes()};
-({flip(){fc.b=!fc.b;drawFc();$('fcard').focus({preventScroll:true})},oui(){set(1);drawFc()},non(){set(0);drawFc()},next(){fc.i++;fc.b=false;saveFcRes();drawFc()},prev(){if(fc.i){fc.i--;fc.b=false;saveFcRes();drawFc()}},mix(){fc={l:mix(fc.l),i:0,b:false};saveFcRes();drawFc()},rev(){newFc(true);saveFcRes();drawFc()},tout(){newFc();saveFcRes();drawFc()},qval(){if(!qz||qz.c!=null||qz.sel==null)return;qz.c=qz.sel;const x=qz.l[qz.i];if(x.o[qz.c]===x.r){qz.s++;S.q[clq(x)]=1}else{S.q[clq(x)]=0;qz.ko.push(x)}saveQzRes();drawQz();$('qn')?.focus({preventScroll:true});$('qn')?.scrollIntoView({block:'nearest',behavior:'smooth'})},qn(){qz.i++;qz.c=null;qz.sel=null;saveQzRes();drawQz();const h=$('corps').getBoundingClientRect().top-130;if(h<0||qz.i>=qz.l.length)scrollTo({top:scrollY+h})},again(){document.querySelector('.cfb')?.remove();newQz();saveQzRes();drawQz()},niv(){nivQ=null;newQz();delete resOf(m).quiz;saveRes();drawQz()},etape(){vus++;saveCasRes();drawCas()},toutes(){vus=casC().etapes.length+1;saveCasRes();drawCas()},cacher(){vus=1;saveCasRes();drawCas()}})[a]()};
+({flip(){fc.b=!fc.b;drawFc();$('fcard').focus({preventScroll:true})},oui(){window.adelFeedback?.(true);set(1);drawFc()},non(){window.adelFeedback?.(false);set(0);drawFc()},next(){fc.i++;fc.b=false;saveFcRes();drawFc()},prev(){if(fc.i){fc.i--;fc.b=false;saveFcRes();drawFc()}},mix(){fc={l:mix(fc.l),i:0,b:false};saveFcRes();drawFc()},rev(){newFc(true);saveFcRes();drawFc()},tout(){newFc();saveFcRes();drawFc()},qval(){if(!qz||qz.c!=null||qz.sel==null)return;qz.c=qz.sel;const x=qz.l[qz.i];const _ok=x.o[qz.c]===x.r;window.adelFeedback?.(_ok);if(_ok){qz.s++;S.q[clq(x)]=1}else{S.q[clq(x)]=0;qz.ko.push(x)}saveQzRes();drawQz();$('qn')?.focus({preventScroll:true});$('qn')?.scrollIntoView({block:'nearest',behavior:'smooth'})},qn(){qz.i++;qz.c=null;qz.sel=null;saveQzRes();drawQz();const h=$('corps').getBoundingClientRect().top-130;if(h<0||qz.i>=qz.l.length)scrollTo({top:scrollY+h})},again(){document.querySelector('.cfb')?.remove();newQz();saveQzRes();drawQz()},niv(){nivQ=null;newQz();delete resOf(m).quiz;saveRes();drawQz()},etape(){vus++;saveCasRes();drawCas()},toutes(){vus=casC().etapes.length+1;saveCasRes();drawCas()},cacher(){vus=1;saveCasRes();drawCas()}})[a]()};
 
 $('meth').innerHTML=D.methode.map((x,i)=>`<details class="fiche" id="mm${i+1}" ${i?'':'open'}><summary><span class="n">${i+1}</span><span>${x.t}</span><span aria-hidden="true">+</span></summary><div class="in"><p class="idee">${x.but}</p><div>${x.pas.map(p=>`<div class="st"><h3><mark>${p[0]}</mark></h3><p>${p[1]}</p></div>`).join('')}</div>${x.erreur?`<p class="pg"><b>L'erreur à éviter</b>${x.erreur}</p>`:''}</div></details>`).join('');
 
@@ -2481,28 +2486,70 @@ document.addEventListener('click',e=>{
 const br0=barre;barre=function(){br0();const v=document.querySelector('.v:not([hidden])');if(v?.id!=='matiere'||tab!=='fiches'||!D[m]?.fiches?.some(x=>x&&x.f))return;const d=document.createElement('div');d.className='w';d.dataset.barre='';const p=document.createElement('button');p.type='button';p.className='btn';p.innerHTML=pdfIco+'<span>Fiches en PDF</span>';p.onclick=()=>exporterFichesPDF(m,null);d.append(p);const t=v.querySelector(':scope>.top,:scope>.hero');t?t.after(d):v.prepend(d)};
 /* commentaires et suggestions, validés dans Gestion */
 const avis=async o=>{const r=await fetch('/api/avis',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).catch(()=>{throw new Error('Connecte-toi à Internet, puis réessaie.')}),j=await r.json().catch(()=>({erreur:'Le serveur d’avis n’est pas encore activé.'}));if(!r.ok||j.erreur)throw new Error(j.erreur||'Indisponible.');return j};
+let _avisCache=[];
+const _avisCardHtml=c=>{
+  const n=Math.min(5,Math.max(1,Number(c.note)||5));
+  const stars='★'.repeat(n)+'☆'.repeat(5-n);
+  return `<article class="avis-card"><div class="avis-stars" aria-label="${n} sur 5">${stars}</div><p class="avis-txt">${E(c.texte)}</p><div class="avis-meta"><b>${E(c.pseudo||'Anonyme')}</b>${c.niveau?`<span>· ${E(c.niveau)}</span>`:''}</div></article>`;
+};
+const ouvreTousAvis=()=>{
+  const el=document.createElement('div');el.className='edi';
+  el.innerHTML=`<div role="dialog" aria-modal="true" aria-label="Tous les avis" style="width:min(760px,96vw);max-height:88vh;overflow:auto"><button type="button" class="croix" data-x="non" aria-label="Fermer">✕</button><h2 style="margin:0 0 6px">Avis des étudiants</h2><p class="aide" style="margin:0 0 16px">${_avisCache.length} avis publié${_avisCache.length>1?'s':''}. Vos retours nous aident à améliorer ADeL.</p><div class="avis-grid" style="margin-bottom:18px">${_avisCache.map(_avisCardHtml).join('')||'<p class="aide">Aucun avis pour le moment.</p>'}</div><div class="row"><button type="button" class="btn f" id="av-modal-add">Donner mon avis</button><button type="button" class="btn" data-x="non">Fermer</button></div></div>`;
+  document.body.append(el);
+  el.querySelector('#av-modal-add').onclick=()=>{el.remove();commentaires()};
+  el.onclick=e=>{if(e.target===el)el.remove()};
+  el.onkeydown=e=>{if(e.key==='Escape')el.remove()};
+  el.querySelector('.croix')?.focus();
+};
 const chargeAvisPublics=async()=>{
-  const grid=$('avis-home-grid');if(!grid)return;
+  const grid=$('avis-home-grid'),btnAll=$('avis-all-btn');if(!grid)return;
   try{
     const r=await avis({action:'liste'});
     const L=Array.isArray(r.liste)?r.liste:[];
-    if(!L.length){grid.innerHTML='<p class="aide" style="margin:0">Aucun avis publié pour le moment. Sois le premier à partager ton retour !</p>';return}
-    grid.innerHTML=L.slice(0,9).map(c=>{
-      const n=Math.min(5,Math.max(1,Number(c.note)||5));
-      const stars='★'.repeat(n)+'☆'.repeat(5-n);
-      return `<article class="avis-card"><div class="avis-stars" aria-label="${n} sur 5">${stars}</div><p class="avis-txt">${E(c.texte)}</p><div class="avis-meta"><b>${E(c.pseudo||'Anonyme')}</b>${c.niveau?`<span>· ${E(c.niveau)}</span>`:''}<span class="avis-tag">Phase test</span></div></article>`;
-    }).join('');
+    _avisCache=L;
+    if(!L.length){grid.innerHTML='<p class="aide" style="margin:0">Aucun avis publié pour le moment. Sois le premier à partager ton retour !</p>';if(btnAll)btnAll.hidden=true;return}
+    grid.innerHTML=L.slice(0,3).map(_avisCardHtml).join('');
+    if(btnAll){btnAll.hidden=L.length<=3;btnAll.textContent=`Voir tous les avis (${L.length})`}
   }catch(_){
-    grid.innerHTML='<p class="aide" style="margin:0">Les avis s’afficheront ici dès l’activation du serveur Cloudflare.</p>';
+    grid.innerHTML='<p class="aide" style="margin:0">Les avis s’afficheront ici dès que la connexion sera rétablie.</p>';
   }
 };
 setTimeout(chargeAvisPublics,400);
+document.addEventListener('click',e=>{if(e.target.closest('#avis-all-btn')){e.preventDefault();ouvreTousAvis()}});
+/* Bulle flottante discrète d'avis en bas à gauche sur les pages Cours / Bibliothèque */
+{const fab=document.createElement('button');fab.type='button';fab.className='avis-fab';fab.hidden=true;fab.setAttribute('aria-label','Donner mon avis sur cette page');fab.title='Donner mon avis';
+ fab.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+ fab.onclick=()=>commentaires();document.body.append(fab);
+ const majFab=()=>{const h=(location.hash.slice(1)||'accueil').split('-')[0];const show=['cours','bibliotheque','matiere','article','lire','doc','niveau','l1','l2','ressources','methode'].includes(h)&&!document.querySelector('.cm.plein');fab.hidden=!show};
+ addEventListener('hashchange',majFab);setInterval(majFab,600);majFab();}
+/* Son et vibreur (Quiz & Flashcards), désactivables dans Paramètres */
+window.adelFeedback=(ok)=>{
+  const sonOn=S.son!==false,vibOn=S.vib!==false;
+  if(!ok&&vibOn&&typeof navigator!=='undefined'&&navigator.vibrate){try{navigator.vibrate(80)}catch(_){}}
+  if(!sonOn)return;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    const ctx=window._adelACtx||(window._adelACtx=new AC());
+    if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+    const t0=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.connect(gain);gain.connect(ctx.destination);
+    if(ok){
+      osc.type='sine';osc.frequency.setValueAtTime(523.25,t0);osc.frequency.setValueAtTime(783.99,t0+0.08);
+      gain.gain.setValueAtTime(0.001,t0);gain.gain.exponentialRampToValueAtTime(0.14,t0+0.02);gain.gain.exponentialRampToValueAtTime(0.001,t0+0.24);
+      osc.start(t0);osc.stop(t0+0.25);
+    }else{
+      osc.type='sawtooth';osc.frequency.setValueAtTime(175,t0);osc.frequency.setValueAtTime(145,t0+0.09);
+      gain.gain.setValueAtTime(0.001,t0);gain.gain.exponentialRampToValueAtTime(0.08,t0+0.02);gain.gain.exponentialRampToValueAtTime(0.001,t0+0.24);
+      osc.start(t0);osc.stop(t0+0.25);
+    }
+  }catch(_){}
+};
 function commentaires(){const h=location.hash||'#accueil',v=document.querySelector('.v:not([hidden])');
  const titre=v?.id==='matiere'?D[m].titre+' : '+tab:(cible()?.[1]||v?.querySelector('h1')?.textContent.trim()||'ADeL');
  const sujet=encodeURIComponent('Avis ADeL : '+titre);
  let note=5;
  const el=document.createElement('div');el.className='edi';
- el.innerHTML=`<div role="dialog" aria-modal="true" aria-label="Donner mon avis" style="max-height:90vh;overflow:auto"><button type="button" class="croix" data-x="non" aria-label="Fermer">✕</button><h2>Donner mon avis</h2><p style="margin:8px 0 12px">Ton retour en phase test nous aide à améliorer ADeL avant le déploiement.</p>
+ el.innerHTML=`<div role="dialog" aria-modal="true" aria-label="Donner mon avis" style="max-height:90vh;overflow:auto"><button type="button" class="croix" data-x="non" aria-label="Fermer">✕</button><h2>Donner mon avis</h2><p style="margin:8px 0 12px">Ton retour nous aide à améliorer ADeL.</p>
  <label for="av-ps">Prénom ou pseudo (optionnel)</label><input type="text" id="av-ps" placeholder="Ex. Fatou (ou laisse vide pour Anonyme)">
  <label for="av-niv">Niveau</label><select id="av-niv"><option value="">Choisir...</option><option value="L1">Licence 1</option><option value="L2">Licence 2</option><option value="L3">Licence 3</option><option value="Master">Master</option><option value="Autre">Autre</option></select>
  <label>Note globale</label><div class="av-stars-pick" id="av-stars">${[1,2,3,4,5].map(i=>`<button type="button" data-n="${i}" class="on" aria-label="${i} étoile${i>1?'s':''}">★</button>`).join('')}</div>
@@ -2761,6 +2808,10 @@ b.addEventListener('click',function(){
         +'<button type="button" data-t="dark" aria-pressed="'+(cur==='dark')+'">Sombre</button>'
       +'</div>'
     +'</div>'
+    +'<div class="pm-sec"><h3>Son et vibreur</h3>'
+      +'<label class="pm-sw"><span>Effets sonores (quiz et flashcards)</span><input type="checkbox" data-pm-son '+(S.son!==false?'checked':'')+'></label>'
+      +'<label class="pm-sw"><span>Vibration sur téléphone</span><input type="checkbox" data-pm-vib '+(S.vib!==false?'checked':'')+'></label>'
+    +'</div>'
     +'<div class="pm-sec"><h3>Inviter un ami</h3>'+'<p style="margin:0 0 10px;font-size:14px;line-height:1.45;color:var(--soft)">Partage ADeL avec un camarade pour réviser ensemble (cours, quiz, codes et fiches PDF).</p>'+'<button type="button" class="btn f" data-inviter style="width:100%;justify-content:center">Inviter un ami sur ADeL</button>'+'</div>'+'<div class="pm-sec"><h3><span class="pm-info-i" aria-hidden="true">i</span><span>Installer ADeL</span></h3>'
       +'<ul class="pm-list">'
         +'<li><b>Accessible hors ligne :</b> une fois les pages ouvertes, tes cours, fiches, cartes et quiz restent disponibles même sans connexion Internet (seul le classement du mois nécessite du réseau).</li>'
@@ -2775,7 +2826,9 @@ b.addEventListener('click',function(){
   +'</div>';
   document.body.append(el);
   var close=function(){el.remove()};
-    var btnInv=el.querySelector('[data-inviter]');if(btnInv)btnInv.onclick=async function(){var url=location.origin+location.pathname;var msg='Rejoins-moi sur ADeL (Académie de droit en ligne) pour réviser le droit sénégalais et OHADA : cours, quiz, codes et fiches PDF gratuits ! ';if(navigator.share){try{await navigator.share({title:'ADeL : Académie de droit en ligne',text:msg,url:url});return}catch(e){if(e&&e.name==='AbortError')return}}try{await navigator.clipboard.writeText(msg+url);if(typeof bulle==='function')bulle('Lien copié ! Envoie-le à un ami.');else bulle('Lien copié ! Envoie-le à un ami.')}catch(e){window.prompt('Copie ce lien pour inviter un ami :',msg+url)}};
+    var cbSon=el.querySelector('[data-pm-son]');if(cbSon)cbSon.onchange=function(){S.son=cbSon.checked;save();if(S.son)window.adelFeedback?.(true)};
+  var cbVib=el.querySelector('[data-pm-vib]');if(cbVib)cbVib.onchange=function(){S.vib=cbVib.checked;save();if(S.vib&&navigator.vibrate)try{navigator.vibrate(35)}catch(_){}};
+  var btnInv=el.querySelector('[data-inviter]');if(btnInv)btnInv.onclick=async function(){var url=location.origin+location.pathname;var msg='Rejoins-moi sur ADeL (Académie de droit en ligne) pour réviser le droit sénégalais et OHADA : cours, quiz, codes et fiches PDF gratuits ! ';if(navigator.share){try{await navigator.share({title:'ADeL : Académie de droit en ligne',text:msg,url:url});return}catch(e){if(e&&e.name==='AbortError')return}}try{await navigator.clipboard.writeText(msg+url);if(typeof bulle==='function')bulle('Lien copié ! Envoie-le à un ami.');else bulle('Lien copié ! Envoie-le à un ami.')}catch(e){window.prompt('Copie ce lien pour inviter un ami :',msg+url)}};
 el.querySelector('[data-f]').onclick=close;
   el.onclick=function(e){if(e.target===el)close()};
   el.onkeydown=function(e){if(e.key==='Escape')close()};

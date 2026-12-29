@@ -1577,6 +1577,9 @@ function barre(){document.querySelector('[data-barre]')?.remove();const v=docume
  window.adelNbRevoir=()=>Object.keys(S.rev||{}).length;
  window.adelNbFav=()=>Object.keys(S.fav||{}).length;}
 function bulle(t,ms=3200){document.querySelector('.bulle')?.remove();const d=document.createElement('div');d.className='bulle';d.setAttribute('role','status');d.setAttribute('aria-live','polite');d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),ms)}
+/* Pont sécurisé entre l'interface Paramètres (app-2.js) et les préférences internes. */
+window.adelPreferences={get(){return {son:S.son!==false,vib:S.vib!==false}},set(k,v){if(k!=='son'&&k!=='vib')return false;S[k]=!!v;save();return true}};
+window.adelToast=(message)=>bulle(message);
 function espace(onglet='classement'){const el=document.createElement('div');el.className='edi';
  const avIco=`<svg class="coupe-c" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" fill="currentColor" fill-opacity=".18"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>`;
  el.innerHTML=`<div class="cl-dlg" role="dialog" aria-modal="true" aria-label="Mon espace" data-espace style="max-height:85vh;overflow:auto"><button type="button" class="croix" data-x="non" aria-label="Fermer">✕</button><h2 class="cl-titre">${avIco}<span>Mon espace</span></h2><div class="onglets"></div><div data-z></div></div>`;

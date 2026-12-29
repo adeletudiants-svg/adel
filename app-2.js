@@ -81,6 +81,8 @@ b.addEventListener('click',function(){
   if(window.adelMajBadges)window.adelMajBadges();
   var cur=r.getAttribute('data-theme')==='dark'?'dark':'light';
   var standalone=isStandalone();
+  var prefs=window.adelPreferences&&typeof window.adelPreferences.get==='function'
+    ?window.adelPreferences.get():{son:true,vib:true};
   var el=document.createElement('div');
   el.className='edi';
   el.innerHTML='<div class="pm-dlg" role="dialog" aria-modal="true" aria-label="Paramètres">'
@@ -94,8 +96,8 @@ b.addEventListener('click',function(){
       +'</div>'
     +'</div>'
     +'<div class="pm-sec"><h3>Son et vibreur</h3>'
-      +'<label class="pm-sw"><span>Effets sonores (quiz et flashcards)</span><input type="checkbox" data-pm-son '+(S.son!==false?'checked':'')+'></label>'
-      +'<label class="pm-sw"><span>Vibration sur téléphone</span><input type="checkbox" data-pm-vib '+(S.vib!==false?'checked':'')+'></label>'
+      +'<label class="pm-sw"><span>Effets sonores (quiz et flashcards)</span><input type="checkbox" data-pm-son '+(prefs.son?'checked':'')+'></label>'
+      +'<label class="pm-sw"><span>Vibration sur téléphone</span><input type="checkbox" data-pm-vib '+(prefs.vib?'checked':'')+'></label>'
     +'</div>'
     +'<div class="pm-sec"><h3>Inviter un ami</h3>'+'<p style="margin:0 0 10px;font-size:14px;line-height:1.45;color:var(--soft)">Partage ADeL avec un camarade pour réviser ensemble (cours, quiz, codes et fiches PDF).</p>'+'<button type="button" class="btn f" data-inviter style="width:100%;justify-content:center">Inviter un ami sur ADeL</button>'+'</div>'+'<div class="pm-sec"><h3><span class="pm-info-i" aria-hidden="true">i</span><span>Installer ADeL</span></h3>'
       +'<ul class="pm-list">'
@@ -110,10 +112,28 @@ b.addEventListener('click',function(){
     +'</div>'
   +'</div>';
   document.body.append(el);
-  var close=function(){el.remove()};
-    var cbSon=el.querySelector('[data-pm-son]');if(cbSon)cbSon.onchange=function(){S.son=cbSon.checked;save();if(S.son)window.adelFeedback?.(true)};
-  var cbVib=el.querySelector('[data-pm-vib]');if(cbVib)cbVib.onchange=function(){S.vib=cbVib.checked;save();if(S.vib&&navigator.vibrate)try{navigator.vibrate(35)}catch(err){console.warn('ADeL',err)}};
-  var btnInv=el.querySelector('[data-inviter]');if(btnInv)btnInv.onclick=async function(){var url=location.origin+location.pathname;var msg='Rejoins-moi sur ADeL (Académie de droit en ligne) pour réviser le droit sénégalais et OHADA : cours, quiz, codes et fiches PDF gratuits ! ';if(navigator.share){try{await navigator.share({title:'ADeL : Académie de droit en ligne',text:msg,url:url});return}catch(e){if(e&&e.name==='AbortError')return}}try{await navigator.clipboard.writeText(msg+url);if(typeof bulle==='function')bulle('Lien copié ! Envoie-le à un ami.');else bulle('Lien copié ! Envoie-le à un ami.')}catch(e){window.prompt('Copie ce lien pour inviter un ami :',msg+url)}};
+  var close=function(){el.remove();b.focus()};
+  var cbSon=el.querySelector('[data-pm-son]');
+  if(cbSon)cbSon.onchange=function(){
+    window.adelPreferences?.set('son',cbSon.checked);
+    if(cbSon.checked)window.adelFeedback?.(true);
+  };
+  var cbVib=el.querySelector('[data-pm-vib]');
+  if(cbVib)cbVib.onchange=function(){
+    window.adelPreferences?.set('vib',cbVib.checked);
+    if(cbVib.checked&&navigator.vibrate)try{navigator.vibrate(35)}catch(err){console.warn('ADeL',err)}
+  };
+  var btnInv=el.querySelector('[data-inviter]');
+  if(btnInv)btnInv.onclick=async function(){
+    var url=location.origin+location.pathname;
+    var msg='Rejoins-moi sur ADeL (Académie de droit en ligne) pour réviser le droit sénégalais et OHADA : cours, quiz, codes et fiches PDF gratuits ! ';
+    if(navigator.share){
+      try{await navigator.share({title:'ADeL : Académie de droit en ligne',text:msg,url:url});return}
+      catch(e){if(e&&e.name==='AbortError')return}
+    }
+    try{await navigator.clipboard.writeText(msg+url);window.adelToast?.('Lien copié ! Envoie-le à un ami.')}
+    catch(e){window.prompt('Copie ce lien pour inviter un ami :',msg+url)}
+  };
 el.querySelector('[data-f]').onclick=close;
   el.onclick=function(e){if(e.target===el)close()};
   el.onkeydown=function(e){if(e.key==='Escape')close()};

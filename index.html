@@ -426,6 +426,12 @@ header nav a[aria-current]{background:var(--k);color:#fff;font-weight:700}
 .avis-fab{position:fixed;left:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid light-dark(#14121f,#ffe600);background:light-dark(#14121f,#ffe600);color:light-dark(#fff,#14121f);display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 22px #00000033;cursor:pointer;padding:0;transition:transform .16s ease}
 .avis-fab:hover{transform:translateY(-2px)}
 .avis-fab[hidden]{display:none!important}
+.avis-rappel{position:fixed;left:14px;right:14px;bottom:max(72px,calc(env(safe-area-inset-bottom) + 64px));max-width:440px;margin-inline:auto;z-index:45;background:var(--bg);color:var(--ink);border:2px solid light-dark(#14121f,#ffe600);border-radius:14px;padding:14px 16px;box-shadow:0 12px 32px #00000033;display:grid;gap:8px}
+.avis-rappel[hidden]{display:none!important}
+.avis-rappel strong{font-family:Archivo,sans-serif;font-size:16px;line-height:1.25}
+.avis-rappel p{font-size:13.5px;color:var(--soft);margin:0;line-height:1.4}
+.avis-rappel .ar-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.avis-rappel .btn{min-height:40px;padding:8px 14px;font-size:14px}
 .pm-sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;font-size:14.5px}
 .pm-sw input[type=checkbox]{width:22px;height:22px;min-height:22px;accent-color:var(--ink);cursor:pointer}
 .av-stars-pick{display:flex;gap:6px;margin:6px 0 12px}
@@ -2371,7 +2377,7 @@ const lancePaillettes=zone=>{if(!zone||matchMedia('(prefers-reduced-motion:reduc
 const avatar=p=>{let n=0;for(const c of p)n=(n*31+c.charCodeAt(0))%360;return `<i class="av-j" style="background:hsl(${n} 60% 35%)">${E([...p][0].toUpperCase())}</i>`};
 function classement(){espace('classement')}
 /* === Dernière mise à jour affichée dans Paramètres (changer version pour rallumer le point rouge) === */
-const ADEL_MAJ={version:'2026-12-27-partage',texte:'Nouveau : tu peux maintenant partager ADeL sur WhatsApp et inviter un ami directement depuis les paramètres.'};
+const ADEL_MAJ={version:'2026-12-29-avis',texte:'Nouveau : tu peux maintenant noter ADeL et laisser ton avis directement sur le site. Tes retours nous aident à l’améliorer.'};
 window.ADEL_MAJ=ADEL_MAJ;
 const moisActuel=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
 const majBadges=()=>{
@@ -2523,6 +2529,34 @@ document.addEventListener('click',e=>{if(e.target.closest('#avis-all-btn')){e.pr
  fab.onclick=()=>commentaires();document.body.append(fab);
  const majFab=()=>{const h=(location.hash.slice(1)||'accueil').split('-')[0];const show=['cours','bibliotheque','matiere','article','lire','doc','niveau','l1','l2','ressources','methode'].includes(h)&&!document.querySelector('.cm.plein');fab.hidden=!show};
  addEventListener('hashchange',majFab);setInterval(majFab,600);majFab();}
+/* Rappel périodique discret pour noter ADeL (3e visite, 1 fois par mois max) */
+{const MOIS=30*864e5;let arDone=false,arEl=null;
+ try{if(!sessionStorage.getItem('adel-visite-comptee')){sessionStorage.setItem('adel-visite-comptee','1');const v=Number(localStorage.getItem('adel-visites')||0)+1;localStorage.setItem('adel-visites',String(v))}}catch(_){}
+ const peutRappel=()=>{
+   if(arDone)return false;
+   try{
+     if(localStorage.getItem('adel-avis-envoye')==='1')return false;
+     if(Number(localStorage.getItem('adel-visites')||0)<3)return false;
+     const last=Number(localStorage.getItem('adel-avis-rappel-t')||0);
+     if(last&&Date.now()-last<MOIS)return false;
+   }catch(_){return false}
+   const h=(location.hash.slice(1)||'accueil').split('-')[0];
+   if(!['accueil','cours','bibliotheque','matiere','article','lire','doc','niveau','l1','l2','ressources','methode'].includes(h))return false;
+   if(document.querySelector('.cm.plein,.edi'))return false;
+   if(h==='matiere'&&typeof tab==='string'&&/quiz|flash|fc/i.test(tab))return false;
+   return true;
+ };
+ const repousse=()=>{arDone=true;try{localStorage.setItem('adel-avis-rappel-t',String(Date.now()))}catch(_){};if(arEl)arEl.remove();arEl=null};
+ const tenteRappel=()=>{
+   if(arEl||!peutRappel())return;
+   arEl=document.createElement('aside');arEl.className='avis-rappel';arEl.setAttribute('role','dialog');arEl.setAttribute('aria-label','Donner ton avis sur ADeL');
+   arEl.innerHTML='<strong>Comment est ton expérience sur ADeL ?</strong><p>Ton retour nous aide à améliorer ADeL et tes révisions.</p><div class="ar-act"><button type="button" class="btn f" id="ar-go">Donner mon avis</button><button type="button" class="btn" id="ar-later">Plus tard</button></div>';
+   document.body.append(arEl);
+   arEl.querySelector('#ar-go').onclick=()=>{repousse();commentaires()};
+   arEl.querySelector('#ar-later').onclick=repousse;
+ };
+ setTimeout(tenteRappel,8000);
+ addEventListener('hashchange',()=>{if(arEl&&!peutRappel()){arEl.remove();arEl=null}else if(!arEl)setTimeout(tenteRappel,4000)});}
 /* Son et vibreur (Quiz & Flashcards), désactivables dans Paramètres */
 window.adelFeedback=(ok)=>{
   const sonOn=S.son!==false,vibOn=S.vib!==false;
@@ -2569,6 +2603,7 @@ function commentaires(){const h=location.hash||'#accueil',v=document.querySelect
    btn.disabled=true;msg.textContent='Envoi en cours...';
    try{
      const r=await avis({action:'envoyer',pseudo:el.querySelector('#av-ps').value,niveau:el.querySelector('#av-niv').value,note,texte,type:el.querySelector('#av-priv').checked?'prive':'commentaire',cible:h,titre,website:el.querySelector('#av-hp').value});
+     try{localStorage.setItem('adel-avis-envoye','1')}catch(_){}
      msg.textContent=r.message||'Merci pour ton avis !';
      el.querySelector('#av-txt').value='';
      if(r.publie)chargeAvisPublics();

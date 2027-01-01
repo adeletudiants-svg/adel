@@ -697,7 +697,7 @@
   {
    "key": "blk-1798832237026",
    "page": "#intro-fiches",
-   "tag": "p",
+   "tag": "blockquote",
    "pos": "fin",
    "text": "Les actes juridiques sont des **expressions de volonté** qui produisent des effets de droit. \nLes faits juridiques sont **des situations volontaires ou non** auxquelles la loi associent des effets de droit."
   }

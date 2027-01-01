@@ -1,4 +1,4 @@
-# Rapport automatique de vérification PDF ADeL (29 décembre 2026)
+# Rapport automatique de vérification PDF ADeL (1 janvier 2027)
 
 Codes/lois (`texte-*.js` / Gestion) : **10** · Packs de fiches (`matiere-*.js`) : **23** · PDF externes convertis : **58** · Anomalies détectées : **15**
 
